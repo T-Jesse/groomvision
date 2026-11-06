@@ -1,9 +1,10 @@
-GroomVision · Prototipo PWA
+GroomVision 2 · App completa (PWA)
 
-Para publicarla gratis con GPS real y mapa real (necesita HTTPS):
-1. Crea un repositorio en GitHub (por ejemplo "groomvision") y sube TODOS los archivos de esta carpeta (no hay subcarpetas).
-2. En el repositorio: Settings > Pages > Source: "Deploy from a branch" > rama main, carpeta / (root) > Save.
-3. Espera 1 o 2 minutos y abre https://TU-USUARIO.github.io/groomvision/ en el celular.
-4. En Chrome Android: menú ⋮ > "Agregar a la pantalla principal" / "Instalar app".
+Cómo publicarla en tu GitHub (reemplaza la versión anterior):
+1. En tu repositorio "groomvision", sube TODOS los archivos de esta carpeta, incluida la carpeta "models".
+   Si GitHub te pregunta, reemplaza los archivos que ya existen (index.html, sw.js, manifest.webmanifest...).
+2. Espera 1 o 2 minutos y abre https://t-jesse.github.io/groomvision/ en el celular.
+3. Si ves la versión anterior, cierra la app y vuelve a abrirla (el service worker se actualiza solo).
 
-Para Google Play: entra a https://www.pwabuilder.com, pega la URL de GitHub Pages y genera el paquete Android.
+Cuenta de prueba: en la pantalla de inicio de sesión toca "Probar con la cuenta demo".
+Para Google Play: https://www.pwabuilder.com con la URL de GitHub Pages.

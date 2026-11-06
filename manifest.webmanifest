@@ -2,7 +2,7 @@
   "id": "./",
   "name": "GroomVision",
   "short_name": "GroomVision",
-  "description": "Visor 3D de cortes caninos, carnet médico con alertas y directorio de veterinarias cercanas.",
+  "description": "Visor 3D de cortes caninos por raza, carnet médico con alertas, citas, clínicas cercanas y WhatsApp.",
   "lang": "es-EC",
   "start_url": "./",
   "scope": "./",
@@ -10,6 +10,10 @@
   "orientation": "portrait",
   "background_color": "#0F172A",
   "theme_color": "#0F172A",
+  "categories": [
+    "lifestyle",
+    "medical"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
