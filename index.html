@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="GroomVision: visor 3D de cortes caninos por raza, carnet médico con alertas, citas, clínicas cercanas y WhatsApp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>GroomVision</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -20,23 +20,23 @@
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: app móvil de una columna; en pantallas anchas se enmarca como un teléfono centrado */
 :root {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --surface-2: #26344B;
-  --line: #334155;
-  --text: #F8FAFC;
-  --text-2: #CBD5E1;
-  --muted: #94A3B8;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #EFF4FB;
+  --line: #E2E8F0;
+  --text: #0F172A;
+  --text-2: #334155;
+  --muted: #64748B;
   --cobalt: #2563EB;
-  --cobalt-2: #60A5FA;
+  --cobalt-2: #3B82F6;
   --coral: #F97316;
-  --coral-2: #FDBA74;
-  --mint: #0D9488;
-  --mint-2: #2DD4BF;
-  --danger: #FB7185;
-  --stage: #0A1020;
+  --coral-2: #EA580C;
+  --mint: #F97316;
+  --mint-2: #EA580C;
+  --danger: #E11D48;
+  --stage: #DCE7F7;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 html, body { height: 100%; }
 body { margin: 0; background: var(--stage); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
@@ -49,8 +49,8 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .stage { height: 100%; display: grid; place-items: center; }
 .phone { position: relative; width: 100%; height: 100%; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
 @media (min-width: 560px) {
-  .stage { padding-block: 16px; padding-inline: 16px; background: radial-gradient(1200px 600px at 50% -10%, #16233F 0%, var(--stage) 60%); }
-  .phone { width: 412px; height: min(880px, 100%); border-radius: 34px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .stage { padding-block: 16px; padding-inline: 16px; background: radial-gradient(1200px 600px at 50% -10%, #EFF6FF 0%, var(--stage) 60%); }
+  .phone { width: 412px; height: min(880px, 100%); border-radius: 34px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(15,23,42,.18); }
 }
 
 /* Cabecera */
@@ -61,7 +61,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .pill-demo { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mint-2); border: 1px solid color-mix(in srgb, var(--mint) 60%, transparent); padding: 2px 7px; border-radius: 99px; }
 .icon-btn { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text-2); }
 .icon-btn:hover { background: var(--surface); }
-.badge { position: absolute; top: 5px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--coral); color: #111; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.badge { position: absolute; top: 5px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--coral); color: #0F172A; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
 
 /* Vistas */
 .views { position: relative; flex: 1; min-height: 0; }
@@ -91,7 +91,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .chip.locked { color: var(--muted); }
 
 .viewer { position: relative; flex: 1; min-height: 0; margin-top: 4px; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden;
-  background: radial-gradient(60% 46% at 50% 52%, #1B2A47 0%, var(--bg) 100%); }
+  background: radial-gradient(60% 46% at 50% 52%, #FFFFFF 0%, #DBEAFE 100%); }
 .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
 .viewer canvas:active { cursor: grabbing; }
 .vtools { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
@@ -112,7 +112,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .hs-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); margin-top: -18px; padding: 4px 9px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 @keyframes pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
 
-.zone-sheet { position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: 58%; overflow-y: auto; background: rgba(30,41,59,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 16px 16px 14px; transform: translateY(0); transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.zone-sheet { position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: 58%; overflow-y: auto; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,.08); border-radius: 22px; padding: 16px 16px 14px; transform: translateY(0); transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
 .zone-sheet.closed { transform: translateY(115%); opacity: 0; pointer-events: none; }
 .zs-head { display: flex; align-items: flex-start; gap: 10px; }
 .zs-head h2 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800; color: var(--coral); text-wrap: balance; flex: 1; }
@@ -124,16 +124,16 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .spec { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; font-size: 14.5px; }
 .spec dt { font-weight: 700; color: var(--text); }
 .spec dd { margin: 0; color: var(--text-2); min-width: 0; }
-.zs-alert { margin-top: 12px; display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(251,113,133,.12); border: 1px solid rgba(251,113,133,.45); font-size: 13.5px; color: #FFE4E9; }
+.zs-alert { margin-top: 12px; display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(251,113,133,.12); border: 1px solid rgba(251,113,133,.45); font-size: 13.5px; color: #9F1239; }
 .zs-alert svg.i { color: var(--danger); width: 20px; height: 20px; margin-top: 1px; }
 .zs-alert button { color: var(--danger); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .zs-nav { display: flex; justify-content: space-between; margin-top: 12px; gap: 8px; }
 .zs-nav button { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-2); padding: 6px 8px; border-radius: 10px; }
-.zs-nav button:hover { background: rgba(255,255,255,.06); }
+.zs-nav button:hover { background: rgba(15,23,42,.05); }
 .zs-nav svg.i { width: 18px; height: 18px; }
 
 /* Tarjetas genéricas */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 16px rgba(15,23,42,.04); }
 .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 6px 2px -4px; }
 .sec-title h3 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .sec-title button { font-size: 13px; font-weight: 700; color: var(--mint-2); }
@@ -141,13 +141,13 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .btn svg.i { width: 18px; height: 18px; }
 .btn-primary { background: var(--coral); color: #1A1206; }
 .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
-.btn-mint { background: var(--mint); color: #F0FDFA; }
+.btn-mint { background: var(--mint); color: #0F172A; }
 .btn-block { width: 100%; }
 .sev { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
 .sev-alta { background: rgba(251,113,133,.16); color: var(--danger); }
 .sev-media { background: rgba(249,115,22,.16); color: var(--coral-2); }
-.sev-baja { background: rgba(45,212,191,.14); color: var(--mint-2); }
-.ok { background: rgba(45,212,191,.14); color: var(--mint-2); }
+.sev-baja { background: rgba(253,186,116,.14); color: var(--mint-2); }
+.ok { background: rgba(253,186,116,.14); color: var(--mint-2); }
 .soon { background: rgba(96,165,250,.15); color: var(--cobalt-2); }
 
 /* Carnet */
@@ -180,7 +180,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .empty { color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px; }
 
 /* Mapa */
-.map-wrap { position: relative; height: 47%; min-height: 220px; flex: none; overflow: hidden; touch-action: none; background: #0E1729; border-bottom: 1px solid var(--line); }
+.map-wrap { position: relative; height: 47%; min-height: 220px; flex: none; overflow: hidden; touch-action: none; background: #E9EEF5; border-bottom: 1px solid var(--line); }
 .map-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tiles { position: absolute; inset: 0; filter: invert(1) hue-rotate(185deg) brightness(.92) contrast(.88) saturate(.55); }
 .tiles img { position: absolute; left: 0; top: 0; width: 256px; height: 256px; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none; }
@@ -201,11 +201,11 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .map-zoom button { width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); display: grid; place-items: center; }
 .gps { position: absolute; left: 12px; bottom: 34px; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 80px); height: 32px; padding: 0 11px; border-radius: 99px; background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--text-2); }
 .gps i { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex: none; }
-.gps.live i { background: var(--mint-2); box-shadow: 0 0 0 3px rgba(45,212,191,.25); }
+.gps.live i { background: var(--mint-2); box-shadow: 0 0 0 3px rgba(253,186,116,.25); }
 .gps span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.attrib { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: var(--muted); background: rgba(15,23,42,.7); padding: 1px 5px; border-radius: 4px; }
+.attrib { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: var(--muted); background: rgba(255,255,255,.85); padding: 1px 5px; border-radius: 4px; }
 .place-list { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
-.biz { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(120deg, rgba(37,99,235,.22), rgba(13,148,136,.18)); border: 1px solid rgba(96,165,250,.3); text-align: left; }
+.biz { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(120deg, rgba(37,99,235,.12), rgba(249,115,22,.10)); border: 1px solid rgba(37,99,235,.25); text-align: left; }
 .biz b { display: block; font-size: 14px; }
 .biz span { font-size: 12.5px; color: var(--text-2); }
 .place { text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -234,7 +234,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .demo-note { font-size: 12px; color: var(--muted); text-align: center; }
 
 /* Premium */
-.offer { position: relative; overflow: hidden; border-radius: 22px; padding: 18px; background: linear-gradient(150deg, #1D4ED8 0%, #2563EB 45%, #0D9488 130%); color: #fff; }
+.offer { position: relative; overflow: hidden; border-radius: 22px; padding: 18px; background: linear-gradient(150deg, #1D4ED8 0%, #2563EB 45%, #60A5FA 130%); color: #fff; }
 .offer::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.08); }
 .offer small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; opacity: .85; }
 .offer h2 { margin: 6px 0 2px; font-size: 26px; line-height: 1.15; font-weight: 800; text-wrap: balance; }
@@ -274,7 +274,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .seg span { display: grid; place-items: center; height: 40px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); font-weight: 700; font-size: 13.5px; color: var(--text-2); }
 .seg input:checked + span { border-color: var(--coral); color: var(--text); background: rgba(249,115,22,.12); }
 .seg input:focus-visible + span { outline: 2px solid var(--cobalt-2); outline-offset: 2px; }
-.toast { position: absolute; left: 16px; right: 16px; bottom: 84px; z-index: 30; background: var(--text); color: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); display: flex; gap: 10px; align-items: center; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 84px; z-index: 30; background: var(--text); color: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.25); display: flex; gap: 10px; align-items: center; }
 .toast[hidden] { display: none; }
 .toast svg.i { color: var(--mint); }
 .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
@@ -300,7 +300,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 }
 
 /* ═══════════════ GroomVision 2 · estilos de la app completa ═══════════════ */
-:root { --wa: #128C4A; --wa-2: #25D366; --danger-d: #E11D48; --coral-d: #EA580C; }
+:root { --wa: #1D4ED8; --wa-2: #3B82F6; --danger-d: #E11D48; --coral-d: #EA580C; }
 .phone { display: flex; flex-direction: column; }
 .logo { display: block; object-fit: contain; }
 
@@ -310,7 +310,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .appbar-actions { display: flex; align-items: center; gap: 2px; }
 .brand-mini { display: grid; place-items: center; width: 40px; height: 40px; }
 .hdr-link { font-size: 13.5px; font-weight: 700; color: var(--mint-2); padding: 8px; }
-.offline { flex: none; background: #3F2A0A; color: var(--coral-2); font-size: 12.5px; font-weight: 600; text-align: center; padding: 5px 10px; }
+.offline { flex: none; background: #FFEDD5; color: #9A3412; font-size: 12.5px; font-weight: 600; text-align: center; padding: 5px 10px; }
 
 /* Pantalla */
 .screen { position: relative; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
@@ -327,14 +327,14 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .mini-h svg.i { width: 16px; height: 16px; }
 .card p { margin: 0; color: var(--text-2); font-size: 14px; }
 .card p + p { margin-top: 6px; }
-.pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; background: rgba(45,212,191,.14); color: var(--mint-2); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+.pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; background: rgba(253,186,116,.14); color: var(--mint-2); font-size: 11px; font-weight: 700; vertical-align: 2px; }
 .pill-hi { background: rgba(251,113,133,.15); color: var(--danger); }
 .pill-mid { background: rgba(249,115,22,.15); color: var(--coral-2); }
-.pill-lo { background: rgba(45,212,191,.14); color: var(--mint-2); }
+.pill-lo { background: rgba(253,186,116,.14); color: var(--mint-2); }
 .warn-txt { display: inline-flex; align-items: center; gap: 5px; color: var(--danger); font-size: 12.5px; font-weight: 600; }
 .warn-txt svg.i { width: 15px; height: 15px; }
 .link { color: var(--mint-2); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
-.tabbar { grid-template-columns: repeat(5, 1fr); flex: none; }
+.tabbar { grid-template-columns: repeat(6, 1fr); flex: none; }
 .tab span { font-size: 11px; }
 .tab[aria-current="page"] { position: relative; }
 .tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--mint-2); }
@@ -347,7 +347,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .btn-wa { background: var(--wa); color: #fff; }
 .btn-danger { background: var(--danger-d); color: #fff; }
 .btn-danger-ghost { background: transparent; color: var(--danger); border: 1px solid rgba(251,113,133,.45); }
-.btn-gplay { background: #F8FAFC; color: #0F172A; }
+.btn-gplay { background: #0F172A; color: #FFFFFF; }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-col { display: flex; flex-direction: column; gap: 8px; }
 .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: rot .8s linear infinite; }
@@ -362,7 +362,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .field input:disabled { opacity: .6; }
 .field input[type=date], .field input[type=time] { color-scheme: dark; min-height: 46px; }
 .field-l { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
-.form-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(251,113,133,.12); border: 1px solid rgba(251,113,133,.45); color: #FFE4E9; font-size: 13.5px; }
+.form-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(251,113,133,.12); border: 1px solid rgba(251,113,133,.45); color: #9F1239; font-size: 13.5px; }
 .pw-wrap { position: relative; }
 .pw-wrap input { padding-right: 48px; }
 .pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); border-radius: 10px; }
@@ -415,7 +415,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .li { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; text-align: left; }
 .list.card .li + .li { border-top: 1px solid var(--line); }
 .card.li { padding: 12px 14px; }
-.li-ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--surface-2); color: #fff; flex: none; }
+.li-ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #EFF6FF; color: var(--cobalt); flex: none; }
 .li-ic svg.i { width: 19px; height: 19px; }
 .li-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .li-main b { font-size: 14.5px; font-weight: 700; }
@@ -441,7 +441,7 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
 .ticks li { position: relative; padding-left: 18px; }
 .ticks li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--mint-2); }
-.vet-card { border-color: rgba(13,148,136,.5); }
+.vet-card { border-color: rgba(37,99,235,.45); }
 
 /* Acceso */
 .splash { justify-content: center; align-items: center; }
@@ -456,7 +456,7 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .onb { justify-content: center; text-align: center; gap: 18px; padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px)); }
 .onb .skip { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; color: var(--muted); font-weight: 700; padding: 8px; }
 .onb-art { width: 150px; height: 150px; border-radius: 44px; margin: 0 auto 6px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); animation: fadeUp .4s ease both; }
-.onb-art svg.i { width: 72px; height: 72px; stroke-width: 1.6; filter: brightness(1.5); }
+.onb-art svg.i { width: 72px; height: 72px; stroke-width: 1.6; }
 .onb h2 { margin: 0; font-size: 26px; font-weight: 800; }
 .onb p { margin: 0 auto; color: var(--text-2); max-width: 32ch; }
 .steps { display: flex; justify-content: center; gap: 6px; }
@@ -493,7 +493,7 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .pet-av, .user-av { border-radius: 30%; overflow: hidden; display: grid; place-items: center; flex: none; }
 .pet-av img, .user-av img { width: 100%; height: 100%; object-fit: cover; }
 .pet-av svg { width: 76%; height: 76%; }
-.user-av { border-radius: 50%; background: linear-gradient(150deg, var(--cobalt), var(--mint)); font-weight: 800; color: #fff; }
+.user-av { border-radius: 50%; background: linear-gradient(150deg, var(--cobalt), var(--cobalt-2)); font-weight: 800; color: #fff; }
 .alert-banner { margin: 0; width: 100%; }
 .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .qa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 10px 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--text-2); text-align: center; line-height: 1.25; }
@@ -520,7 +520,7 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .viewer3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
 .viewer3d .hotspots { position: absolute; inset: 0; pointer-events: none; }
 .vtools, .hint, .zone-sheet { z-index: 2; }
-.vbadge { pointer-events: auto; display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 99px; background: rgba(15,23,42,.7); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); align-self: center; }
+.vbadge { pointer-events: auto; display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 99px; background: rgba(255,255,255,.88); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); align-self: center; }
 .breed-card { display: flex; flex-direction: column; gap: 2px; }
 .breed-card b { font-size: 17px; }
 .breed-card span { font-size: 13px; color: var(--muted); }
@@ -533,7 +533,7 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .style-card, .style-hero { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; }
 .style-hero h2 { margin: 0; font-size: 20px; }
 .style-hero p { margin: 2px 0 0; color: var(--muted); }
-.st-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(124,58,237,.2); color: #C4B5FD; flex: none; }
+.st-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(37,99,235,.12); color: var(--cobalt); flex: none; }
 .st-ic.big { width: 56px; height: 56px; }
 .style-card .pill { align-self: flex-start; margin-top: 4px; }
 
@@ -578,8 +578,8 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 .map-screen .map-slot { position: relative; height: 46%; min-height: 220px; flex: none; }
 .map-slot .map-wrap { position: absolute; inset: 0; height: auto; border-bottom: 1px solid var(--line); }
 .map-slot .map-filters { z-index: 6; }
-.place.mine { border-color: rgba(124,58,237,.55); }
-.sp-badge.mine { background: #7C3AED; color: #fff; }
+.place.mine { border-color: rgba(15,23,42,.35); }
+.sp-badge.mine { background: #0F172A; color: #fff; }
 .p-top { display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; }
 .place-hero { display: flex; gap: 14px; align-items: center; }
 .place-hero p { margin: 2px 0 6px; color: var(--muted); font-size: 13.5px; }
@@ -595,17 +595,17 @@ svg.chev { width: 18px; height: 18px; color: var(--muted); }
 /* Perfil */
 .me-card { display: flex; gap: 14px; align-items: center; }
 .me-card p { margin: 2px 0 6px; color: var(--muted); font-size: 13.5px; word-break: break-all; }
-.plan-strip { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: linear-gradient(120deg, rgba(37,99,235,.25), rgba(13,148,136,.2)); border-color: rgba(96,165,250,.35); }
+.plan-strip { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: linear-gradient(120deg, rgba(37,99,235,.12), rgba(249,115,22,.12)); border-color: rgba(37,99,235,.3); }
 .plan-strip > svg.i { color: var(--coral); width: 26px; height: 26px; }
 .plan-strip.on > svg.i { color: #FBBF24; }
-.wa-hero { display: flex; gap: 14px; align-items: center; border-color: rgba(37,211,102,.4); background: linear-gradient(120deg, rgba(18,140,74,.25), var(--surface)); }
+.wa-hero { display: flex; gap: 14px; align-items: center; border-color: rgba(37,99,235,.35); background: linear-gradient(120deg, rgba(37,99,235,.12), var(--surface)); }
 .wa-hero > svg.i { width: 40px; height: 40px; color: var(--wa-2); }
 .wa-hero div { display: flex; flex-direction: column; gap: 2px; }
 .wa-hero b { font-size: 16px; }
 .wa-hero span { font-size: 13px; color: var(--text-2); }
-.wa-preview { margin: 0; white-space: pre-wrap; font: inherit; font-size: 13px; background: #0B3B26; color: #DCFCE7; border-radius: 14px 14px 14px 4px; padding: 10px 12px; max-height: 160px; overflow-y: auto; }
+.wa-preview { margin: 0; white-space: pre-wrap; font: inherit; font-size: 13px; background: #EFF6FF; color: #0F172A; border: 1px solid #BFDBFE; border-radius: 14px 14px 14px 4px; padding: 10px 12px; max-height: 160px; overflow-y: auto; }
 .pw-ic { width: 56px; height: 56px; border-radius: 18px; background: rgba(249,115,22,.15); color: var(--coral); display: grid; place-items: center; }
-.pw-ic.ok { background: rgba(45,212,191,.15); color: var(--mint-2); }
+.pw-ic.ok { background: rgba(253,186,116,.15); color: var(--mint-2); }
 .price-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg); }
 .big-price { font-size: 28px; font-weight: 800; }
 .co-sum ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13.5px; color: var(--text-2); }
@@ -633,6 +633,72 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .phone[data-chrome="auth"] .toast, .phone[data-chrome="bare"] .toast { bottom: 24px; }
 .modal-card .btn-row { margin-top: 4px; }
 @media (min-width: 980px) { .stage { grid-template-columns: minmax(0, 360px) 412px; } }
+
+/* Íconos de lista con color propio (fondo sólido) */
+.li-ic[style*="background"] { color: #fff; }
+
+/* ═════ Fase 4 corregida: interfaz más gráfica ═════ */
+.home .pet-hero { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); border: 0; color: #fff; box-shadow: 0 10px 24px rgba(37,99,235,.25); }
+.home .pet-hero .ph-main b { font-size: 19px; }
+.ph-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ph-tags i { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: #fff; }
+.home .pet-hero .chev { color: #fff; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+.stat b { font-size: 22px; font-weight: 800; line-height: 1.1; color: var(--text); }
+.stat > span:last-child { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.stat-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #EFF6FF; color: var(--cobalt); margin-bottom: 4px; }
+.stat-ic svg.i { width: 19px; height: 19px; }
+.stat.hot { border-color: rgba(249,115,22,.45); background: #FFF7ED; }
+.stat.hot .stat-ic { background: #FFEDD5; color: var(--coral-d); }
+.stat.hot b { color: var(--coral-d); }
+.qa-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qa { min-height: 82px; gap: 7px; font-size: 12px; font-weight: 700; color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+.qa-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.qa-ic.b { background: #DBEAFE; color: #1D4ED8; }
+.qa-ic.o { background: #FFEDD5; color: #C2410C; }
+.qa .qa-ic svg.i { width: 23px; height: 23px; color: inherit; }
+.tip { flex-direction: row; align-items: center; gap: 12px; }
+.tip-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #FFEDD5; color: var(--coral-d); flex: none; }
+.tip-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tip .chev { color: var(--muted); }
+.onb p { font-size: 17px; font-weight: 600; color: var(--text-2); }
+.onb-art { width: 170px; height: 170px; border-radius: 50px; }
+
+/* ═════ Escáner (nueva función) ═════ */
+.tab[data-tab="scan"] svg.i { width: 40px; height: 30px; padding: 5px 9px; margin-top: -4px; border-radius: 12px; background: #EA580C; color: #fff; box-shadow: 0 4px 10px rgba(234,88,12,.35); }
+.tab[data-tab="scan"][aria-current="page"]::before { display: none; }
+.scan-hero { display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, #2563EB, #1D4ED8); border: 0; color: #fff; }
+.scan-hero.done { background: linear-gradient(135deg, #F97316, #EA580C); }
+.ring { width: 78px; height: 78px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(#FDBA74 var(--deg), rgba(255,255,255,.22) 0); }
+.scan-hero.done .ring { background: conic-gradient(#fff var(--deg), rgba(255,255,255,.22) 0); }
+.ring > div { width: 62px; height: 62px; border-radius: 50%; background: #1D4ED8; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.scan-hero.done .ring > div { background: #EA580C; }
+.ring b { font-size: 19px; font-weight: 800; }
+.ring span { font-size: 10.5px; font-weight: 700; opacity: .85; text-transform: uppercase; letter-spacing: .05em; }
+.sh-txt { display: flex; flex-direction: column; gap: 2px; }
+.sh-txt b { font-size: 18px; font-weight: 800; }
+.sh-txt span { font-size: 13.5px; opacity: .9; }
+.scan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.scan-slot { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1.5px dashed #93C5FD; display: grid; place-items: center; padding: 0; }
+.scan-slot.has { border: 2px solid var(--coral); }
+.scan-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ang-art { width: 70%; height: 70%; margin-bottom: 14px; }
+.ss-lbl { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 4px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,.92); color: var(--text); }
+.ss-lbl i { font-style: normal; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: var(--cobalt); color: #fff; font-size: 10px; }
+.scan-slot.has .ss-lbl i { background: var(--coral-d); }
+.ss-lbl svg.i { width: 14px; height: 14px; color: var(--coral-d); stroke-width: 3; }
+.ss-warn { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #FFEDD5; color: #C2410C; }
+.ss-warn svg.i { width: 15px; height: 15px; }
+.scan-tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.scan-tips > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; background: #EFF6FF; color: #1D4ED8; font-size: 12px; font-weight: 700; text-align: center; }
+.scan-tips svg.i { width: 22px; height: 22px; }
+.ang-big { display: grid; place-items: center; }
+.ang-big .ang-art { width: 140px; height: 140px; margin: 0; }
+.ang-photo { width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; }
+.scan-full { width: 100%; border-radius: 18px; object-fit: contain; max-height: 62vh; background: var(--surface-2); }
+.scan-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.scan-pager span { font-weight: 700; color: var(--muted); }
 
 </style>
 </head>
@@ -1091,7 +1157,7 @@ const LS = {
 };
 
 const blankData = () => ({
-  pets: [], activePet: null, conds: [], vaccines: [], visits: [], appts: [], places: [], notifsRead: [],
+  pets: [], activePet: null, conds: [], vaccines: [], visits: [], appts: [], places: [], notifsRead: [], scans: [],
   plan: { id: 'demo', since: null, paid: 0 },
   settings: { notif: { appts: true, vaccines: true, alerts: true, promos: false }, units: 'kg' },
   wa: { phone: '', linked: false, consent: false, prefs: { appts: true, vaccines: true, alerts: true } },
@@ -1422,7 +1488,7 @@ const GV3D = (() => {
     return N;
   }
   function buildGround(scale) {
-    const P = [], C = [], I = [], seg = 64, mint = [0.18, 0.83, 0.75];
+    const P = [], C = [], I = [], seg = 64, mint = [0.15, 0.39, 0.92];
     P.push(0, 0.001, -0.03); C.push(0, 0, 0, 0.5);
     for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2; P.push(Math.cos(a) * 0.36 * scale, 0.001, -0.03 + Math.sin(a) * 0.66 * scale); C.push(0, 0, 0, 0); }
     for (let i = 1; i <= seg; i++) I.push(0, i, i + 1);
@@ -1499,7 +1565,7 @@ const GV3D = (() => {
           const mat = pr.material != null ? json.materials[pr.material] : {};
           const pbr = mat.pbrMetallicRoughness || {};
           const key = pr.material != null ? pr.material : -1;
-          if (!batches.has(key)) batches.set(key, { P: [], N: [], U: [], I: [], color: pbr.baseColorFactor || [0.85, 0.8, 0.75, 1], texIndex: pbr.baseColorTexture ? pbr.baseColorTexture.index : null });
+          if (!batches.has(key)) batches.set(key, { P: [], N: [], U: [], I: [], color: pbr.baseColorFactor || (pbr.baseColorTexture ? [1, 1, 1, 1] : [0.85, 0.8, 0.75, 1]), texIndex: pbr.baseColorTexture ? pbr.baseColorTexture.index : null });
           const bt = batches.get(key), base = bt.P.length / 3;
           for (let k = 0; k < cnt; k++) {
             const x = pos[k * 3], y = pos[k * 3 + 1], z = pos[k * 3 + 2];
@@ -1535,7 +1601,7 @@ const GV3D = (() => {
       const p = anchors[z] ? T(anchors[z]) : fallback[z];
       zones[z] = { p, n: norm([p[0] * 2, p[1] - 0.6, p[2]]), fromFile: !!anchors[z] };
     }
-    return { batches: out, zones, height: 1.2, found: Object.keys(anchors) };
+    return { batches: out, zones, height: 1.2, len: Math.max(W, Dz), found: Object.keys(anchors) };
   }
 
   /* ── Matrices ── */
@@ -1581,9 +1647,9 @@ const GV3D = (() => {
       vec4 b = uBase; if(uUseTex>0.5){ b *= texture2D(uTex, vUV); } if(b.a<0.4) discard;
       vec3 N=normalize(vN); if(!gl_FrontFacing) N=-N; vec3 V=normalize(uEye-vP); vec3 L=normalize(vec3(0.45,0.85,0.55));
       float ndl=dot(N,L); float wrap=ndl*0.5+0.5; float diff=mix(max(ndl,0.0), wrap*wrap, 0.6);
-      vec3 amb = mix(vec3(0.30,0.26,0.25), vec3(0.58,0.66,0.86), N.y*0.5+0.5)*0.6;
+      vec3 amb = mix(vec3(0.56,0.54,0.54), vec3(0.80,0.84,0.94), N.y*0.5+0.5)*0.78;
       float rim = pow(1.0-max(dot(N,V),0.0), 2.6);
-      vec3 col = b.rgb*(amb + vec3(1.0,0.95,0.88)*diff*0.82) + vec3(0.38,0.58,1.0)*rim*0.25;
+      vec3 col = b.rgb*(amb + vec3(1.0,0.96,0.90)*diff*0.48) + vec3(0.38,0.58,1.0)*rim*0.16;
       gl_FragColor = vec4(col, 1.0);
     }`;
 
@@ -1639,7 +1705,7 @@ const GV3D = (() => {
       hsLayer.appendChild(el); anchorEls.push({ id: z, p: zones[z].p, n: zones[z].n, el });
     }
   }
-  function frameHeight(h) { const s = h / 1.2; Object.assign(HOME, { dist: 3.6 * s, ty: 0.66 * s }); Object.assign(goal, HOME); }
+  function frameHeight(h, len) { const s = h / 1.2, f = Math.max(s, (len || 0) / 1.3); Object.assign(HOME, { dist: 3.6 * f, ty: 0.66 * s }); Object.assign(goal, HOME); }
 
   async function useProcedural(breed) {
     freeModel();
@@ -1665,7 +1731,7 @@ const GV3D = (() => {
       return o;
     });
     model = { kind: 'glb', draws };
-    setAnchors(g.zones); frameHeight(1.2);
+    setAnchors(g.zones); frameHeight(1.2, g.len);
     listeners.model({ kind: 'glb', breed: breedId, source, found: g.found });
     return g;
   }
@@ -1811,15 +1877,15 @@ const GVMap = (() => {
   function drawBg() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#101A2E'; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#EEF2F7'; ctx.fillRect(0, 0, W, H);
     if (!streets || tilesOk) return;
     const mpp = 156543.03 * Math.cos(center.lat * Math.PI / 180) / Math.pow(2, zoom);
     const path = pts => { ctx.beginPath(); pts.forEach((p, i) => { const s = toScreen(p.lat, p.lng); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); };
-    ctx.fillStyle = '#12352F'; for (const p of streets.parks) { path(p); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = '#DCE7F5'; for (const p of streets.parks) { path(p); ctx.closePath(); ctx.fill(); }
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#173A63'; ctx.lineWidth = Math.max(6, 70 / mpp); path(streets.river); ctx.stroke();
-    ctx.strokeStyle = '#1E2A42'; ctx.lineWidth = Math.max(1.5, 10 / mpp); for (const s of streets.minor) { path(s); ctx.stroke(); }
-    ctx.strokeStyle = '#2B3A5A'; ctx.lineWidth = Math.max(3, 20 / mpp); for (const s of streets.major) { path(s); ctx.stroke(); }
+    ctx.strokeStyle = '#BFDBFE'; ctx.lineWidth = Math.max(6, 70 / mpp); path(streets.river); ctx.stroke();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1.5, 10 / mpp); for (const s of streets.minor) { path(s); ctx.stroke(); }
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = Math.max(3, 20 / mpp); for (const s of streets.major) { path(s); ctx.stroke(); }
   }
   function drawTiles() {
     if (!navigator.onLine && !tilesOk) return;
@@ -1843,7 +1909,7 @@ const GVMap = (() => {
     for (const [k, img] of tileImgs) if (!want.has(k)) { img.remove(); tileImgs.delete(k); }
   }
   const PIN_SHAPE = c => `<svg class="shape" viewBox="0 0 34 42"><path d="M17 41C17 41 2 26.5 2 16.5a15 15 0 0 1 30 0C32 26.5 17 41 17 41z" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
-  const placeColor = p => p.sp ? '#F97316' : p.mine ? '#7C3AED' : (p.type === 'vet' ? '#0D9488' : '#2563EB');
+  const placeColor = p => p.sp ? '#F97316' : p.mine ? '#0F172A' : (p.type === 'vet' ? '#60A5FA' : '#2563EB');
   const placeIcon = p => p.sp ? 'star' : (p.type === 'vet' ? 'cross' : 'scissors');
   function drawPins() {
     pinsEl.querySelectorAll('.pin').forEach(el => {
@@ -2027,7 +2093,7 @@ const Screens = {};
 const Router = (() => {
   let stack = [], current = null, cleanup = null, depth = 0;
   const TABS = [
-    { id: 'home', label: 'Inicio', ic: 'home' }, { id: 'viewer', label: 'Visor 3D', ic: 'cube' }, { id: 'carnet', label: 'Carnet', ic: 'card' },
+    { id: 'home', label: 'Inicio', ic: 'home' }, { id: 'viewer', label: 'Visor 3D', ic: 'cube' }, { id: 'scan', label: 'Escanear', ic: 'camera' }, { id: 'carnet', label: 'Carnet', ic: 'card' },
     { id: 'map', label: 'Clínicas', ic: 'pin' }, { id: 'profile', label: 'Perfil', ic: 'user' },
   ];
   function render() {
@@ -2124,9 +2190,9 @@ Screens.splash = {
 
 /* 2 · Presentación (3 pasos) */
 const ONB = [
-  { ic: 'cube', color: 'var(--cobalt)', title: 'Ver antes de cortar', text: 'Elige el corte en un modelo 3D de la raza de tu perro y toca cada zona para ver la técnica: cuchilla, tijera y dirección.' },
-  { ic: 'card', color: 'var(--danger-d)', title: 'Su salud, a la vista', text: 'Registra enfermedades, alergias y vacunas. Las alertas se marcan sobre el cuerpo del perro para que el groomer las vea antes de empezar.' },
-  { ic: 'whatsapp', color: 'var(--wa)', title: 'Clínicas y WhatsApp', text: 'Encuentra veterinarias y peluquerías cerca, agenda citas y envía la ficha de tu perro por WhatsApp con un toque.' },
+  { ic: 'cube', color: 'var(--cobalt)', title: 'Ver antes de cortar', text: 'El corte en 3D, zona por zona.' },
+  { ic: 'card', color: 'var(--danger-d)', title: 'Su salud, a la vista', text: 'Alertas marcadas sobre su cuerpo.' },
+  { ic: 'camera', color: 'var(--coral-d)', title: 'Escanea y comparte', text: 'Fotos guiadas, clínicas y WhatsApp.' },
 ];
 Screens.onboarding = {
   auth: false, chrome: 'bare', cls: 'onb',
@@ -2334,26 +2400,22 @@ Screens.home = {
     const ap = DB.forPet('appts', p.id).filter(a => a.status !== 'cancelada' && a.status !== 'completada' && daysUntil(a.date) >= 0).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time))[0];
     const vac = DB.forPet('vaccines', p.id).filter(v => v.next).sort((x, y) => x.next.localeCompare(y.next))[0];
     const tip = DISEASES[(new Date().getDate() + p.name.length) % DISEASES.length];
+    const dd = x => { const d = daysUntil(x); return d < 0 ? '!' : d === 0 ? 'Hoy' : d + ' d'; };
+    const kg = p.weight ? String(p.weight).replace('.', ',') + ' kg' : '';
+    const QA = [['viewer', 'cube', 'Corte 3D', 'b'], ['scan', 'camera', 'Escanear', 'o'], ['appt-form', 'cal', 'Cita', 'b'], ['cond-form', 'cross', 'Afección', 'o'],
+      ['#share', 'whatsapp', 'Ficha', 'b'], ['map', 'pin', 'Clínicas', 'o'], ['diseases', 'book', 'Salud', 'b'], ['vaccines', 'syringe', 'Vacunas', 'o']];
     return `<h2 class="hello">${hi}, ${esc(first)}</h2>
       ${View.petSwitcher(p.id)}
-      <button class="card pet-hero" data-go="pet-detail?id=${p.id}">${View.petAvatar(p, 64)}<span class="ph-main"><b>${esc(p.name)}</b><span>${esc(b.name)} · ${esc(p.sex || '')} · ${ageText(p.birth)}</span></span>${icon('right', 'i chev')}</button>
+      <button class="card pet-hero" data-go="pet-detail?id=${p.id}">${View.petAvatar(p, 64)}<span class="ph-main"><b>${esc(p.name)}</b><span class="ph-tags"><i>${esc(b.name)}</i><i>${ageText(p.birth)}</i>${kg ? `<i>${kg}</i>` : ''}</span></span>${icon('right', 'i chev')}</button>
       ${conds.length ? `<button class="alert-banner" data-go="carnet">${icon('alert')}<div><b>${esc(p.name)} tiene ${conds.length} alerta${conds.length > 1 ? 's' : ''} activa${conds.length > 1 ? 's' : ''}</b><span>${esc(conds.map(c => c.name).slice(0, 2).join(' · '))}</span></div></button>` : ''}
-      <div class="qa-grid">
-        <button class="qa" data-go="viewer">${icon('cube')}<span>Ver corte en 3D</span></button>
-        <button class="qa" data-go="appt-form">${icon('cal')}<span>Agendar cita</span></button>
-        <button class="qa" data-go="cond-form">${icon('plus')}<span>Agregar afección</span></button>
-        <button class="qa" id="qaShare">${icon('whatsapp')}<span>Enviar ficha</span></button>
-        <button class="qa" data-go="map">${icon('pin')}<span>Clínicas cerca</span></button>
-        <button class="qa" data-go="diseases">${icon('book')}<span>Enfermedades</span></button>
+      <div class="stat-row">
+        <button class="stat ${conds.length ? 'hot' : ''}" data-go="carnet"><span class="stat-ic">${icon('alert')}</span><b class="tnum">${conds.length}</b><span>Alertas</span></button>
+        <button class="stat" data-go="vaccines"><span class="stat-ic">${icon('syringe')}</span><b class="tnum">${vac ? dd(vac.next) : '—'}</b><span>Vacuna</span></button>
+        <button class="stat" data-go="${ap ? 'appt-detail?id=' + ap.id : 'appts'}"><span class="stat-ic">${icon('cal')}</span><b class="tnum">${ap ? dd(ap.date) : '—'}</b><span>Cita</span></button>
       </div>
-      <div class="sec-title"><h3>Próxima cita</h3><button data-go="appts">Ver todas</button></div>
-      ${ap ? View.item({ ic: 'cal', color: 'var(--cobalt)', title: esc(ap.placeName || 'Cita'), sub: `${fmtDateLong(ap.date)} · ${ap.time} · ${relDays(daysUntil(ap.date))}`, go: 'appt-detail?id=' + ap.id, cls: 'card' })
-        : `<button class="card dashed" data-go="appt-form">${icon('plus')} Agendar una cita de grooming o veterinaria</button>`}
-      <div class="sec-title"><h3>Vacunas y desparasitación</h3><button data-go="vaccines">Ver</button></div>
-      ${vac ? View.item({ ic: 'syringe', color: daysUntil(vac.next) < 0 ? 'var(--danger-d)' : 'var(--mint)', title: esc(vac.name), sub: `Próxima dosis: ${fmtDate(vac.next)} (${relDays(daysUntil(vac.next))})`, go: 'vaccines', cls: 'card' })
-        : `<button class="card dashed" data-go="vaccines">${icon('plus')} Registrar vacunas</button>`}
+      <div class="qa-grid">${QA.map(([to, ic, label, c]) => `<button class="qa" ${to === '#share' ? 'id="qaShare"' : `data-go="${to}"`}><span class="qa-ic ${c}">${icon(ic)}</span><span>${label}</span></button>`).join('')}</div>
       <div class="sec-title"><h3>Consejo del día</h3></div>
-      <button class="card tip" data-go="disease-detail?id=${tip.id}"><span class="tip-tag">${esc(tip.cat)}</span><b>${esc(tip.name)}</b><span>${esc(tip.groom[0])}.</span></button>`;
+      <button class="card tip" data-go="disease-detail?id=${tip.id}"><span class="tip-ic">${icon('info')}</span><span class="tip-txt"><span class="tip-tag">${esc(tip.cat)}</span><b>${esc(tip.name)}</b></span>${icon('right', 'i chev')}</button>`;
   },
   mount(el) {
     bindPetChips(el, () => Router.refresh());
@@ -2443,7 +2505,7 @@ Screens['pet-detail'] = {
         ${View.item({ ic: 'syringe', color: 'var(--mint)', title: 'Vacunas y desparasitación', sub: `${vac.length} registro${vac.length === 1 ? '' : 's'}`, go: 'vaccines?pet=' + pet.id })}
         ${View.item({ ic: 'scissors', color: 'var(--cobalt)', title: 'Historial de cortes', sub: visits.length ? `Último: ${fmtDate(visits.sort((a, c) => c.date.localeCompare(a.date))[0].date)}` : 'Sin cortes registrados', go: 'visits?pet=' + pet.id })}
         ${View.item({ ic: 'cal', color: 'var(--coral-d)', title: 'Citas', sub: ap.length ? `Próxima: ${fmtDate(ap.sort((a, c) => a.date.localeCompare(c.date))[0].date)}` : 'Sin citas próximas', go: 'appts?pet=' + pet.id })}
-        ${View.item({ ic: 'star', color: '#7C3AED', title: 'Corte preferido', sub: st ? esc(st.name) : 'Elegir un corte', go: 'styles?breed=' + pet.breed + '&pet=' + pet.id })}
+        ${View.item({ ic: 'star', color: 'var(--coral-d)', title: 'Corte preferido', sub: st ? esc(st.name) : 'Elegir un corte', go: 'styles?breed=' + pet.breed + '&pet=' + pet.id })}
       </div>
       ${pet.temperament || pet.notes ? `<div class="card"><h4 class="mini-h">Notas para el groomer</h4>${pet.temperament ? `<p>${esc(pet.temperament)}</p>` : ''}${pet.notes ? `<p>${esc(pet.notes)}</p>` : ''}</div>` : ''}
       ${pet.chip ? `<p class="fine">Microchip: ${esc(pet.chip)}</p>` : ''}
@@ -2456,7 +2518,7 @@ Screens['pet-detail'] = {
     const a = $('#pdActive'); if (a) a.addEventListener('click', () => { setActivePet(pet.id); UI.toast(`${pet.name} es ahora el perro activo.`); Router.refresh(); });
     $('#pdDel').addEventListener('click', async () => {
       if (!await UI.confirm({ title: `¿Eliminar a ${pet.name}?`, text: 'Se borrarán también su carnet, vacunas, citas e historial. No se puede deshacer.', ok: 'Eliminar', danger: true })) return;
-      for (const l of ['conds', 'vaccines', 'visits', 'appts']) DB.d[l] = DB.d[l].filter(x => x.petId !== pet.id);
+      for (const l of ['conds', 'vaccines', 'visits', 'appts', 'scans']) DB.d[l] = DB.d[l].filter(x => x.petId !== pet.id);
       DB.d.pets = DB.d.pets.filter(x => x.id !== pet.id); if (DB.d.activePet === pet.id) DB.d.activePet = DB.d.pets[0] ? DB.d.pets[0].id : null;
       DB.save(); UI.toast(`${pet.name} se eliminó.`); go('pets', {}, { replace: true });
     });
@@ -2510,7 +2572,7 @@ Screens.viewer = {
     }
     function closeZone() { zone = null; $('#zoneSheet').classList.add('closed'); GV3D.setSheet(false); GV3D.clearSelection(); }
     GV3D.onSelect(openZone);
-    GV3D.onModel(info => { const t = $('#vModel'); if (!t) return; t.hidden = false; t.textContent = info.kind === 'glb' ? 'Modelo Blender' : 'Modelo base'; t.title = info.kind === 'glb' ? `Modelo .glb cargado desde el ${info.source}` : 'Modelo hecho con código'; });
+    GV3D.onModel(info => { const t = $('#vModel'); if (!t) return; t.hidden = false; t.textContent = info.kind === 'glb' ? 'Modelo 3D' : 'Modelo base'; t.title = info.kind === 'glb' ? `Modelo .glb cargado desde el ${info.source}` : 'Modelo hecho con código'; });
     function load() { closeZone(); GV3D.setBreed(viewerBreed, names()); banner(); }
     $$('#breedChips .chip').forEach(c => c.addEventListener('click', () => {
       const b = BREED_BY_ID[c.dataset.b];
@@ -2599,6 +2661,11 @@ Screens.carnet = {
     const vac = DB.forPet('vaccines', pet.id).sort((x, y) => (x.next || 'z').localeCompare(y.next || 'z')).slice(0, 3);
     return `${View.petSwitcher(pet.id)}
       <div class="card pet-mini">${View.petAvatar(pet, 48)}<div><b>${esc(pet.name)}</b><span>${esc(b.name)} · ${ageText(pet.birth)}${pet.weight ? ' · ' + String(pet.weight).replace('.', ',') + ' kg' : ''}</span></div></div>
+      <div class="stat-row">
+        <button class="stat ${act.length ? 'hot' : ''}" data-go="cond-form"><span class="stat-ic">${icon('alert')}</span><b class="tnum">${act.length}</b><span>Alertas</span></button>
+        <button class="stat" data-go="vaccines"><span class="stat-ic">${icon('syringe')}</span><b class="tnum">${DB.forPet('vaccines', pet.id).length}</b><span>Vacunas</span></button>
+        <button class="stat" data-go="visits"><span class="stat-ic">${icon('scissors')}</span><b class="tnum">${DB.forPet('visits', pet.id).length}</b><span>Cortes</span></button>
+      </div>
       <div class="sec-title"><h3>Alertas activas</h3><button data-go="cond-form">+ Agregar</button></div>
       ${act.length ? act.map(c => `<div class="card cond ${c.sev}">
           <div class="cond-top"><h4>${esc(c.name)}</h4>${View.sev(c.sev)}</div>
@@ -2612,7 +2679,7 @@ Screens.carnet = {
       <div class="card rows">${res.length ? res.map(c => `<button class="row" data-go="cond-detail?id=${c.id}"><div><b>${esc(c.name)}</b><span class="sub">${esc(zoneName(pet.breed, c.zone))} · ${c.resolvedAt ? 'resuelta el ' + fmtDate(c.resolvedAt) : 'resuelta'}</span></div><span class="sev ok">Resuelta</span></button>`).join('') : '<div class="empty">Sin registros anteriores.</div>'}</div>
       <div class="list card">
         ${View.item({ ic: 'scissors', color: 'var(--cobalt)', title: 'Historial de cortes', sub: `${DB.forPet('visits', pet.id).length} cortes registrados`, go: 'visits' })}
-        ${View.item({ ic: 'book', color: '#7C3AED', title: 'Guía de enfermedades', sub: 'Piel, oídos, parásitos y más', go: 'diseases' })}
+        ${View.item({ ic: 'book', color: 'var(--coral-d)', title: 'Guía de enfermedades', sub: 'Piel, oídos, parásitos y más', go: 'diseases' })}
       </div>`;
   },
   mount(el, p) {
@@ -3003,7 +3070,7 @@ Screens.map = {
       const ps = GVMap.places().filter(p => mapFilter === 'all' || p.type === mapFilter).sort((a, b) => ((b.mine ? 2 : b.sp ? 1 : 0) - (a.mine ? 2 : a.sp ? 1 : 0)) || (a.dist - b.dist));
       $('#placeList').innerHTML = `<button class="biz" data-go="plans?focus=clinic">${icon('store')}<div><b>¿Tienes una clínica o peluquería?</b><span>Aparece destacado en el mapa por $9.99 al mes</span></div></button>` +
         ps.map(p => `<div class="place ${p.sp ? 'sp' : ''} ${p.mine ? 'mine' : ''} ${p.id === mapOpen ? 'sel' : ''}" data-id="${p.id}">
-          <button class="p-top" data-pick="${p.id}"><span class="p-ico" style="background:${p.sp ? '#F97316' : p.mine ? '#7C3AED' : p.type === 'vet' ? '#0D9488' : '#2563EB'}">${icon(p.type === 'vet' ? 'cross' : 'scissors')}</span>
+          <button class="p-top" data-pick="${p.id}"><span class="p-ico" style="background:${p.sp ? '#F97316' : p.mine ? '#0F172A' : p.type === 'vet' ? '#60A5FA' : '#2563EB'}">${icon(p.type === 'vet' ? 'cross' : 'scissors')}</span>
             <span class="p-main"><b>${p.sp ? `<span class="sp-badge">${icon('star')}Destacado</span>` : ''}${p.mine ? '<span class="sp-badge mine">Mío</span>' : ''}${esc(p.name)}</b><span class="sub">${typeName[p.type]}${p.rating ? ` · ★ ${p.rating.toFixed(1).replace('.', ',')} (${p.reviews})` : ''}</span>${p.open ? `<br><span class="sub">${openStatus(p)}</span>` : p.address ? `<br><span class="sub">${esc(p.address)}</span>` : ''}</span>
             <span class="p-dist tnum">${fmtDist(p.dist)}</span></button>
           <div class="p-more" ${p.id === mapOpen ? '' : 'hidden'}>${p.services ? `<div class="svc">${p.services.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
@@ -3026,7 +3093,7 @@ Screens['place-detail'] = {
   title: 'Detalle del lugar', parentTab: 'map',
   render(p) {
     const pl = GVMap.place(p.id); if (!pl) return View.empty('pin', 'No encontramos este lugar', '', '');
-    return `<div class="card place-hero"><span class="p-ico big" style="background:${pl.sp ? '#F97316' : pl.mine ? '#7C3AED' : pl.type === 'vet' ? '#0D9488' : '#2563EB'}">${icon(pl.type === 'vet' ? 'cross' : 'scissors')}</span><div><h2 class="h2s">${esc(pl.name)}</h2><p>${typeName[pl.type]} · a ${fmtDist(pl.dist)}</p>${pl.sp ? `<span class="sp-badge">${icon('star')}Destacado</span>` : ''}</div></div>
+    return `<div class="card place-hero"><span class="p-ico big" style="background:${pl.sp ? '#F97316' : pl.mine ? '#0F172A' : pl.type === 'vet' ? '#60A5FA' : '#2563EB'}">${icon(pl.type === 'vet' ? 'cross' : 'scissors')}</span><div><h2 class="h2s">${esc(pl.name)}</h2><p>${typeName[pl.type]} · a ${fmtDist(pl.dist)}</p>${pl.sp ? `<span class="sp-badge">${icon('star')}Destacado</span>` : ''}</div></div>
       <dl class="kv card">${pl.open ? `<dt>Horario</dt><dd>${openStatus(pl)}</dd>` : ''}${pl.rating ? `<dt>Calificación</dt><dd>★ ${pl.rating.toFixed(1).replace('.', ',')} (${pl.reviews} reseñas)</dd>` : ''}${pl.address ? `<dt>Dirección</dt><dd>${esc(pl.address)}</dd>` : ''}${pl.wa ? `<dt>WhatsApp</dt><dd>${esc(WA.pretty(pl.wa))}</dd>` : ''}${pl.phone ? `<dt>Teléfono</dt><dd>${esc(pl.phone)}</dd>` : ''}</dl>
       ${pl.services ? `<div class="svc">${pl.services.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
       <div class="btn-col">
@@ -3101,8 +3168,8 @@ Screens.profile = {
         ${View.item({ ic: 'user', color: 'var(--cobalt)', title: 'Editar perfil', sub: 'Nombre, foto y ciudad', go: 'profile-edit' })}
         ${View.item({ ic: 'paw', color: 'var(--coral-d)', title: 'Mis perros', sub: `${DB.d.pets.length} registrado${DB.d.pets.length === 1 ? '' : 's'}`, go: 'pets' })}
         ${View.item({ ic: 'whatsapp', color: 'var(--wa)', title: 'WhatsApp', sub: DB.d.wa.linked ? 'Vinculado · ' + esc(WA.pretty(DB.d.wa.phone)) : 'Sin vincular', go: 'whatsapp' })}
-        ${View.item({ ic: 'cal', color: '#7C3AED', title: 'Citas', sub: 'Próximas y anteriores', go: 'appts' })}
-        ${View.item({ ic: 'upload', color: 'var(--mint)', title: 'Modelos 3D', sub: 'Cargar modelos de Blender (.glb)', go: 'models' })}
+        ${View.item({ ic: 'cal', color: '#0F172A', title: 'Citas', sub: 'Próximas y anteriores', go: 'appts' })}
+        ${View.item({ ic: 'upload', color: 'var(--mint)', title: 'Modelos 3D', sub: 'Cargar modelos 3D (.glb)', go: 'models' })}
       </div>
       <div class="list card">
         ${View.item({ ic: 'gear', title: 'Ajustes', sub: 'Notificaciones, contraseña y datos', go: 'settings' })}
@@ -3318,7 +3385,7 @@ Screens.about = {
 Screens.models = {
   title: 'Modelos 3D', parentTab: 'viewer',
   render() {
-    return `<p class="lead">Carga aquí los modelos que hagas en Blender para ver cómo quedan en la app. Se guardan en este teléfono.</p>
+    return `<p class="lead">Carga aquí los modelos 3D (.glb) que prepares en Blender o con otra herramienta para ver cómo quedan en la app. Se guardan en este teléfono.</p>
       <div class="list" id="mdList">${BREEDS.map(b => `<div class="card md-row" data-b="${b.id}"><span class="ph-main"><b>${esc(b.name)}</b><span class="md-st" id="md-${b.id}">Modelo base hecho con código</span></span>
         <label class="btn btn-ghost btn-sm" for="mdf-${b.id}">${icon('upload')}Cargar .glb</label><input type="file" id="mdf-${b.id}" accept=".glb,model/gltf-binary" hidden data-b="${b.id}">
         <button class="icon-btn md-del" data-del="${b.id}" aria-label="Quitar modelo" hidden>${icon('trash')}</button></div>`).join('')}</div>
@@ -3345,6 +3412,180 @@ Screens.models = {
     }));
     $$('[data-del]', el).forEach(b => b.addEventListener('click', async () => { await ModelStore.del(b.dataset.del); UI.toast('Se volvió al modelo base.'); refresh(); }));
     refresh();
+  },
+};
+
+/* ═══════════════ Escáner: fotos guiadas del perro por ángulo ═══════════════
+   Fase 4 corregida · nueva función.
+   El tutor toma 6 fotos (frente, lados, atrás, arriba y cara). Cada foto se reduce,
+   se revisa su luz y se guarda en el teléfono. Con las 6 fotos se descarga una hoja
+   de escaneo que sirve de referencia para modelar al perro en Blender (o con una app
+   de fotogrametría) y luego cargar el .glb en Perfil > Modelos 3D. */
+'use strict';
+
+const SCAN_ANGLES = [
+  { id: 'frente', label: 'Frente', hint: 'De frente, a la altura de su pecho.' },
+  { id: 'izq', label: 'Lado izq.', hint: 'Perfil completo, de la nariz a la cola.' },
+  { id: 'der', label: 'Lado der.', hint: 'El otro perfil, a 1 metro.' },
+  { id: 'atras', label: 'Atrás', hint: 'Por detrás, con la cola visible.' },
+  { id: 'arriba', label: 'Arriba', hint: 'Desde arriba, con el lomo recto.' },
+  { id: 'cara', label: 'Cara', hint: 'Primer plano de la cara y las orejas.' },
+];
+const SCAN_BY_ID = Object.fromEntries(SCAN_ANGLES.map(a => [a.id, a]));
+
+const Scan = {
+  list(petId) { DB.d.scans = DB.d.scans || []; return DB.d.scans.filter(s => s.petId === petId); },
+  get(petId, angle) { return this.list(petId).find(s => s.angle === angle) || null; },
+  put(petId, angle, photo, dark) {
+    DB.d.scans = (DB.d.scans || []).filter(s => !(s.petId === petId && s.angle === angle));
+    DB.d.scans.unshift({ id: uid('s'), petId, angle, photo, dark, date: todayISO() });
+    DB.save();
+  },
+  del(petId, angle) { DB.d.scans = (DB.d.scans || []).filter(s => !(s.petId === petId && s.angle === angle)); DB.save(); },
+};
+
+/* Dibujo del ángulo: el perro visto desde arriba y la posición de la cámara */
+function angleArt(id) {
+  const cam = { frente: [50, 9], izq: [10, 50], der: [90, 50], atras: [50, 91], arriba: [50, 50], cara: [50, 22] }[id];
+  const [x, y] = cam;
+  return `<svg class="ang-art" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="50" cy="52" rx="15" ry="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="50" cy="27" r="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <path d="M50 78 L50 90" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+    ${id === 'arriba' ? '<circle cx="50" cy="52" r="20" fill="none" stroke="#F97316" stroke-width="2.5" stroke-dasharray="4 4"/>' : `<line x1="${x}" y1="${y}" x2="50" y2="${id === 'cara' ? 27 : 52}" stroke="#F97316" stroke-width="2.5" stroke-dasharray="4 4"/>`}
+    <circle cx="${x}" cy="${y}" r="7.5" fill="#F97316"/><circle cx="${x}" cy="${y}" r="3" fill="#fff"/>
+  </svg>`;
+}
+
+/* Revisión simple de luz: brillo medio de la foto (0 a 255) */
+function photoBrightness(dataUrl) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 24; c.height = 24;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, 24, 24);
+      const d = g.getImageData(0, 0, 24, 24).data; let s = 0;
+      for (let i = 0; i < d.length; i += 4) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      res(s / (d.length / 4));
+    };
+    img.onerror = () => res(128); img.src = dataUrl;
+  });
+}
+
+/* Hoja de escaneo: las 6 fotos en una sola imagen para usarla al modelar */
+function scanSheet(pet) {
+  return new Promise(res => {
+    const S = 360, P = 16, top = 70, c = document.createElement('canvas');
+    c.width = P + 3 * (S + P); c.height = top + 2 * (S + 34 + P) + P;
+    const g = c.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#2563EB'; g.fillRect(0, 0, c.width, 54);
+    g.fillStyle = '#FFFFFF'; g.font = '700 24px Inter, Arial, sans-serif'; g.fillText(`${BRAND.name} · Escaneo de ${pet.name}`, P, 36);
+    g.fillStyle = '#F97316'; g.fillRect(0, 54, c.width, 5);
+    let pending = SCAN_ANGLES.length;
+    SCAN_ANGLES.forEach((a, k) => {
+      const x = P + (k % 3) * (S + P), y = top + Math.floor(k / 3) * (S + 34 + P), s = Scan.get(pet.id, a.id);
+      g.fillStyle = '#0F172A'; g.font = '700 18px Inter, Arial, sans-serif'; g.fillText(`${k + 1}. ${a.label}`, x, y + 20);
+      g.fillStyle = '#EFF4FB'; g.fillRect(x, y + 30, S, S);
+      const finish = () => { if (--pending === 0) res(c.toDataURL('image/jpeg', 0.88)); };
+      if (!s) return finish();
+      const img = new Image();
+      img.onload = () => {
+        const k2 = Math.max(S / img.width, S / img.height), w = img.width * k2, h = img.height * k2;
+        g.save(); g.beginPath(); g.rect(x, y + 30, S, S); g.clip(); g.drawImage(img, x + (S - w) / 2, y + 30 + (S - h) / 2, w, h); g.restore();
+        finish();
+      };
+      img.onerror = finish; img.src = s.photo;
+    });
+  });
+}
+
+/* 27 · Escáner */
+Screens.scan = {
+  tab: 'scan', title: 'Escáner',
+  render(p) {
+    const pet = petFromParam(p); if (!pet) return noPetGuard();
+    const n = SCAN_ANGLES.filter(a => Scan.get(pet.id, a.id)).length, done = n === SCAN_ANGLES.length;
+    const deg = Math.round(360 * n / SCAN_ANGLES.length);
+    return `${View.petSwitcher(pet.id)}
+      <div class="card scan-hero ${done ? 'done' : ''}">
+        <div class="ring" style="--deg:${deg}deg"><div><b class="tnum" id="scanCount">${n}/6</b><span>fotos</span></div></div>
+        <div class="sh-txt"><b>${done ? 'Escaneo completo' : `Escanea a ${esc(pet.name)}`}</b><span>${done ? 'Listo para el modelo 3D' : 'Toca un ángulo y toma la foto'}</span></div>
+      </div>
+      <div class="scan-grid">${SCAN_ANGLES.map((a, k) => {
+        const s = Scan.get(pet.id, a.id);
+        return `<button class="scan-slot ${s ? 'has' : ''}" data-angle="${a.id}" aria-label="${esc(a.label)}${s ? ', foto tomada' : ', sin foto'}">
+          ${s ? `<img src="${s.photo}" alt="">` : angleArt(a.id)}
+          <span class="ss-lbl"><i class="tnum">${k + 1}</i>${esc(a.label)}${s ? icon('check') : ''}</span>${s && s.dark ? `<span class="ss-warn" title="Foto oscura">${icon('alert')}</span>` : ''}</button>`;
+      }).join('')}</div>
+      <div class="scan-tips">
+        <div>${icon('eye')}<span>Buena luz</span></div><div>${icon('target')}<span>A 1 metro</span></div><div>${icon('paw')}<span>De pie y quieto</span></div>
+      </div>
+      ${done ? `<div class="btn-col"><button class="btn btn-primary btn-block" id="scanSheet">${icon('download')}Descargar hoja de escaneo</button>
+        <button class="btn btn-ghost btn-block" data-go="models">${icon('cube')}Cargar su modelo 3D (.glb)</button></div>` : ''}
+      <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>`;
+  },
+  mount(el, p) {
+    const pet = petFromParam(p); if (!pet) return;
+    bindPetChips(el, () => go('scan', {}, { replace: true }));
+    const file = $('#scanFile'); let angle = null;
+    const shoot = a => { angle = a; file.value = ''; file.click(); };
+    file.addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f || !angle) return;
+      try {
+        const photo = await readImage(f, 640), lum = await photoBrightness(photo), dark = lum < 55;
+        Scan.put(pet.id, angle, photo, dark);
+        UI.toast(dark ? `Foto guardada, pero está oscura. Repítela con más luz.` : `Foto "${SCAN_BY_ID[angle].label}" guardada.`, dark ? 'error' : 'ok');
+        Router.refresh();
+      } catch (x) { UI.toast('No se pudo leer la foto. Intenta con otra.', 'error'); }
+    });
+    $$('.scan-slot', el).forEach(b => b.addEventListener('click', () => {
+      const a = SCAN_BY_ID[b.dataset.angle], s = Scan.get(pet.id, a.id);
+      if (!s) {
+        const sh = UI.sheet(`<div class="ang-big">${angleArt(a.id)}</div><h3>${esc(a.label)}</h3><p>${esc(a.hint)}</p>
+          <button class="btn btn-primary btn-block" id="angShoot">${icon('camera')}Tomar foto</button><button class="btn btn-ghost btn-block" data-close>Cancelar</button>`);
+        sh.el.querySelector('#angShoot').addEventListener('click', () => { sh.close(); shoot(a.id); });
+        return;
+      }
+      const sh = UI.sheet(`<img class="ang-photo" src="${s.photo}" alt="Foto ${esc(a.label)}"><h3>${esc(a.label)}</h3>${s.dark ? '<p class="note warn">La foto está oscura. Conviene repetirla con más luz.</p>' : ''}
+        <div class="btn-row"><button class="btn btn-ghost" id="angSee">${icon('eye')}Ver</button><button class="btn btn-primary" id="angRedo">${icon('camera')}Repetir</button></div>
+        <button class="btn btn-danger-ghost btn-block" id="angDel">${icon('trash')}Eliminar foto</button>`);
+      sh.el.querySelector('#angSee').addEventListener('click', () => { sh.close(); go('scan-photo', { pet: pet.id, a: a.id }); });
+      sh.el.querySelector('#angRedo').addEventListener('click', () => { sh.close(); shoot(a.id); });
+      sh.el.querySelector('#angDel').addEventListener('click', () => { Scan.del(pet.id, a.id); sh.close(); UI.toast('Foto eliminada.'); Router.refresh(); });
+    }));
+    const dl = $('#scanSheet');
+    if (dl) dl.addEventListener('click', async () => {
+      UI.busy(dl, true, 'Preparando…');
+      const url = await scanSheet(pet);
+      const a = document.createElement('a'); a.href = url; a.download = `groomvision-escaneo-${pet.name.toLowerCase().replace(/\s+/g, '-')}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      UI.busy(dl, false); UI.toast('Hoja de escaneo descargada.');
+    });
+  },
+};
+
+/* 28 · Foto del escaneo (pantalla completa, anterior / siguiente) */
+Screens['scan-photo'] = {
+  parentTab: 'scan', title: p => (SCAN_BY_ID[p.a] || {}).label || 'Foto',
+  render(p) {
+    const pet = petFromParam(p), s = pet && Scan.get(pet.id, p.a);
+    if (!s) return View.empty('camera', 'Sin foto', 'Esta foto ya no existe.', '<button class="btn btn-primary" data-go="scan">Volver al escáner</button>');
+    const have = SCAN_ANGLES.filter(a => Scan.get(pet.id, a.id)), i = have.findIndex(a => a.id === p.a);
+    const prev = have[(i - 1 + have.length) % have.length], next = have[(i + 1) % have.length];
+    return `<img class="scan-full" src="${s.photo}" alt="Foto ${esc(SCAN_BY_ID[p.a].label)} de ${esc(pet.name)}">
+      <div class="scan-pager"><button class="btn btn-ghost" id="spPrev" ${have.length < 2 ? 'disabled' : ''}>${icon('left')}${esc(prev.label)}</button>
+        <span class="tnum">${i + 1} / ${have.length}</span>
+        <button class="btn btn-ghost" id="spNext" ${have.length < 2 ? 'disabled' : ''}>${esc(next.label)}${icon('right')}</button></div>
+      <p class="fine">Tomada el ${fmtDate(s.date)}${s.dark ? ' · foto oscura' : ''}</p>`;
+  },
+  mount(el, p) {
+    const pet = petFromParam(p); if (!pet) return;
+    const have = SCAN_ANGLES.filter(a => Scan.get(pet.id, a.id)), i = have.findIndex(a => a.id === p.a);
+    const to = k => go('scan-photo', { pet: pet.id, a: have[(k + have.length) % have.length].id }, { replace: true });
+    const pv = $('#spPrev'), nx = $('#spNext');
+    if (pv) pv.addEventListener('click', () => to(i - 1));
+    if (nx) nx.addEventListener('click', () => to(i + 1));
   },
 };
 
