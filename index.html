@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="GroomVision: visor 3D de cortes caninos por raza, carnet médico con alertas, citas, clínicas cercanas y WhatsApp.">
+<meta name="theme-color" content="#2563EB">
+<meta name="description" content="GroomVision: visor 3D de cortes caninos por raza, carnet médico con alertas, vacunas, citas por WhatsApp y tus lugares de confianza en el mapa.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -700,6 +700,53 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .scan-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .scan-pager span { font-weight: 700; color: var(--muted); }
 
+/* Mapa real: elegir un punto, sin conexión y atribución */
+.map-cross { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 4; pointer-events: none; }
+.map-cross::before, .map-cross::after { content: ""; position: absolute; background: #F97316; border-radius: 2px; box-shadow: 0 0 0 2px #fff; }
+.map-cross::before { left: 16px; top: 0; width: 3px; height: 34px; }
+.map-cross::after { top: 16px; left: 0; height: 3px; width: 34px; }
+.map-wrap.picking .pins { opacity: .55; }
+.map-wrap.picking .pins .pin { pointer-events: none; }
+.map-off { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); text-align: center; font-size: 13px; font-weight: 600; color: var(--text-2); background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.map-off[hidden] { display: none; }
+a.attrib { text-decoration: none; color: #334155; }
+.pick-slot { position: relative; height: 260px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.pick-slot[hidden] { display: none; }
+.pick-slot .map-wrap { position: absolute; inset: 0; height: auto; min-height: 0; border-bottom: 0; }
+.pick-slot .map-zoom { bottom: 12px; }
+.pick-slot .gps { bottom: 12px; }
+
+/* ═══════════════ Tema de color 2.1: menos blanco, más marca ═══════════════ */
+:root { --bg: #EAF1FC; --surface-2: #F2F6FD; --line: #DCE5F2; --stage: #CFDDF3; }
+/* Barra superior azul de la marca */
+.appbar { background: #2563EB; color: #fff; padding-bottom: 8px; box-shadow: 0 2px 10px rgba(29,78,216,.18); position: relative; z-index: 3; }
+.appbar h1 { color: #fff; }
+.appbar .icon-btn { color: #fff; }
+.appbar .icon-btn:hover, .appbar .icon-btn:active { background: rgba(255,255,255,.16); }
+.appbar .brand-mini { width: 38px; height: 38px; border-radius: 12px; background: #fff; }
+.appbar .hdr-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.appbar .badge { box-shadow: 0 0 0 2px #2563EB; }
+.screen { padding-top: 14px; }
+.screen.full { padding-top: 0; }
+/* Títulos de sección con color */
+.sec-title h3 { color: #1D4ED8; }
+/* Tarjetas blancas que resaltan sobre el fondo azul claro */
+.card, .stat, .qa, .place { border-color: #DCE5F2; box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(37,99,235,.07); }
+/* Barra de pestañas */
+.tabbar { box-shadow: 0 -4px 16px rgba(37,99,235,.08); border-top-color: #DCE5F2; }
+/* Acceso, presentación y bienvenida: franja azul de marca arriba */
+.auth { background: linear-gradient(180deg, #2563EB 0, #2563EB 190px, var(--bg) 190px); }
+.auth .auth-brand { background: #fff; border-radius: 22px; padding: 16px 18px 14px; box-shadow: 0 10px 26px rgba(15,23,42,.16); align-self: center; }
+.auth > h2 { margin-top: 6px; }
+.splash { background: #2563EB; }
+.splash-in .logo { background: #fff; border-radius: 26px; padding: 12px; box-sizing: content-box; box-shadow: 0 12px 30px rgba(15,23,42,.22); }
+.splash-in b { color: #fff; }
+.splash-in span { color: #FED7AA; }
+.splash .dots-load i { background: #fff; }
+.onb { background: linear-gradient(180deg, #2563EB 0, #2563EB 44%, var(--bg) 44%); }
+.onb .skip { color: #fff; }
+.onb-art { background: #fff; box-shadow: 0 14px 34px rgba(15,23,42,.22); border-color: transparent; }
+
 </style>
 </head>
 <body>
@@ -758,15 +805,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 
 <div class="stage">
 <aside class="pitch" aria-label="Resumen de la aplicación">
-  <div class="pitch-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwNC4xMCAyMzcuNzAgMTU0LjgwIDE3MC4wMCI+PHBhdGggZD0iTTMxMi45MSAzMzMuMTAgTDM0NC42MCAyNjIuMjAgTDM2OC44MCAyNDcuMDAgTDQwNi4wMCAyNTUuNjAgTDQxOS4wMCAyNzcuMDAgTDQ0OS42MCAyODguNjAgTDQ0OC40MCAzMDcuNjAgTDQzNC4wMCAzMjYuNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIxMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjQiLz48cGF0aCBkPSJNMzcwLjYwIDI1MS4wMCBMMzc3LjAwIDI5My4wMCBMMzY4LjQwIDMxNi42MCBMMzQ2LjgwIDMxMi40MCBMMzMzLjYwIDI5Ni4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjEwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMDguNjEgMzI5Ljg2IEMzMDguNzQgMzMyLjU1IDMwOC41MyAzNDAuODEgMzA5LjQwIDM0Ni4wMCBDMzEwLjI3IDM1MS4xOSAzMTEuNzMgMzU2LjMzIDMxMy44MCAzNjEuMDAgQzMxNS44NyAzNjUuNjcgMzE4LjczIDM3MC4wMCAzMjEuODAgMzc0LjAwIEMzMjQuODcgMzc4LjAwIDMyOC4xMyAzODEuNjAgMzMyLjIwIDM4NS4wMCBDMzM2LjI3IDM4OC40MCAzNDEuMDcgMzkxLjczIDM0Ni4yMCAzOTQuNDAgQzM1MS4zMyAzOTcuMDcgMzU3LjAzIDM5OS40NyAzNjMuMDAgNDAxLjAwIEMzNjguOTcgNDAyLjUzIDM3NS42NyA0MDMuNzcgMzgyLjAwIDQwMy42MCBDMzg4LjMzIDQwMy40MyAzOTUuMTcgNDAyLjAwIDQwMS4wMCA0MDAuMDAgQzQwNi44MyAzOTguMDAgNDEyLjE1IDM5NS4xMCA0MTcuMDAgMzkxLjYwIEM0MjEuODUgMzg4LjEwIDQyNy45MiAzODEuMTAgNDMwLjEwIDM3OS4wMCBMNDMwLjEwIDM0OC41MCBMNDIzLjUwIDM0OC41MCBDNDIxLjY3IDM1MS41MCA0MTcuOTIgMzYxLjY4IDQxMi41MCAzNjYuNTAgQzQwNy4wOCAzNzEuMzIgMzk3Ljc1IDM3NS41OCAzOTEuMDAgMzc3LjQwIEMzODQuMjUgMzc5LjIyIDM3OC4xNyAzNzguNzMgMzcyLjAwIDM3Ny40MCBDMzY1LjgzIDM3Ni4wNyAzNTkuOTIgMzczLjk3IDM1NC4wMCAzNjkuNDAgQzM0OC4wOCAzNjQuODMgMzQyLjQ3IDM1NS44OCAzMzYuNTAgMzUwLjAwIEMzMzAuNTMgMzQ0LjEyIDMyMS4yNCAzMzYuNzkgMzE4LjE5IDMzNC4xNCBaIiBmaWxsPSIjRjk3MzE2Ii8+PHBhdGggZD0iTTM5Mi41IDMyMC41IEg0NTQuNSBWNDAzLjUgSDQyOS41IFYzNDguNSBIMzkyLjUgWiIgZmlsbD0iI0Y5NzMxNiIvPjwvc3ZnPg==" alt=""><b>GroomVision</b></div>
+  <div class="pitch-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwNS4yMCAyMzcuNjAgMTU0LjgwIDE3MC4wMCI+PHBhdGggZD0iTTMyMC42MyAzMTUuNzggTDM0NC42MCAyNjIuMjAgTDM2OC44MCAyNDcuMDAgTDQwNi4wMCAyNTUuNjAgTDQxOS4wMCAyNzcuMDAgTDQ0OS42MCAyODguNjAgTDQ0OC40MCAzMDcuNjAgTDQzNC4wMCAzMjYuNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIxMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjQiLz48cGF0aCBkPSJNMzcwLjYwIDI1MS4wMCBMMzc3LjAwIDI5My4wMCBMMzY4LjQwIDMxNi42MCBMMzQ2LjgwIDMxMi40MCBMMzMzLjYwIDI5Ni4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjEwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMTUuOCAzMTMuNiBMMzE1LjAgMzE1LjYgTDMxNC4yIDMxNy41IEwzMTMuNiAzMTkuNSBMMzEyLjkgMzIxLjUgTDMxMi40IDMyMy42IEwzMTEuOSAzMjUuNiBMMzExLjUgMzI3LjcgTDMxMS4xIDMyOS43IEwzMTAuOCAzMzEuOCBMMzEwLjYgMzMzLjkgTDMxMC41IDMzNi4wIEwzMTAuNCAzMzguMSBMMzEwLjQgMzQwLjIgTDMxMC41IDM0Mi4zIEwzMTAuNyAzNDQuNCBMMzEwLjkgMzQ2LjUgTDMxMS4yIDM0OC42IEwzMTEuNSAzNTAuNiBMMzEyLjAgMzUyLjcgTDMxMi41IDM1NC43IEwzMTMuMSAzNTYuNyBMMzEzLjcgMzU4LjcgTDMxNC40IDM2MC43IEwzMTUuMiAzNjIuNyBMMzE2LjAgMzY0LjYgTDMxNi45IDM2Ni41IEwzMTcuOSAzNjguNCBMMzE5LjAgMzcwLjMgTDMyMC4xIDM3Mi4xIEwzMjEuMiAzNzMuOSBMMzIyLjQgMzc1LjYgTDMyMy43IDM3Ny4zIEwzMjUuMSAzNzkuMCBMMzI2LjQgMzgwLjYgTDMyNy45IDM4Mi4yIEwzMjkuNCAzODMuNyBMMzMwLjkgMzg1LjIgTDMzMi42IDM4Ni42IEwzMzQuMiAzODguMCBMMzM1LjkgMzg5LjMgTDMzNy42IDM5MC42IEwzMzkuNCAzOTEuOCBMMzQxLjIgMzkzLjAgTDM0My4xIDM5NC4xIEwzNDUuMCAzOTUuMiBMMzQ2LjkgMzk2LjIgTDM0OC45IDM5Ny4xIEwzNTAuOSAzOTguMCBMMzUyLjkgMzk4LjggTDM1NS4wIDM5OS41IEwzNTcuMSA0MDAuMiBMMzU5LjIgNDAwLjggTDM2MS4zIDQwMS40IEwzNjMuNCA0MDEuOSBMMzY1LjYgNDAyLjMgTDM2Ny44IDQwMi42IEwzNjkuOSA0MDIuOSBMMzcyLjEgNDAzLjIgTDM3NC4zIDQwMy4zIEwzNzYuNSA0MDMuNCBMMzc4LjcgNDAzLjQgTDM4MC45IDQwMy4zIEwzODMuMSA0MDMuMiBMMzg1LjMgNDAzLjAgTDM4Ny41IDQwMi44IEwzODkuNyA0MDIuNCBMMzkxLjggNDAyLjAgTDM5NC4wIDQwMS42IEwzOTYuMSA0MDEuMSBMMzk4LjIgNDAwLjUgTDQwMC4zIDM5OS44IEw0MDIuMyAzOTkuMSBMNDA0LjQgMzk4LjMgTDQwNi40IDM5Ny41IEw0MDguNCAzOTYuNSBMNDEwLjMgMzk1LjYgTDQxMi4yIDM5NC41IEw0MTQuMSAzOTMuNSBMNDE2LjAgMzkyLjMgTDQxNy44IDM5MS4xIEw0MTkuNSAzODkuOCBMNDIxLjIgMzg4LjUgTDQyMi45IDM4Ny4yIEw0MjQuNSAzODUuOCBMNDI2LjEgMzg0LjMgTDQyNy42IDM4Mi44IEw0MjkuMSAzODEuMiBMNDMwLjUgMzc5LjYgTDQzMS45IDM3OC4wIEw0MzMuMiAzNzYuMyBMNDM0LjQgMzc0LjUgTDQzNS42IDM3Mi44IEw0MzYuNyAzNzEuMCBMNDM3LjggMzY5LjEgTDQzOC44IDM2Ny4zIEw0MzkuNyAzNjUuNCBMNDQwLjYgMzYzLjQgTDQ0MS40IDM2MS41IEw0NDIuMSAzNTkuNSBMNDQyLjggMzU3LjUgTDQ0My40IDM1NS41IEw0NDMuOSAzNTMuNSBMNDQ0LjQgMzUxLjQgTDQ0NC44IDM0OS40IEw0NDUuMSAzNDcuMyBMNDQ1LjMgMzQ1LjIgTDQ0NS41IDM0My4xIEw0NDUuNiAzNDEuMCBMNDQ1LjcgMzM4LjkgTDQyMC43IDMzOC41IEw0MjAuNiAzNDAuMiBMNDIwLjYgMzQxLjQgTDQyMC41IDM0Mi42IEw0MjAuMyAzNDMuOSBMNDIwLjEgMzQ1LjEgTDQxOS45IDM0Ni4zIEw0MTkuNiAzNDcuNiBMNDE5LjMgMzQ4LjggTDQxOS4wIDM1MC4wIEw0MTguNiAzNTEuMiBMNDE4LjEgMzUyLjQgTDQxNy42IDM1My41IEw0MTcuMSAzNTQuNyBMNDE2LjUgMzU1LjkgTDQxNS45IDM1Ny4wIEw0MTUuMyAzNTguMSBMNDE0LjYgMzU5LjIgTDQxMy45IDM2MC4zIEw0MTMuMSAzNjEuMyBMNDEyLjMgMzYyLjQgTDQxMS41IDM2My40IEw0MTAuNiAzNjQuNCBMNDA5LjcgMzY1LjMgTDQwOC44IDM2Ni4zIEw0MDcuOCAzNjcuMiBMNDA2LjggMzY4LjEgTDQwNS43IDM2OC45IEw0MDQuNiAzNjkuOCBMNDAzLjUgMzcwLjUgTDQwMi40IDM3MS4zIEw0MDEuMiAzNzIuMCBMNDAwLjAgMzcyLjcgTDM5OC44IDM3My40IEwzOTcuNiAzNzQuMCBMMzk2LjMgMzc0LjYgTDM5NS4wIDM3NS4xIEwzOTMuNyAzNzUuNiBMMzkyLjQgMzc2LjEgTDM5MS4xIDM3Ni41IEwzODkuNyAzNzYuOSBMMzg4LjMgMzc3LjIgTDM4Ni45IDM3Ny41IEwzODUuNiAzNzcuOCBMMzg0LjIgMzc4LjAgTDM4Mi43IDM3OC4yIEwzODEuMyAzNzguMyBMMzc5LjkgMzc4LjQgTDM3OC41IDM3OC40IEwzNzcuMSAzNzguNCBMMzc1LjYgMzc4LjQgTDM3NC4yIDM3OC4zIEwzNzIuOCAzNzguMyBMMzcxLjMgMzc4LjIgTDM2OS45IDM3OC4xIEwzNjguNSAzNzguMCBMMzY3LjEgMzc3LjggTDM2NS42IDM3Ny42IEwzNjQuMiAzNzcuNCBMMzYyLjcgMzc3LjEgTDM2MS4zIDM3Ni45IEwzNTkuOSAzNzYuNiBMMzU4LjQgMzc2LjIgTDM1Ny4wIDM3NS44IEwzNTUuNiAzNzUuNCBMMzU0LjEgMzc0LjkgTDM1Mi43IDM3NC40IEwzNTEuMyAzNzMuOSBMMzQ5LjkgMzczLjMgTDM0OC41IDM3Mi43IEwzNDcuMiAzNzIuMSBMMzQ1LjggMzcxLjQgTDM0NC40IDM3MC42IEwzNDMuMSAzNjkuOCBMMzQxLjggMzY5LjAgTDM0MC41IDM2OC4xIEwzMzkuMyAzNjcuMiBMMzM4LjAgMzY2LjIgTDMzNi44IDM2NS4yIEwzMzUuNiAzNjQuMSBMMzM0LjUgMzYzLjAgTDMzMy40IDM2MS44IEwzMzIuMyAzNjAuNyBMMzMxLjMgMzU5LjQgTDMzMC4zIDM1OC4xIEwzMjkuMyAzNTYuOCBMMzI4LjQgMzU1LjQgTDMyNy42IDM1NC4wIEwzMjYuOCAzNTIuNiBMMzI2LjEgMzUxLjEgTDMyNS40IDM0OS42IEwzMjQuOCAzNDguMSBMMzI0LjIgMzQ2LjUgTDMyMy43IDM0NC45IEwzMjMuMiAzNDMuMyBMMzIyLjkgMzQxLjYgTDMyMi42IDMzOS45IEwzMjIuMyAzMzguMyBMMzIyLjIgMzM2LjYgTDMyMi4xIDMzNC45IEwzMjIuMSAzMzMuMSBMMzIyLjIgMzMxLjQgTDMyMi4zIDMyOS43IEwzMjIuNSAzMjguMCBMMzIyLjggMzI2LjMgTDMyMy4yIDMyNC42IEwzMjMuNiAzMjIuOSBMMzI0LjEgMzIxLjIgTDMyNC43IDMxOS41IEwzMjUuNSAzMTcuOCBaIiBmaWxsPSIjRjk3MzE2Ii8+PHBhdGggZD0iTTM5Mi41IDMyMC41IEg0NTQuNSBWNDAzLjUgSDQyOS41IFYzNDguNSBIMzkyLjUgWiIgZmlsbD0iI0Y5NzMxNiIvPjwvc3ZnPg==" alt=""><b>GroomVision</b></div>
   <h1>Ver antes de cortar · Aplicación web instalable</h1>
   <ul>
     <li><span class="k"><svg class="i"><use href="#i-cube"/></svg></span><div><b>Visor 3D de 8 razas</b>Fichas técnicas por zona y modelos de Blender.</div></li>
     <li><span class="k"><svg class="i"><use href="#i-card"/></svg></span><div><b>Carnet médico con alertas</b>Enfermedades, vacunas e historial de cortes.</div></li>
-    <li><span class="k"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Clínicas y citas</b>Directorio geolocalizado y agenda.</div></li>
+    <li><span class="k"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Lugares y citas</b>Tus lugares en el mapa y citas por WhatsApp.</div></li>
     <li><span class="k"><svg class="i"><use href="#i-whatsapp"/></svg></span><div><b>WhatsApp</b>Recordatorios y fichas listas para enviar.</div></li>
   </ul>
-  <p class="fine">Prototipo de titulación · UNEMI. Los datos se guardan en este dispositivo.</p>
+  <p class="fine">Proyecto de titulación · UNEMI. Tus datos se guardan solo en este dispositivo.</p>
 </aside>
 <div class="phone" id="app">
   <div class="offline" id="offline" hidden>Sin conexión: puedes seguir usando la app; el mapa real necesita internet.</div>
@@ -778,12 +825,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 </div>
 </div>
 <script>
-const LOGO_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwNC4xMCAyMzcuNzAgMTU0LjgwIDE3MC4wMCI+PHBhdGggZD0iTTMxMi45MSAzMzMuMTAgTDM0NC42MCAyNjIuMjAgTDM2OC44MCAyNDcuMDAgTDQwNi4wMCAyNTUuNjAgTDQxOS4wMCAyNzcuMDAgTDQ0OS42MCAyODguNjAgTDQ0OC40MCAzMDcuNjAgTDQzNC4wMCAzMjYuNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIxMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjQiLz48cGF0aCBkPSJNMzcwLjYwIDI1MS4wMCBMMzc3LjAwIDI5My4wMCBMMzY4LjQwIDMxNi42MCBMMzQ2LjgwIDMxMi40MCBMMzMzLjYwIDI5Ni4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjEwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMDguNjEgMzI5Ljg2IEMzMDguNzQgMzMyLjU1IDMwOC41MyAzNDAuODEgMzA5LjQwIDM0Ni4wMCBDMzEwLjI3IDM1MS4xOSAzMTEuNzMgMzU2LjMzIDMxMy44MCAzNjEuMDAgQzMxNS44NyAzNjUuNjcgMzE4LjczIDM3MC4wMCAzMjEuODAgMzc0LjAwIEMzMjQuODcgMzc4LjAwIDMyOC4xMyAzODEuNjAgMzMyLjIwIDM4NS4wMCBDMzM2LjI3IDM4OC40MCAzNDEuMDcgMzkxLjczIDM0Ni4yMCAzOTQuNDAgQzM1MS4zMyAzOTcuMDcgMzU3LjAzIDM5OS40NyAzNjMuMDAgNDAxLjAwIEMzNjguOTcgNDAyLjUzIDM3NS42NyA0MDMuNzcgMzgyLjAwIDQwMy42MCBDMzg4LjMzIDQwMy40MyAzOTUuMTcgNDAyLjAwIDQwMS4wMCA0MDAuMDAgQzQwNi44MyAzOTguMDAgNDEyLjE1IDM5NS4xMCA0MTcuMDAgMzkxLjYwIEM0MjEuODUgMzg4LjEwIDQyNy45MiAzODEuMTAgNDMwLjEwIDM3OS4wMCBMNDMwLjEwIDM0OC41MCBMNDIzLjUwIDM0OC41MCBDNDIxLjY3IDM1MS41MCA0MTcuOTIgMzYxLjY4IDQxMi41MCAzNjYuNTAgQzQwNy4wOCAzNzEuMzIgMzk3Ljc1IDM3NS41OCAzOTEuMDAgMzc3LjQwIEMzODQuMjUgMzc5LjIyIDM3OC4xNyAzNzguNzMgMzcyLjAwIDM3Ny40MCBDMzY1LjgzIDM3Ni4wNyAzNTkuOTIgMzczLjk3IDM1NC4wMCAzNjkuNDAgQzM0OC4wOCAzNjQuODMgMzQyLjQ3IDM1NS44OCAzMzYuNTAgMzUwLjAwIEMzMzAuNTMgMzQ0LjEyIDMyMS4yNCAzMzYuNzkgMzE4LjE5IDMzNC4xNCBaIiBmaWxsPSIjRjk3MzE2Ii8+PHBhdGggZD0iTTM5Mi41IDMyMC41IEg0NTQuNSBWNDAzLjUgSDQyOS41IFYzNDguNSBIMzkyLjUgWiIgZmlsbD0iI0Y5NzMxNiIvPjwvc3ZnPg==';
+const LOGO_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwNS4yMCAyMzcuNjAgMTU0LjgwIDE3MC4wMCI+PHBhdGggZD0iTTMyMC42MyAzMTUuNzggTDM0NC42MCAyNjIuMjAgTDM2OC44MCAyNDcuMDAgTDQwNi4wMCAyNTUuNjAgTDQxOS4wMCAyNzcuMDAgTDQ0OS42MCAyODguNjAgTDQ0OC40MCAzMDcuNjAgTDQzNC4wMCAzMjYuNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIxMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjQiLz48cGF0aCBkPSJNMzcwLjYwIDI1MS4wMCBMMzc3LjAwIDI5My4wMCBMMzY4LjQwIDMxNi42MCBMMzQ2LjgwIDMxMi40MCBMMzMzLjYwIDI5Ni4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjEwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMTUuOCAzMTMuNiBMMzE1LjAgMzE1LjYgTDMxNC4yIDMxNy41IEwzMTMuNiAzMTkuNSBMMzEyLjkgMzIxLjUgTDMxMi40IDMyMy42IEwzMTEuOSAzMjUuNiBMMzExLjUgMzI3LjcgTDMxMS4xIDMyOS43IEwzMTAuOCAzMzEuOCBMMzEwLjYgMzMzLjkgTDMxMC41IDMzNi4wIEwzMTAuNCAzMzguMSBMMzEwLjQgMzQwLjIgTDMxMC41IDM0Mi4zIEwzMTAuNyAzNDQuNCBMMzEwLjkgMzQ2LjUgTDMxMS4yIDM0OC42IEwzMTEuNSAzNTAuNiBMMzEyLjAgMzUyLjcgTDMxMi41IDM1NC43IEwzMTMuMSAzNTYuNyBMMzEzLjcgMzU4LjcgTDMxNC40IDM2MC43IEwzMTUuMiAzNjIuNyBMMzE2LjAgMzY0LjYgTDMxNi45IDM2Ni41IEwzMTcuOSAzNjguNCBMMzE5LjAgMzcwLjMgTDMyMC4xIDM3Mi4xIEwzMjEuMiAzNzMuOSBMMzIyLjQgMzc1LjYgTDMyMy43IDM3Ny4zIEwzMjUuMSAzNzkuMCBMMzI2LjQgMzgwLjYgTDMyNy45IDM4Mi4yIEwzMjkuNCAzODMuNyBMMzMwLjkgMzg1LjIgTDMzMi42IDM4Ni42IEwzMzQuMiAzODguMCBMMzM1LjkgMzg5LjMgTDMzNy42IDM5MC42IEwzMzkuNCAzOTEuOCBMMzQxLjIgMzkzLjAgTDM0My4xIDM5NC4xIEwzNDUuMCAzOTUuMiBMMzQ2LjkgMzk2LjIgTDM0OC45IDM5Ny4xIEwzNTAuOSAzOTguMCBMMzUyLjkgMzk4LjggTDM1NS4wIDM5OS41IEwzNTcuMSA0MDAuMiBMMzU5LjIgNDAwLjggTDM2MS4zIDQwMS40IEwzNjMuNCA0MDEuOSBMMzY1LjYgNDAyLjMgTDM2Ny44IDQwMi42IEwzNjkuOSA0MDIuOSBMMzcyLjEgNDAzLjIgTDM3NC4zIDQwMy4zIEwzNzYuNSA0MDMuNCBMMzc4LjcgNDAzLjQgTDM4MC45IDQwMy4zIEwzODMuMSA0MDMuMiBMMzg1LjMgNDAzLjAgTDM4Ny41IDQwMi44IEwzODkuNyA0MDIuNCBMMzkxLjggNDAyLjAgTDM5NC4wIDQwMS42IEwzOTYuMSA0MDEuMSBMMzk4LjIgNDAwLjUgTDQwMC4zIDM5OS44IEw0MDIuMyAzOTkuMSBMNDA0LjQgMzk4LjMgTDQwNi40IDM5Ny41IEw0MDguNCAzOTYuNSBMNDEwLjMgMzk1LjYgTDQxMi4yIDM5NC41IEw0MTQuMSAzOTMuNSBMNDE2LjAgMzkyLjMgTDQxNy44IDM5MS4xIEw0MTkuNSAzODkuOCBMNDIxLjIgMzg4LjUgTDQyMi45IDM4Ny4yIEw0MjQuNSAzODUuOCBMNDI2LjEgMzg0LjMgTDQyNy42IDM4Mi44IEw0MjkuMSAzODEuMiBMNDMwLjUgMzc5LjYgTDQzMS45IDM3OC4wIEw0MzMuMiAzNzYuMyBMNDM0LjQgMzc0LjUgTDQzNS42IDM3Mi44IEw0MzYuNyAzNzEuMCBMNDM3LjggMzY5LjEgTDQzOC44IDM2Ny4zIEw0MzkuNyAzNjUuNCBMNDQwLjYgMzYzLjQgTDQ0MS40IDM2MS41IEw0NDIuMSAzNTkuNSBMNDQyLjggMzU3LjUgTDQ0My40IDM1NS41IEw0NDMuOSAzNTMuNSBMNDQ0LjQgMzUxLjQgTDQ0NC44IDM0OS40IEw0NDUuMSAzNDcuMyBMNDQ1LjMgMzQ1LjIgTDQ0NS41IDM0My4xIEw0NDUuNiAzNDEuMCBMNDQ1LjcgMzM4LjkgTDQyMC43IDMzOC41IEw0MjAuNiAzNDAuMiBMNDIwLjYgMzQxLjQgTDQyMC41IDM0Mi42IEw0MjAuMyAzNDMuOSBMNDIwLjEgMzQ1LjEgTDQxOS45IDM0Ni4zIEw0MTkuNiAzNDcuNiBMNDE5LjMgMzQ4LjggTDQxOS4wIDM1MC4wIEw0MTguNiAzNTEuMiBMNDE4LjEgMzUyLjQgTDQxNy42IDM1My41IEw0MTcuMSAzNTQuNyBMNDE2LjUgMzU1LjkgTDQxNS45IDM1Ny4wIEw0MTUuMyAzNTguMSBMNDE0LjYgMzU5LjIgTDQxMy45IDM2MC4zIEw0MTMuMSAzNjEuMyBMNDEyLjMgMzYyLjQgTDQxMS41IDM2My40IEw0MTAuNiAzNjQuNCBMNDA5LjcgMzY1LjMgTDQwOC44IDM2Ni4zIEw0MDcuOCAzNjcuMiBMNDA2LjggMzY4LjEgTDQwNS43IDM2OC45IEw0MDQuNiAzNjkuOCBMNDAzLjUgMzcwLjUgTDQwMi40IDM3MS4zIEw0MDEuMiAzNzIuMCBMNDAwLjAgMzcyLjcgTDM5OC44IDM3My40IEwzOTcuNiAzNzQuMCBMMzk2LjMgMzc0LjYgTDM5NS4wIDM3NS4xIEwzOTMuNyAzNzUuNiBMMzkyLjQgMzc2LjEgTDM5MS4xIDM3Ni41IEwzODkuNyAzNzYuOSBMMzg4LjMgMzc3LjIgTDM4Ni45IDM3Ny41IEwzODUuNiAzNzcuOCBMMzg0LjIgMzc4LjAgTDM4Mi43IDM3OC4yIEwzODEuMyAzNzguMyBMMzc5LjkgMzc4LjQgTDM3OC41IDM3OC40IEwzNzcuMSAzNzguNCBMMzc1LjYgMzc4LjQgTDM3NC4yIDM3OC4zIEwzNzIuOCAzNzguMyBMMzcxLjMgMzc4LjIgTDM2OS45IDM3OC4xIEwzNjguNSAzNzguMCBMMzY3LjEgMzc3LjggTDM2NS42IDM3Ny42IEwzNjQuMiAzNzcuNCBMMzYyLjcgMzc3LjEgTDM2MS4zIDM3Ni45IEwzNTkuOSAzNzYuNiBMMzU4LjQgMzc2LjIgTDM1Ny4wIDM3NS44IEwzNTUuNiAzNzUuNCBMMzU0LjEgMzc0LjkgTDM1Mi43IDM3NC40IEwzNTEuMyAzNzMuOSBMMzQ5LjkgMzczLjMgTDM0OC41IDM3Mi43IEwzNDcuMiAzNzIuMSBMMzQ1LjggMzcxLjQgTDM0NC40IDM3MC42IEwzNDMuMSAzNjkuOCBMMzQxLjggMzY5LjAgTDM0MC41IDM2OC4xIEwzMzkuMyAzNjcuMiBMMzM4LjAgMzY2LjIgTDMzNi44IDM2NS4yIEwzMzUuNiAzNjQuMSBMMzM0LjUgMzYzLjAgTDMzMy40IDM2MS44IEwzMzIuMyAzNjAuNyBMMzMxLjMgMzU5LjQgTDMzMC4zIDM1OC4xIEwzMjkuMyAzNTYuOCBMMzI4LjQgMzU1LjQgTDMyNy42IDM1NC4wIEwzMjYuOCAzNTIuNiBMMzI2LjEgMzUxLjEgTDMyNS40IDM0OS42IEwzMjQuOCAzNDguMSBMMzI0LjIgMzQ2LjUgTDMyMy43IDM0NC45IEwzMjMuMiAzNDMuMyBMMzIyLjkgMzQxLjYgTDMyMi42IDMzOS45IEwzMjIuMyAzMzguMyBMMzIyLjIgMzM2LjYgTDMyMi4xIDMzNC45IEwzMjIuMSAzMzMuMSBMMzIyLjIgMzMxLjQgTDMyMi4zIDMyOS43IEwzMjIuNSAzMjguMCBMMzIyLjggMzI2LjMgTDMyMy4yIDMyNC42IEwzMjMuNiAzMjIuOSBMMzI0LjEgMzIxLjIgTDMyNC43IDMxOS41IEwzMjUuNSAzMTcuOCBaIiBmaWxsPSIjRjk3MzE2Ii8+PHBhdGggZD0iTTM5Mi41IDMyMC41IEg0NTQuNSBWNDAzLjUgSDQyOS41IFYzNDguNSBIMzkyLjUgWiIgZmlsbD0iI0Y5NzMxNiIvPjwvc3ZnPg==';
 /* ═══════════════════════════════════════════════════════════════════════
    GroomVision · DATOS DE LA APP
    Este archivo concentra todo el contenido editable: razas, zonas y fichas
-   de corte, estilos de corte, guía de enfermedades, vacunas, lugares de
-   demostración, términos, privacidad y preguntas frecuentes.
+   de corte, estilos de corte, guía de enfermedades, vacunas, planes,
+   términos, privacidad y preguntas frecuentes.
    ► Las fichas de corte (BREEDS[...].zones) son el punto de partida para
      que el groomer certificado las revise y corrija.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -792,17 +839,16 @@ const LOGO_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5v
 const BRAND = {
   name: 'GroomVision',
   slogan: 'Ver antes de cortar',
-  version: '2.0.0',
-  termsVersion: '1.0',
-  termsDate: 'noviembre de 2026',
-  supportEmail: 'soporte@groomvision.app',
+  version: '2.1.0',
+  termsVersion: '2.0',
+  termsDate: '28 de noviembre de 2026',
 };
 
 /* Zonas técnicas comunes a todas las razas. Cada raza puede renombrarlas. */
 const ZONE_IDS = ['cabeza', 'orejas', 'cara', 'pecho', 'lomo', 'patas', 'cola'];
 const ZONE_DEFAULT_NAMES = { cabeza: 'Cabeza', orejas: 'Orejas', cara: 'Cara y hocico', pecho: 'Pecho', lomo: 'Lomo', patas: 'Patas', cola: 'Cola' };
 
-/* Razas. "free: true" = incluida en el plan Demo.
+/* Razas. "free: true" = incluida en el plan Gratis.
    look: parámetros del modelo 3D hecho con código (cuando no hay archivo .glb).
    zones: ficha técnica por zona → blade (cuchilla), scissor (tijera), dir (dirección), notes. */
 const BREEDS = [
@@ -1045,57 +1091,54 @@ const VACCINE_PRESETS = [
   { kind: 'desparasitacion', name: 'Desparasitación externa (pulgas y garrapatas)', months: 1 },
 ];
 
-/* Lugares de demostración: desplazamientos en metros desde el centro del mapa (este, norte).
-   No tienen teléfono real: al escribirles por WhatsApp se elige el contacto. */
-const DEMO_PLACES = [
-  { id: 'p1', name: 'Hospital Veterinario Huellitas 24h', type: 'vet', sp: true, dx: 520, dy: 310, open: [0, 24], rating: 4.8, reviews: 312, services: ['Emergencias 24h', 'Dermatología', 'Cirugía', 'Rayos X'] },
-  { id: 'p2', name: 'Estética Canina Pompón', type: 'groom', sp: true, dx: -380, dy: 640, open: [9, 19], rating: 4.9, reviews: 187, services: ['Corte por raza', 'Baño medicado', 'Spa'] },
-  { id: 'p3', name: 'DermaVet Centro Dermatológico', type: 'vet', dx: 260, dy: -230, open: [8, 18], rating: 4.7, reviews: 96, services: ['Dermatología', 'Alergias', 'Laboratorio'] },
-  { id: 'p4', name: 'Clínica Veterinaria Arca', type: 'vet', dx: -610, dy: -420, open: [8, 20], rating: 4.5, reviews: 140, services: ['Consulta general', 'Vacunación'] },
-  { id: 'p5', name: 'Guau Style Peluquería', type: 'groom', dx: 900, dy: -150, open: [10, 19], rating: 4.6, reviews: 74, services: ['Corte', 'Deslanado', 'Uñas'] },
-  { id: 'p6', name: 'VetSalud Norte', type: 'vet', dx: -120, dy: 1350, open: [8, 21], rating: 4.4, reviews: 58, services: ['Consulta general', 'Odontología'] },
-  { id: 'p7', name: 'Spa Canino Burbujas', type: 'groom', dx: -1120, dy: 260, open: [9, 18], rating: 4.3, reviews: 41, services: ['Baño', 'Hidratación', 'Corte'] },
-  { id: 'p8', name: 'Clínica Veterinaria Colitas', type: 'vet', dx: 1420, dy: 980, open: [9, 19], rating: 4.6, reviews: 122, services: ['Vacunación', 'Desparasitación', 'Cirugía'] },
-];
-const DEFAULT_CENTER = { lat: -2.1709, lng: -79.9224, label: 'Guayaquil (ubicación de ejemplo)' };
+/* Razas que traen un modelo 3D (.glb) en la carpeta models/ de la app. */
+const BUILTIN_MODELS = ['poodle', 'schnauzer', 'shihtzu', 'golden', 'pomerania'];
 
+/* Vista inicial del mapa cuando el usuario aún no activa su ubicación: Milagro, Ecuador. */
+const DEFAULT_CENTER = { lat: -2.1346, lng: -79.5868, label: 'Milagro' };
+
+/* Planes. Los pagos todavía no están habilitados: al confirmar, Premium se activa en modo de prueba, sin cobro. */
 const PLANS = [
-  { id: 'demo', name: 'Demo', price: 0, per: '', who: 'Para conocer la app', perks: ['1 raza de prueba: Poodle', 'Visor 3D con fichas técnicas', '1 perro y registro básico de salud'] },
-  { id: 'premium', name: 'Premium', price: 2.99, per: '/mes', who: 'Para tutores', best: true, perks: ['Las 8 razas en 3D', 'Perros ilimitados', 'Carnet completo con alertas', 'Historial de cortes ilimitado'] },
-  { id: 'pro', name: 'Profesional', price: 4.99, per: '/mes', who: 'Para groomers y peluquerías', perks: ['Todo lo de Premium', 'Fichas de varios clientes', 'Guía técnica para el personal'] },
-  { id: 'clinic', name: 'Destacado', price: 9.99, per: '/mes', who: 'Para clínicas veterinarias', perks: ['Aparece primero en el directorio', 'Pin destacado en el mapa', 'Solicitudes de cita desde la app'] },
+  { id: 'demo', name: 'Gratis', price: 0, per: '', who: 'Para empezar', perks: ['Poodle en 3D con su ficha de corte', '1 perro', 'Carnet con hasta 3 afecciones', 'Últimos 3 cortes del historial'] },
+  { id: 'premium', name: 'Premium', price: 2.99, per: '/mes', who: 'Para tutores y groomers', best: true, perks: ['Las 8 razas en 3D', 'Perros ilimitados', 'Carnet completo con alertas', 'Historial de cortes completo'] },
 ];
 const PROMO_CODES = { BIENVENIDA: { label: 'Primer mes por $0.99', firstMonth: 0.99 } };
 
 const TERMS = [
   ['1. Aceptación', `Al crear una cuenta en ${BRAND.name} aceptas estos Términos y Condiciones y la Política de Privacidad. Si no estás de acuerdo, no uses la aplicación.`],
-  ['2. Qué es la aplicación', `${BRAND.name} es una herramienta para tutores de perros, groomers y clínicas veterinarias. Permite ver cortes en un modelo 3D, llevar el carnet de salud del perro, agendar citas y encontrar lugares cercanos. Esta versión es un prototipo de un proyecto de titulación de la carrera de Multimedia y Producción Audiovisual de la Universidad Estatal de Milagro (UNEMI).`],
-  ['3. Cuenta y seguridad', 'Debes ser mayor de 18 años o usar la app con la autorización de tu representante. Eres responsable de la información que registras y de mantener tu contraseña en secreto. Guarda tu código de recuperación en un lugar seguro.'],
-  ['4. No es consejo veterinario', 'La información de la guía de enfermedades y de las fichas de corte es general y educativa. No reemplaza el diagnóstico ni el tratamiento de un médico veterinario. Ante cualquier problema de salud de tu perro, acude a un profesional.'],
-  ['5. Fichas de corte', 'Las fichas técnicas son una referencia. El groomer es responsable de evaluar el estado del perro antes de cada servicio, en especial si el carnet muestra alertas de piel.'],
-  ['6. Planes y pagos', 'El plan Demo es gratuito. Los planes Premium, Profesional y Destacado son suscripciones mensuales que se pueden cancelar en cualquier momento. En la versión publicada en Google Play, los pagos se procesan con la facturación de Google Play. En este prototipo los pagos son simulados y no se realiza ningún cobro.'],
-  ['7. WhatsApp y servicios de terceros', 'Las funciones de WhatsApp abren la aplicación WhatsApp con un mensaje listo para enviar. WhatsApp es un servicio de terceros con sus propias condiciones. Solo envías mensajes a contactos que tú eliges.'],
-  ['8. Lugares del directorio', 'Los lugares del directorio y sus horarios pueden cambiar. En este prototipo los lugares son de demostración. Los lugares destacados pagan por aparecer primero y se identifican como patrocinados.'],
-  ['9. Uso correcto', 'No uses la app para fines ilegales, para publicar información falsa ni para acosar a otras personas. Podemos suspender cuentas que incumplan estos términos.'],
-  ['10. Cambios y contacto', `Podemos actualizar estos términos y te avisaremos dentro de la app. Para dudas escribe a ${BRAND.supportEmail}. Versión ${BRAND.termsVersion}, ${BRAND.termsDate}.`],
+  ['2. Qué es la aplicación', `${BRAND.name} es una herramienta para tutores de perros, groomers y clínicas veterinarias. Permite ver cortes en un modelo 3D por raza con su ficha técnica por zona, llevar el carnet de salud y las vacunas del perro, preparar citas por WhatsApp, guardar tus lugares de confianza en un mapa y tomar fotos guiadas de tu perro. Es un proyecto de titulación de la carrera de Multimedia y Producción Audiovisual de la Universidad Estatal de Milagro (UNEMI).`],
+  ['3. Tu cuenta', 'Tu cuenta y todo lo que registras se guardan solo en este teléfono, dentro del navegador. No existe una copia en servidores: si borras los datos del navegador, desinstalas la app o pierdes el teléfono, la información no se puede recuperar. Puedes descargar una copia desde Ajustes. Eres responsable de mantener en secreto tu contraseña y tu código de recuperación.'],
+  ['4. Edad', 'La app está dirigida a personas mayores de 18 años. Si eres menor de edad, úsala con la autorización de tu representante.'],
+  ['5. No es consejo veterinario', 'La guía de enfermedades y las alertas del carnet son información general. No reemplazan el diagnóstico ni el tratamiento de un médico veterinario. Ante cualquier problema de salud de tu perro, acude a un profesional.'],
+  ['6. Fichas de corte y modelos 3D', 'Las fichas técnicas son una referencia profesional. Los modelos 3D representan la raza, no a tu perro en particular. El groomer es responsable de evaluar al perro antes de cada servicio, en especial si el carnet muestra alertas de piel.'],
+  ['7. Planes y pagos', 'El plan Gratis no tiene costo. El plan Premium cuesta $2.99 al mes; con el código BIENVENIDA el primer mes cuesta $0.99. Por ahora la app no procesa pagos: al confirmar una suscripción, Premium se activa en modo de prueba, sin ningún cobro y sin pedir datos de tarjeta, y puedes cancelarlo cuando quieras desde Planes. Si más adelante se habilitan los cobros, se informará el precio y el medio de pago antes de cobrar.'],
+  ['8. Citas y lugares', 'Los lugares del mapa son los que tú agregas, y sus datos son los que tú escribes. La app prepara la solicitud de cita por WhatsApp; la cita la confirma el lugar. GroomVision no presta servicios de grooming ni veterinarios y no participa en el acuerdo entre tú y el lugar.'],
+  ['9. Servicios de terceros', 'WhatsApp (de Meta) se abre con el mensaje listo y tú decides si lo envías. El mapa usa imágenes de OpenStreetMap y el botón «Cómo llegar» abre Google Maps. La app está publicada en GitHub Pages. Cada servicio tiene sus propias condiciones.'],
+  ['10. Uso correcto', 'No uses la app para fines ilegales ni para guardar datos de otras personas sin su permiso. Los números de WhatsApp de los lugares que agregues deben ser públicos o autorizados por sus dueños.'],
+  ['11. Responsabilidad', 'La app se ofrece tal como está y puede tener errores. No somos responsables por la pérdida de los datos guardados en tu teléfono: descarga copias de tus datos con regularidad.'],
+  ['12. Cambios y ley aplicable', `Podemos actualizar estos términos; la versión vigente siempre está en esta pantalla. Se rigen por las leyes de la República del Ecuador. Versión ${BRAND.termsVersion}, ${BRAND.termsDate}.`],
 ];
 const PRIVACY = [
-  ['1. Qué datos guardamos', 'Tu nombre, correo, tipo de cuenta, ciudad y, si lo autorizas, tu número de WhatsApp. De tus perros: nombre, raza, fotos, carnet de salud, vacunas, citas e historial de cortes.'],
-  ['2. Dónde se guardan', 'En esta versión, todos los datos se guardan solo en este teléfono, dentro del navegador. No se envían a ningún servidor. Si borras los datos del navegador o desinstalas la app, se pierden. La contraseña se guarda cifrada (PBKDF2 con SHA-256) y nunca en texto plano.'],
-  ['3. Ubicación', 'La ubicación se usa solo para mostrar lugares cercanos en el mapa, cuando tú lo permites. No se guarda ni se comparte.'],
-  ['4. WhatsApp', 'Tu número se usa para preparar mensajes de recordatorio y para compartir fichas cuando tú lo decides. La app no envía mensajes de forma automática.'],
-  ['5. Tus derechos', 'Conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador, puedes acceder a tus datos, corregirlos, descargarlos y eliminarlos. Desde Ajustes puedes descargar una copia de tus datos o eliminar tu cuenta de forma permanente.'],
-  ['6. Menores de edad', 'La app está dirigida a personas adultas. Si eres menor de edad, úsala con autorización de tu representante.'],
-  ['7. Contacto', `Para cualquier consulta sobre tus datos escribe a ${BRAND.supportEmail}.`],
+  ['1. Dónde están tus datos', `${BRAND.name} no tiene servidores propios. Todo lo que registras se guarda solo en este teléfono, dentro del navegador. Nadie del equipo de ${BRAND.name} puede ver, copiar ni recuperar tu información.`],
+  ['2. Qué datos registras', 'De tu cuenta: nombre, correo, tipo de cuenta, ciudad y, si quieres, foto y número de WhatsApp. De tus perros: nombre, raza, fotos, peso, carnet de salud, vacunas, citas, historial de cortes y fotos del escáner. Además, los lugares que agregues y los modelos 3D que cargues.'],
+  ['3. Contraseña', 'Tu contraseña se guarda cifrada (PBKDF2 con SHA-256) y nunca en texto plano. Si la olvidas, solo se puede recuperar con tu código de recuperación.'],
+  ['4. Ubicación', 'La app pide tu ubicación solo cuando abres el mapa o guardas un lugar con el GPS, y únicamente si lo permites. Se usa en el teléfono para centrar el mapa y calcular distancias. Tu posición no se guarda; solo se guardan las coordenadas de los lugares que tú registras.'],
+  ['5. Cámara y fotos', 'La app usa la cámara o tus fotos solo cuando eliges una imagen o usas el escáner. Las fotos se reducen y se guardan en el teléfono.'],
+  ['6. Qué sale del teléfono', 'Solo lo que tú decides: los mensajes de WhatsApp que envías. Además, al ver el mapa, el teléfono descarga imágenes de OpenStreetMap, que recibe tu dirección IP y la zona del mapa que miras; al tocar «Cómo llegar», Google Maps recibe el destino; y al abrir la app, GitHub Pages recibe datos técnicos de la conexión, como la IP. No usamos publicidad, cookies de seguimiento ni analítica.'],
+  ['7. Tus derechos', 'La Ley Orgánica de Protección de Datos Personales del Ecuador (Registro Oficial Suplemento 459, 26 de mayo de 2021) te reconoce los derechos de acceso, rectificación y actualización, eliminación, oposición, portabilidad y suspensión del tratamiento. Como tus datos están solo en tu teléfono, los ejerces directamente: los ves y corriges en la app, descargas una copia en Ajustes › Descargar mis datos y los borras en Ajustes › Eliminar mi cuenta. Si consideras que se vulneraron tus derechos, puedes acudir a la Superintendencia de Protección de Datos Personales.'],
+  ['8. Cuánto tiempo se guardan', 'Hasta que elimines tu cuenta o borres los datos del navegador.'],
+  ['9. Menores de edad', 'La app está dirigida a personas adultas. Si eres menor de edad, úsala con la autorización de tu representante.'],
+  ['10. Cambios', `Si esta política cambia, la versión vigente estará siempre en esta pantalla. Versión ${BRAND.termsVersion}, ${BRAND.termsDate}.`],
 ];
 const FAQ = [
   ['¿Qué es el visor 3D?', 'Es un modelo de la raza de tu perro donde se marcan las zonas del corte. Al tocar un punto ves la cuchilla, la tijera, la dirección y las notas para esa zona.'],
   ['¿Cómo agrego una enfermedad al carnet?', 'Ve a Carnet › Agregar afección. Puedes elegirla de la guía o escribir su nombre, y marcar la zona del cuerpo. Aparecerá como alerta roja en el visor 3D.'],
-  ['¿Mis datos están seguros?', 'En esta versión todo se guarda solo en tu teléfono y la contraseña está cifrada. Puedes descargar o eliminar tus datos desde Ajustes.'],
+  ['¿Dónde se guardan mis datos?', 'Solo en tu teléfono, y la contraseña está cifrada. Nadie más puede verlos. Desde Ajustes puedes descargar una copia o eliminar tu cuenta.'],
   ['Olvidé mi contraseña', 'En la pantalla de inicio de sesión toca "¿Olvidaste tu contraseña?" y usa el código de recuperación que te dimos al crear la cuenta.'],
-  ['¿Cómo funciona WhatsApp?', 'Vincula tu número en Perfil › WhatsApp. Luego puedes enviar recordatorios de citas, compartir la ficha de tu perro o escribir a tu peluquería con un mensaje ya escrito.'],
-  ['¿Cómo desbloqueo las otras razas?', 'Con el plan Premium. El primer mes cuesta $0.99 con el código BIENVENIDA. En este prototipo el pago es simulado.'],
-  ['¿Puedo usarla sin internet?', 'Sí. Después de abrirla una vez, la app funciona sin conexión. El mapa real necesita internet.'],
+  ['¿Por qué el mapa está vacío?', 'El mapa muestra los lugares que tú agregas. Toca + en el mapa para guardar tu peluquería o veterinaria; puedes ubicarla con el GPS o eligiendo el punto en el mapa.'],
+  ['¿Cómo funciona WhatsApp?', 'Vincula tu número en Perfil › WhatsApp. Luego puedes enviarte recordatorios, compartir la ficha de tu perro o escribir a tu peluquería con un mensaje ya escrito. La app abre WhatsApp y tú decides si lo envías.'],
+  ['¿Cómo desbloqueo las otras razas?', 'Con el plan Premium, en Perfil › Planes. El primer mes cuesta $0.99 con el código BIENVENIDA. Por ahora la app no procesa pagos: Premium se activa en modo de prueba, sin cobro.'],
+  ['¿Puedo usarla sin internet?', 'Sí. Después de abrirla una vez, la app funciona sin conexión. El mapa necesita internet para mostrar las calles.'],
   ['¿Cómo la instalo en mi teléfono?', 'En Chrome para Android abre el menú ⋮ y elige "Instalar app" o "Agregar a la pantalla principal".'],
 ];
 
@@ -1269,40 +1312,14 @@ const Auth = (() => {
     if (!u || (await hash(pass, u.salt)) !== u.hash) throw new Error('La contraseña no es correcta.');
     saveUsers(all.filter(x => x.id !== u.id)); LS.del('data_' + u.id); logout();
   }
-  return { register, login, logout, recover, changePassword, newRecoveryCode, updateProfile, deleteAccount, current, users, emailOk, passOk, strength, normEmail, startSession };
-})();
-
-/* Cuenta de demostración con datos de ejemplo (para presentar la app) */
-async function seedDemo() {
-  const email = 'demo@groomvision.app', pass = 'Demo2026';
-  let u = Auth.users().find(x => x.email === email);
-  if (!u) {
-    const r = await Auth.register({ name: 'Leonardo Sánchez', email, phone: '', type: 'tutor', password: pass, city: 'Milagro' });
-    u = r.user;
-    const d = DB.d, t = todayISO();
-    const rocky = { id: uid('pet'), name: 'Rocky', breed: 'poodle', sex: 'Macho', birth: addMonths(t, -50), weight: 6.2, coat: 'Albaricoque', neutered: true, chip: '', temperament: 'Tranquilo, se pone nervioso con el secador', notes: '', photo: '', styleId: 'cordero', createdAt: t };
-    const luna = { id: uid('pet'), name: 'Luna', breed: 'shihtzu', sex: 'Hembra', birth: addMonths(t, -26), weight: 5.1, coat: 'Blanco y dorado', neutered: false, chip: '', temperament: 'Juguetona', notes: '', photo: '', styleId: 'cachorro', createdAt: t };
-    d.pets = [rocky, luna]; d.activePet = rocky.id;
-    d.conds = [
-      { id: uid('c'), petId: rocky.id, name: 'Dermatitis atópica', diseaseId: 'dermatitis-atopica', zone: 'lomo', sev: 'alta', status: 'activa', since: addMonths(t, -3), treatment: 'Champú medicado 2 veces por semana', vet: 'DermaVet', vetPhone: '', notes: 'Piel enrojecida y descamación. Usar cuchilla larga.' },
-      { id: uid('c'), petId: rocky.id, name: 'Alergia a fragancias', diseaseId: '', zone: 'general', sev: 'media', status: 'activa', since: addMonths(t, -5), treatment: '', vet: '', vetPhone: '', notes: 'Solo champú hipoalergénico sin perfume.' },
-      { id: uid('c'), petId: rocky.id, name: 'Otitis externa', diseaseId: 'otitis', zone: 'orejas', sev: 'baja', status: 'resuelta', since: addMonths(t, -8), resolvedAt: addMonths(t, -7), treatment: 'Gotas óticas', vet: 'Clínica Arca', vetPhone: '', notes: '' },
-    ];
-    d.vaccines = [
-      { id: uid('v'), petId: rocky.id, kind: 'vacuna', name: 'Antirrábica', date: addMonths(t, -8), next: addMonths(t, 4), vet: 'Clínica Arca', notes: '' },
-      { id: uid('v'), petId: rocky.id, kind: 'vacuna', name: 'Séxtuple o polivalente', date: addMonths(t, -8), next: addMonths(t, 4), vet: 'Clínica Arca', notes: '' },
-      { id: uid('v'), petId: rocky.id, kind: 'desparasitacion', name: 'Desparasitación interna', date: addMonths(t, -3), next: addDays(t, 5), vet: '', notes: '' },
-    ];
-    d.visits = [
-      { id: uid('g'), petId: rocky.id, date: addMonths(t, -1), place: 'Estética Canina Pompón', groomer: 'Andrea', styleName: 'Corte cordero (lamb clip)', notes: 'Cuchilla #4F en el lomo por la dermatitis.', rating: 5 },
-      { id: uid('g'), petId: rocky.id, date: addMonths(t, -2), place: 'Estética Canina Pompón', groomer: 'Andrea', styleName: 'Baño y mantenimiento de pompones', notes: 'Champú de avena.', rating: 4 },
-    ];
-    d.appts = [{ id: uid('a'), petId: rocky.id, kind: 'grooming', placeId: 'p2', placeName: 'Estética Canina Pompón', date: addDays(t, 3), time: '10:30', styleId: 'cordero', notes: 'Recordar la dermatitis del lomo.', contactPhone: '', status: 'confirmada', remind: true }];
-    DB.save();
-  } else {
-    await Auth.login(email, pass, true);
+  /* Versiones anteriores traían una cuenta de ejemplo con datos inventados: se borra del teléfono. */
+  function purgeDemo() {
+    const all = users(), d = all.find(x => x.email === 'demo@groomvision.app'); if (!d) return;
+    const cur = current(); saveUsers(all.filter(x => x.id !== d.id)); LS.del('data_' + d.id);
+    if (cur && cur.id === d.id) logout();
   }
-}
+  return { register, login, logout, recover, changePassword, newRecoveryCode, updateProfile, deleteAccount, current, users, emailOk, passOk, strength, normEmail, startSession, purgeDemo };
+})();
 
 /* ════════════════ WhatsApp ════════════════ */
 const WA = {
@@ -1851,44 +1868,25 @@ const GV3D = (() => {
   };
 })();
 
-/* ═══════════════ Mapa (teselas OpenStreetMap + mapa ilustrado de respaldo) ═══════════════ */
+/* ═══════════════ Mapa real (teselas de OpenStreetMap) con los lugares que guarda el usuario ═══════════════ */
 'use strict';
 const GVMap = (() => {
   const TS = 256;
-  let host, cv, ctx, tilesEl, pinsEl, attribEl, center = { ...DEFAULT_CENTER }, zoom = 14.6, W = 0, H = 0;
-  let places = [], me = null, selectedId = null, filter = 'all', tilesOk = false, streets = null, onPick = () => {}, origin = { ...DEFAULT_CENTER };
+  let host, cv, ctx, tilesEl, pinsEl, offEl, crossEl, center = { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng }, zoom = 13, W = 0, H = 0;
+  let places = [], me = null, selectedId = null, filter = 'all', tilesOk = false, onPick = () => {}, picking = false, fitted = false;
   const tileImgs = new Map();
   const proj = (lat, lng, z) => { const s = TS * Math.pow(2, z), sn = Math.sin(lat * Math.PI / 180); return [(lng + 180) / 360 * s, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * s]; };
   const unproj = (x, y, z) => { const s = TS * Math.pow(2, z), n = Math.PI - 2 * Math.PI * y / s; return [180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), x / s * 360 - 180]; };
   const toScreen = (lat, lng) => { const c = proj(center.lat, center.lng, zoom), p = proj(lat, lng, zoom); return [p[0] - c[0] + W / 2, p[1] - c[1] + H / 2]; };
   const fromScreen = (x, y) => { const c = proj(center.lat, center.lng, zoom); const r = unproj(c[0] + x - W / 2, c[1] + y - H / 2, zoom); return { lat: r[0], lng: r[1] }; };
-  const offset = (o, dx, dy) => ({ lat: o.lat + dy / 111320, lng: o.lng + dx / (111320 * Math.cos(o.lat * Math.PI / 180)) });
+  const hasPos = p => typeof p.lat === 'number' && typeof p.lng === 'number' && isFinite(p.lat) && isFinite(p.lng);
   function hav(a, b) { const R = 6371000, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(s)); }
-  function genStreets(o) {
-    const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-    const th = 14 * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), R = 2600, rot = (x, y) => [x * cs - y * sn, x * sn + y * cs], L = pts => pts.map(([x, y]) => offset(o, x, y));
-    const minor = [], major = [], parks = [];
-    for (let k = -R; k <= R; k += 130) { const isMaj = Math.round(k / 130) % 4 === 0; (isMaj ? major : minor).push(L([rot(k, -R), rot(k, R)]), L([rot(-R, k), rot(R, k)])); }
-    major.push(L([rot(-R, -R * 0.8), rot(R, R * 0.6)]));
-    const river = []; for (let y = -R; y <= R; y += 80) river.push([-1500 + Math.sin(y / 520) * 260 + y * 0.18, y]);
-    for (let i = 0; i < 7; i++) { const cx = (rnd() - 0.5) * 3600, cy = (rnd() - 0.5) * 3600, w = 120 + rnd() * 160, h = 100 + rnd() * 140; parks.push(L([rot(cx, cy), rot(cx + w, cy), rot(cx + w, cy + h), rot(cx, cy + h)])); }
-    return { minor, major, river: L(river), parks };
-  }
   function drawBg() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#EEF2F7'; ctx.fillRect(0, 0, W, H);
-    if (!streets || tilesOk) return;
-    const mpp = 156543.03 * Math.cos(center.lat * Math.PI / 180) / Math.pow(2, zoom);
-    const path = pts => { ctx.beginPath(); pts.forEach((p, i) => { const s = toScreen(p.lat, p.lng); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); };
-    ctx.fillStyle = '#DCE7F5'; for (const p of streets.parks) { path(p); ctx.closePath(); ctx.fill(); }
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#BFDBFE'; ctx.lineWidth = Math.max(6, 70 / mpp); path(streets.river); ctx.stroke();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1.5, 10 / mpp); for (const s of streets.minor) { path(s); ctx.stroke(); }
-    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = Math.max(3, 20 / mpp); for (const s of streets.major) { path(s); ctx.stroke(); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#E9EEF5'; ctx.fillRect(0, 0, W, H);
   }
   function drawTiles() {
-    if (!navigator.onLine && !tilesOk) return;
     const z0 = clamp(Math.round(zoom), 0, 19), scale = Math.pow(2, zoom - z0), n = Math.pow(2, z0), c = proj(center.lat, center.lng, z0);
     const x0 = Math.floor((c[0] - W / 2 / scale) / TS), x1 = Math.floor((c[0] + W / 2 / scale) / TS), y0 = Math.floor((c[1] - H / 2 / scale) / TS), y1 = Math.floor((c[1] + H / 2 / scale) / TS);
     const want = new Set();
@@ -1898,8 +1896,8 @@ const GVMap = (() => {
       let img = tileImgs.get(k2);
       if (!img) {
         img = new Image(); img.alt = ''; img.decoding = 'async'; img.style.opacity = 0;
-        img.onload = () => { img.style.opacity = 1; if (!tilesOk) { tilesOk = true; attribEl.textContent = '© OpenStreetMap'; render(); } };
-        img.onerror = () => img.remove();
+        img.onload = () => { img.style.opacity = 1; if (!tilesOk) { tilesOk = true; offEl.hidden = true; } };
+        img.onerror = () => { img.remove(); tileImgs.delete(k2); };
         img.src = 'https://tile.openstreetmap.org/' + key + '.png';
         tileImgs.set(k2, img); tilesEl.appendChild(img);
       }
@@ -1909,8 +1907,7 @@ const GVMap = (() => {
     for (const [k, img] of tileImgs) if (!want.has(k)) { img.remove(); tileImgs.delete(k); }
   }
   const PIN_SHAPE = c => `<svg class="shape" viewBox="0 0 34 42"><path d="M17 41C17 41 2 26.5 2 16.5a15 15 0 0 1 30 0C32 26.5 17 41 17 41z" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
-  const placeColor = p => p.sp ? '#F97316' : p.mine ? '#0F172A' : (p.type === 'vet' ? '#60A5FA' : '#2563EB');
-  const placeIcon = p => p.sp ? 'star' : (p.type === 'vet' ? 'cross' : 'scissors');
+  const placeColor = p => p.type === 'vet' ? '#60A5FA' : '#2563EB';
   function drawPins() {
     pinsEl.querySelectorAll('.pin').forEach(el => {
       const p = places.find(x => x.id === el.dataset.id); if (!p) return;
@@ -1920,21 +1917,29 @@ const GVMap = (() => {
     const meEl = pinsEl.querySelector('.me');
     if (meEl) { if (me) { const s = toScreen(me.lat, me.lng); meEl.style.transform = `translate(${s[0].toFixed(1)}px, ${s[1].toFixed(1)}px)`; meEl.hidden = false; } else meEl.hidden = true; }
   }
-  function render() { if (!W || !host.isConnected) return; drawBg(); drawTiles(); drawPins(); }
+  function render() {
+    if (!W || !host.isConnected) return;
+    drawBg(); drawTiles(); drawPins();
+    if (!tilesOk) offEl.hidden = navigator.onLine;
+  }
   function buildPins() {
-    pinsEl.innerHTML = '<div class="me" hidden></div>' + places.map(p => `<button class="pin${p.sp ? ' sp' : ''}" data-id="${p.id}" aria-label="${esc(p.name)}">${PIN_SHAPE(placeColor(p))}${icon(placeIcon(p))}</button>`).join('');
-    pinsEl.querySelectorAll('.pin').forEach(el => { el.addEventListener('pointerdown', e => e.stopPropagation()); el.addEventListener('click', () => onPick(el.dataset.id, true)); });
+    pinsEl.innerHTML = '<div class="me" hidden></div>' + places.filter(hasPos).map(p => `<button class="pin" data-id="${p.id}" aria-label="${esc(p.name)}">${PIN_SHAPE(placeColor(p))}${icon(p.type === 'vet' ? 'cross' : 'scissors')}</button>`).join('');
+    pinsEl.querySelectorAll('.pin').forEach(el => { el.addEventListener('pointerdown', e => e.stopPropagation()); el.addEventListener('click', () => { if (!picking) onPick(el.dataset.id, true); }); });
   }
   function computePlaces() {
-    const user = (DB.d ? DB.d.places : []).map(p => ({ ...p, mine: true, lat: p.lat || offset(origin, p.dx || 0, p.dy || 0).lat, lng: p.lng || offset(origin, p.dx || 0, p.dy || 0).lng }));
-    const demo = DEMO_PLACES.map(p => { const q = offset(origin, p.dx, p.dy); return { ...p, lat: q.lat, lng: q.lng, demo: true }; });
-    places = [...user, ...demo].map(p => ({ ...p, dist: hav(origin, p) }));
+    places = (DB.d ? DB.d.places : []).map(p => ({ ...p, dist: me && hasPos(p) ? hav(me, p) : null }));
   }
-  function setOrigin(o, isMe, acc) { me = isMe ? { lat: o.lat, lng: o.lng, acc } : null; origin = { lat: o.lat, lng: o.lng }; center = { ...origin }; streets = genStreets(o); computePlaces(); buildPins(); render(); }
+  /* Sin GPS: la vista se centra en los lugares guardados (o en Milagro si no hay ninguno). */
+  function fitPlaces() {
+    const ps = places.filter(hasPos); if (!ps.length) return;
+    center = { lat: ps.reduce((a, p) => a + p.lat, 0) / ps.length, lng: ps.reduce((a, p) => a + p.lng, 0) / ps.length };
+    const spread = Math.max(...ps.map(p => hav(center, p)), 300);
+    zoom = clamp(Math.log2(40075016 * Math.cos(center.lat * Math.PI / 180) * Math.min(W || 360, H || 300) / (2.6 * spread * TS)), 11, 16);
+  }
   function bind() {
     const pts = new Map(); let pinch0 = 0;
     host.addEventListener('pointerdown', e => {
-      if (e.target.closest('.map-ui button, .map-filters')) return;
+      if (e.target.closest('.map-ui button, .map-ui a, .map-filters')) return;
       host.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
     });
@@ -1948,8 +1953,9 @@ const GVMap = (() => {
     host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
     host.addEventListener('wheel', e => { e.preventDefault(); const r = host.getBoundingClientRect(); zoomAround([e.clientX - r.left, e.clientY - r.top], zoom - e.deltaY * 0.0022); }, { passive: false });
     new ResizeObserver(() => { W = host.clientWidth; H = host.clientHeight; render(); }).observe(host);
+    window.addEventListener('online', render); window.addEventListener('offline', render);
   }
-  function zoomAround(pt, z) { z = clamp(z, 12, 18.5); const g = fromScreen(pt[0], pt[1]); zoom = z; const s = toScreen(g.lat, g.lng), c = proj(center.lat, center.lng, zoom), r = unproj(c[0] + s[0] - pt[0], c[1] + s[1] - pt[1], zoom); center = { lat: r[0], lng: r[1] }; render(); }
+  function zoomAround(pt, z) { z = clamp(z, 3, 18.5); const g = fromScreen(pt[0], pt[1]); zoom = z; const s = toScreen(g.lat, g.lng), c = proj(center.lat, center.lng, zoom), r = unproj(c[0] + s[0] - pt[0], c[1] + s[1] - pt[1], zoom); center = { lat: r[0], lng: r[1] }; render(); }
   function flyTo(lat, lng, z = zoom) {
     const from = { ...center }, z0 = zoom, t0 = performance.now(), dur = 450;
     const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); center = { lat: from.lat + (lat - from.lat) * e, lng: from.lng + (lng - from.lng) * e }; zoom = z0 + (z - z0) * e; render(); if (k < 1) requestAnimationFrame(step); };
@@ -1958,45 +1964,63 @@ const GVMap = (() => {
   function ensure() {
     if (host) return host;
     host = document.createElement('div'); host.className = 'map-wrap';
-    host.innerHTML = `<canvas></canvas><div class="tiles"></div><div class="pins"></div>
+    host.innerHTML = `<canvas></canvas><div class="tiles"></div><div class="pins"></div><div class="map-cross" hidden></div>
       <div class="map-ui"><div class="map-zoom"><button data-m="loc" aria-label="Usar mi ubicación">${icon('target')}</button><button data-m="in" aria-label="Acercar">${icon('plus')}</button><button data-m="out" aria-label="Alejar">${icon('minus')}</button></div>
-      <div class="gps"><i></i><span>Ubicación de ejemplo</span></div><div class="attrib">Mapa ilustrativo</div></div>`;
-    cv = host.querySelector('canvas'); ctx = cv.getContext('2d'); tilesEl = host.querySelector('.tiles'); pinsEl = host.querySelector('.pins'); attribEl = host.querySelector('.attrib');
+      <div class="gps"><i></i><span>Toca ◎ para ver dónde estás</span></div>
+      <div class="map-off" hidden>Sin conexión: el mapa necesita internet para mostrar las calles.</div>
+      <a class="attrib" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>`;
+    cv = host.querySelector('canvas'); ctx = cv.getContext('2d'); tilesEl = host.querySelector('.tiles'); pinsEl = host.querySelector('.pins'); offEl = host.querySelector('.map-off'); crossEl = host.querySelector('.map-cross');
     bind();
     host.querySelector('[data-m=in]').addEventListener('click', () => zoomAround([W / 2, H / 2], zoom + 1));
     host.querySelector('[data-m=out]').addEventListener('click', () => zoomAround([W / 2, H / 2], zoom - 1));
     host.querySelector('[data-m=loc]').addEventListener('click', () => locate(true));
-    setOrigin(DEFAULT_CENTER, false);
+    computePlaces(); buildPins();
     return host;
   }
   let gpsTried = false;
   function setGps(live, text) { const g = host.querySelector('.gps'); g.classList.toggle('live', live); g.querySelector('span').textContent = text; }
+  /* Pide la ubicación real del teléfono. "user" = el usuario tocó el botón (muestra avisos si falla). */
   function locate(user) {
     gpsTried = true;
-    if (!('geolocation' in navigator)) { setGps(false, DEFAULT_CENTER.label); return; }
+    if (!('geolocation' in navigator)) { setGps(false, 'Este teléfono no permite usar la ubicación'); return Promise.resolve(null); }
     setGps(false, 'Buscando tu ubicación…');
-    let done = false;
-    const fail = () => { if (done) return; done = true; setGps(false, DEFAULT_CENTER.label); if (user) UI.toast('No se pudo leer el GPS. Se usa una ubicación de ejemplo.'); };
-    const timer = setTimeout(fail, 9000);
-    try {
-      navigator.geolocation.getCurrentPosition(pos => {
-        if (done) return; done = true; clearTimeout(timer);
-        setOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude }, true, pos.coords.accuracy);
-        setGps(true, `GPS activo · precisión ±${Math.round(pos.coords.accuracy)} m`); listeners.change();
-      }, () => { clearTimeout(timer); fail(); }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
-    } catch (e) { clearTimeout(timer); fail(); }
+    return new Promise(res => {
+      let done = false;
+      const fail = () => { if (done) return; done = true; setGps(false, 'Ubicación desactivada'); if (user) UI.toast('No se pudo leer tu ubicación. Revisa que el GPS y el permiso estén activos.'); res(null); };
+      const timer = setTimeout(fail, 12000);
+      try {
+        navigator.geolocation.getCurrentPosition(pos => {
+          if (done) return; done = true; clearTimeout(timer);
+          me = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
+          setGps(true, `Tu ubicación · precisión ±${Math.round(pos.coords.accuracy)} m`);
+          computePlaces(); buildPins();
+          if (user || !picking) flyTo(me.lat, me.lng, Math.max(zoom, 15)); else render();
+          listeners.change(); res({ ...me });
+        }, () => { clearTimeout(timer); fail(); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      } catch (e) { clearTimeout(timer); fail(); }
+    });
   }
   const listeners = { change: () => {} };
   return {
-    host: ensure, render, flyTo, locate, gpsTried: () => gpsTried,
-    refresh() { if (!host) return; computePlaces(); buildPins(); render(); },
+    host: ensure, render, flyTo, locate, gpsTried: () => gpsTried, hasPos,
+    refresh() { if (!host) return; computePlaces(); buildPins(); if (!me && !fitted && W) { fitPlaces(); fitted = true; } render(); },
     setFilter(f) { filter = f; render(); },
-    select(id) { selectedId = id; const p = places.find(x => x.id === id); if (p) flyTo(p.lat, p.lng, Math.max(zoom, 15.5)); else render(); },
-    places: () => (ensure(), places), place: id => (ensure(), places.find(p => p.id === id) || null), hasMe: () => !!me, origin: () => ({ ...origin }),
+    select(id) { selectedId = id; const p = places.find(x => x.id === id); if (p && hasPos(p)) flyTo(p.lat, p.lng, Math.max(zoom, 15.5)); else render(); },
+    places: () => (ensure(), places), place: id => (ensure(), places.find(p => p.id === id) || null), hasMe: () => !!me, me: () => (me ? { ...me } : null),
     onPick(fn) { onPick = fn; }, onChange(fn) { listeners.change = fn; },
     resize() { if (host) { W = host.clientWidth; H = host.clientHeight; render(); } },
+    /* Modo para elegir un punto: una cruz fija en el centro; el punto elegido es el centro del mapa. */
+    pickMode(on, at) { ensure(); picking = !!on; crossEl.hidden = !picking; host.classList.toggle('picking', picking); if (on && at && hasPos(at)) { center = { lat: at.lat, lng: at.lng }; zoom = Math.max(zoom, 16); } else if (on && me) { center = { lat: me.lat, lng: me.lng }; zoom = Math.max(zoom, 16); } render(); },
+    center: () => ({ lat: +center.lat.toFixed(6), lng: +center.lng.toFixed(6) }),
   };
 })();
+
+/* Enlace de "Cómo llegar": con coordenadas abre la ruta; si solo hay dirección, la busca en Google Maps. */
+function directionsUrl(p) {
+  if (GVMap.hasPos(p)) return `https://www.google.com/maps/dir/?api=1&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
+  if (p.address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address)}`;
+  return '';
+}
 
 /* ═══════════════ Interfaz: avisos, hojas, confirmaciones y navegación ═══════════════ */
 'use strict';
@@ -2094,7 +2118,7 @@ const Router = (() => {
   let stack = [], current = null, cleanup = null, depth = 0;
   const TABS = [
     { id: 'home', label: 'Inicio', ic: 'home' }, { id: 'viewer', label: 'Visor 3D', ic: 'cube' }, { id: 'scan', label: 'Escanear', ic: 'camera' }, { id: 'carnet', label: 'Carnet', ic: 'card' },
-    { id: 'map', label: 'Clínicas', ic: 'pin' }, { id: 'profile', label: 'Perfil', ic: 'user' },
+    { id: 'map', label: 'Lugares', ic: 'pin' }, { id: 'profile', label: 'Perfil', ic: 'user' },
   ];
   function render() {
     const top = stack[stack.length - 1]; if (!top) return;
@@ -2192,7 +2216,7 @@ Screens.splash = {
 const ONB = [
   { ic: 'cube', color: 'var(--cobalt)', title: 'Ver antes de cortar', text: 'El corte en 3D, zona por zona.' },
   { ic: 'card', color: 'var(--danger-d)', title: 'Su salud, a la vista', text: 'Alertas marcadas sobre su cuerpo.' },
-  { ic: 'camera', color: 'var(--coral-d)', title: 'Escanea y comparte', text: 'Fotos guiadas, clínicas y WhatsApp.' },
+  { ic: 'camera', color: 'var(--coral-d)', title: 'Escanea y comparte', text: 'Fotos guiadas, tus lugares y WhatsApp.' },
 ];
 Screens.onboarding = {
   auth: false, chrome: 'bare', cls: 'onb',
@@ -2228,9 +2252,8 @@ Screens.login = {
       <p class="form-error" id="lErr" hidden></p>
       <button class="btn btn-primary btn-block" id="lBtn">Iniciar sesión</button>
     </form>
-    <div class="or"><span>o</span></div>
-    <button class="btn btn-ghost btn-block" id="demoBtn">${icon('play')}Probar con la cuenta demo</button>
     <p class="auth-foot">¿No tienes cuenta? <button class="link" data-go="register">Crear cuenta</button></p>
+    <p class="fine">Tu cuenta se guarda en este teléfono. Si es tu primera vez en este dispositivo, crea una cuenta.</p>
     <p class="legal-links"><button class="link" data-go="terms">Términos</button> · <button class="link" data-go="privacy">Privacidad</button></p>`,
   mount(el) {
     const f = $('#loginForm'), err = $('#lErr');
@@ -2242,10 +2265,6 @@ Screens.login = {
       UI.busy($('#lBtn'), true, 'Entrando…');
       try { const u = await Auth.login(email, pass, $('#lRemember').checked); UI.toast(`¡Hola, ${u.name.split(' ')[0]}!`); afterLogin(); }
       catch (x) { err.textContent = x.message; err.hidden = false; UI.busy($('#lBtn'), false); }
-    });
-    $('#demoBtn').addEventListener('click', async () => {
-      UI.busy($('#demoBtn'), true, 'Preparando la demo…');
-      try { await seedDemo(); UI.toast('Entraste con la cuenta demo.'); afterLogin(); } catch (x) { UI.toast(x.message, 'error'); UI.busy($('#demoBtn'), false); }
     });
   },
 };
@@ -2268,7 +2287,7 @@ Screens.register = {
         <div class="meter" id="rMeter"><i></i><i></i><i></i><i></i></div><span class="fhint" id="rMeterTxt">Usa al menos 8 caracteres, con letras y números.</span></label>
       <label class="field">Confirmar contraseña<div class="pw-wrap"><input type="password" id="rPass2" autocomplete="new-password" required><button type="button" class="pw-eye" data-pw="rPass2" aria-label="Mostrar contraseña">${icon('eye')}</button></div></label>
       <label class="check"><input type="checkbox" id="rTerms"><span>Acepto los <button type="button" class="link" id="openTerms">Términos y condiciones</button> y la <button type="button" class="link" id="openPriv">Política de privacidad</button>.</span></label>
-      <label class="check"><input type="checkbox" id="rWa"><span>Quiero recibir recordatorios de citas y vacunas por WhatsApp.</span></label>
+      <label class="check"><input type="checkbox" id="rWa"><span>Vincular este número de WhatsApp para enviarme recordatorios y la ficha de mi perro.</span></label>
       <p class="form-error" id="rErr" hidden></p>
       <button class="btn btn-primary btn-block" id="rBtn" disabled>Crear cuenta</button>
     </form>
@@ -2380,7 +2399,7 @@ function shareWA(text, { title = 'Enviar por WhatsApp', phone = '' } = {}) {
 }
 function paywall(what) {
   const s = UI.sheet(`<div class="pw-ic">${icon('lock')}</div><h3>${esc(what)} es parte de Premium</h3>
-    <p>El plan Demo incluye solo el Poodle y un perro. Con Premium desbloqueas las 8 razas, perros ilimitados y el carnet completo.</p>
+    <p>El plan Gratis incluye solo el Poodle y un perro. Con Premium desbloqueas las 8 razas, perros ilimitados y el carnet completo.</p>
     <div class="card price-row"><div><b>Primer mes</b><div class="fine">Código BIENVENIDA · luego $2.99 al mes</div></div><div class="big-price tnum">$0.99</div></div>
     <button class="btn btn-primary btn-block" id="pwGo">${icon('crown')}Ver planes</button><button class="btn btn-ghost btn-block" data-close>Ahora no</button>`);
   s.el.querySelector('#pwGo').addEventListener('click', () => { s.close(); go('plans'); });
@@ -2403,7 +2422,7 @@ Screens.home = {
     const dd = x => { const d = daysUntil(x); return d < 0 ? '!' : d === 0 ? 'Hoy' : d + ' d'; };
     const kg = p.weight ? String(p.weight).replace('.', ',') + ' kg' : '';
     const QA = [['viewer', 'cube', 'Corte 3D', 'b'], ['scan', 'camera', 'Escanear', 'o'], ['appt-form', 'cal', 'Cita', 'b'], ['cond-form', 'cross', 'Afección', 'o'],
-      ['#share', 'whatsapp', 'Ficha', 'b'], ['map', 'pin', 'Clínicas', 'o'], ['diseases', 'book', 'Salud', 'b'], ['vaccines', 'syringe', 'Vacunas', 'o']];
+      ['#share', 'whatsapp', 'Ficha', 'b'], ['map', 'pin', 'Lugares', 'o'], ['diseases', 'book', 'Salud', 'b'], ['vaccines', 'syringe', 'Vacunas', 'o']];
     return `<h2 class="hello">${hi}, ${esc(first)}</h2>
       ${View.petSwitcher(p.id)}
       <button class="card pet-hero" data-go="pet-detail?id=${p.id}">${View.petAvatar(p, 64)}<span class="ph-main"><b>${esc(p.name)}</b><span class="ph-tags"><i>${esc(b.name)}</i><i>${ageText(p.birth)}</i>${kg ? `<i>${kg}</i>` : ''}</span></span>${icon('right', 'i chev')}</button>
@@ -2893,7 +2912,7 @@ Screens.visits = {
         ${v.rating ? starRow(v.rating) : ''}${v.notes ? `<p>${esc(v.notes)}</p>` : ''}
         ${v.photoBefore || v.photoAfter ? `<span class="ba">${v.photoBefore ? `<img src="${v.photoBefore}" alt="Antes">` : ''}${v.photoAfter ? `<img src="${v.photoAfter}" alt="Después">` : ''}</span>` : ''}</button>`).join('')}</div>`
       : View.empty('scissors', 'Sin cortes registrados', 'Guarda cada visita a la peluquería con el corte, el groomer y fotos del antes y el después.', '')}
-      ${!DB.premium() && DB.forPet('visits', pet.id).length > 3 ? '<p class="fine">El plan Demo muestra los últimos 3 cortes. <button class="link" data-go="plans">Ver Premium</button></p>' : ''}
+      ${!DB.premium() && DB.forPet('visits', pet.id).length > 3 ? '<p class="fine">El plan Gratis muestra los últimos 3 cortes. <button class="link" data-go="plans">Ver Premium</button></p>' : ''}
       <button class="btn btn-primary btn-block" data-go="visit-form">${icon('plus')}Registrar un corte</button>`;
   },
   mount(el) { bindPetChips(el, () => go('visits', {}, { replace: true })); },
@@ -2905,7 +2924,7 @@ Screens['visit-form'] = {
   render(p) {
     const pet = petFromParam(p); if (!pet) return noPetGuard();
     const v = p.id ? DB.d.visits.find(x => x.id === p.id) || {} : {}, b = BREED_BY_ID[pet.breed];
-    const places = [...DB.d.places.map(x => x.name), ...DEMO_PLACES.filter(x => x.type === 'groom').map(x => x.name)];
+    const places = DB.d.places.map(x => x.name);
     return `<p class="lead">Corte de <b>${esc(pet.name)}</b>.</p>
     <form class="form" id="gfForm" novalidate>
       <label class="field">Fecha<input type="date" id="gfDate" max="${todayISO()}" value="${esc(v.date || todayISO())}"></label>
@@ -2982,7 +3001,7 @@ Screens['appt-form'] = {
     return `<form class="form" id="afForm" novalidate>
       <label class="field">Perro<select id="afPet">${DB.d.pets.map(x => `<option value="${x.id}" ${x.id === pet.id ? 'selected' : ''}>${esc(x.name)} · ${esc(BREED_BY_ID[x.breed].name)}</option>`).join('')}</select></label>
       <div class="field">Tipo de cita<div class="seg seg2"><label><input type="radio" name="afKind" value="grooming" ${kind !== 'vet' ? 'checked' : ''}><span>${icon('scissors')}Grooming</span></label><label><input type="radio" name="afKind" value="vet" ${kind === 'vet' ? 'checked' : ''}><span>${icon('cross')}Veterinaria</span></label></div></div>
-      <label class="field">Lugar<select id="afPlace">${places.map(x => `<option value="${x.id}" ${x.id === defPlace ? 'selected' : ''}>${esc(x.name)}${x.demo ? ' (demo)' : ''}</option>`).join('')}<option value="otro" ${a.placeId === 'otro' ? 'selected' : ''}>Otro lugar…</option></select></label>
+      <label class="field">Lugar<select id="afPlace">${places.map(x => `<option value="${x.id}" ${x.id === defPlace ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}<option value="otro" ${a.placeId === 'otro' ? 'selected' : ''}>Otro lugar…</option></select></label>
       <label class="field" id="afOtherWrap" hidden>Nombre del lugar<input id="afOther" maxlength="60" value="${esc(a.placeId === 'otro' ? a.placeName : '')}"></label>
       <div class="grid2"><label class="field">Fecha<input type="date" id="afDate" min="${todayISO()}" value="${esc(a.date || tomorrow)}" required></label>
       <label class="field">Hora<input type="time" id="afTime" value="${esc(a.time || '10:00')}" step="900" required></label></div>
@@ -3057,26 +3076,32 @@ Screens['appt-detail'] = {
   },
 };
 
-/* 29 · Clínicas y estéticas (mapa) */
+/* 29 · Mis lugares (mapa) */
 let mapFilter = 'all', mapOpen = null;
+const placeColor = p => p.type === 'vet' ? '#60A5FA' : '#2563EB';
 Screens.map = {
-  tab: 'map', title: 'Clínicas y estéticas', cls: 'full map-screen',
+  tab: 'map', title: 'Mis lugares', cls: 'full map-screen',
   actions: () => `<button class="icon-btn" data-go="place-form" aria-label="Agregar lugar">${icon('plus')}</button>`,
   render: () => `<div id="mapSlot" class="map-slot"><div class="map-filters" id="mapFilters">${[['all', 'Todos', ''], ['vet', 'Veterinarias', 'cross'], ['groom', 'Estéticas', 'scissors']].map(([f, t, ic]) => `<button class="chip ${mapFilter === f ? 'on' : ''}" data-f="${f}">${ic ? icon(ic) : ''}${t}</button>`).join('')}</div></div><div class="place-list" id="placeList"></div>`,
   mount(el) {
-    const slot = $('#mapSlot'); slot.prepend(GVMap.host()); GVMap.resize();
+    const slot = $('#mapSlot'); slot.prepend(GVMap.host()); GVMap.pickMode(false); GVMap.resize();
     GVMap.setFilter(mapFilter);
     const draw = () => {
-      const ps = GVMap.places().filter(p => mapFilter === 'all' || p.type === mapFilter).sort((a, b) => ((b.mine ? 2 : b.sp ? 1 : 0) - (a.mine ? 2 : a.sp ? 1 : 0)) || (a.dist - b.dist));
-      $('#placeList').innerHTML = `<button class="biz" data-go="plans?focus=clinic">${icon('store')}<div><b>¿Tienes una clínica o peluquería?</b><span>Aparece destacado en el mapa por $9.99 al mes</span></div></button>` +
-        ps.map(p => `<div class="place ${p.sp ? 'sp' : ''} ${p.mine ? 'mine' : ''} ${p.id === mapOpen ? 'sel' : ''}" data-id="${p.id}">
-          <button class="p-top" data-pick="${p.id}"><span class="p-ico" style="background:${p.sp ? '#F97316' : p.mine ? '#0F172A' : p.type === 'vet' ? '#60A5FA' : '#2563EB'}">${icon(p.type === 'vet' ? 'cross' : 'scissors')}</span>
-            <span class="p-main"><b>${p.sp ? `<span class="sp-badge">${icon('star')}Destacado</span>` : ''}${p.mine ? '<span class="sp-badge mine">Mío</span>' : ''}${esc(p.name)}</b><span class="sub">${typeName[p.type]}${p.rating ? ` · ★ ${p.rating.toFixed(1).replace('.', ',')} (${p.reviews})` : ''}</span>${p.open ? `<br><span class="sub">${openStatus(p)}</span>` : p.address ? `<br><span class="sub">${esc(p.address)}</span>` : ''}</span>
-            <span class="p-dist tnum">${fmtDist(p.dist)}</span></button>
-          <div class="p-more" ${p.id === mapOpen ? '' : 'hidden'}>${p.services ? `<div class="svc">${p.services.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
-            <div class="p-actions"><a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar</a><button data-go="place-detail?id=${p.id}">${icon('info')}Ver detalle</button></div>
-            ${p.sp ? '<span class="ad">Patrocinado: este lugar paga por aparecer destacado.</span>' : ''}</div></div>`).join('') +
-        `<p class="demo-note">Los lugares sin la etiqueta "Mío" son de demostración y se ubican alrededor de ${GVMap.hasMe() ? 'tu ubicación' : 'la ubicación de ejemplo'}.</p>`;
+      if (!$('#placeList')) return;
+      const all = GVMap.places(), ps = all.filter(p => mapFilter === 'all' || p.type === mapFilter)
+        .sort((a, b) => (a.dist == null) - (b.dist == null) || (a.dist || 0) - (b.dist || 0) || a.name.localeCompare(b.name));
+      if (!all.length) {
+        $('#placeList').innerHTML = View.empty('pin', 'Guarda tus lugares de confianza', 'Agrega tu peluquería o veterinaria para verla en el mapa, saber cómo llegar y agendar citas por WhatsApp.', '<button class="btn btn-primary" data-go="place-form">Agregar un lugar</button>');
+      } else if (!ps.length) {
+        $('#placeList').innerHTML = `<p class="fine">No tienes ${mapFilter === 'vet' ? 'veterinarias' : 'estéticas'} guardadas.</p>`;
+      } else {
+        $('#placeList').innerHTML = ps.map(p => { const dir = directionsUrl(p); return `<div class="place ${p.id === mapOpen ? 'sel' : ''}" data-id="${p.id}">
+          <button class="p-top" data-pick="${p.id}"><span class="p-ico" style="background:${placeColor(p)}">${icon(p.type === 'vet' ? 'cross' : 'scissors')}</span>
+            <span class="p-main"><b>${esc(p.name)}</b><span class="sub">${typeName[p.type]}</span>${p.address ? `<br><span class="sub">${esc(p.address)}</span>` : ''}${GVMap.hasPos(p) ? '' : '<br><span class="sub">Sin ubicación en el mapa</span>'}</span>
+            ${p.dist != null ? `<span class="p-dist tnum">${fmtDist(p.dist)}</span>` : ''}</button>
+          <div class="p-more" ${p.id === mapOpen ? '' : 'hidden'}>
+            <div class="p-actions">${dir ? `<a href="${dir}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar</a>` : ''}<button data-go="place-detail?id=${p.id}">${icon('info')}Ver detalle</button></div></div></div>`; }).join('');
+      }
       $$('[data-pick]', el).forEach(b => b.addEventListener('click', () => pick(b.dataset.pick, false)));
       $$('#placeList [data-go]', el).forEach(b => b.addEventListener('click', () => { const [n, q] = b.dataset.go.split('?'); go(n, q ? Object.fromEntries(new URLSearchParams(q)) : {}); }));
     };
@@ -3091,25 +3116,26 @@ Screens.map = {
 /* 30 · Detalle del lugar */
 Screens['place-detail'] = {
   title: 'Detalle del lugar', parentTab: 'map',
+  actions: p => `<button class="icon-btn" data-go="place-form?id=${p.id}" aria-label="Editar lugar">${icon('edit')}</button>`,
   render(p) {
     const pl = GVMap.place(p.id); if (!pl) return View.empty('pin', 'No encontramos este lugar', '', '');
-    return `<div class="card place-hero"><span class="p-ico big" style="background:${pl.sp ? '#F97316' : pl.mine ? '#0F172A' : pl.type === 'vet' ? '#60A5FA' : '#2563EB'}">${icon(pl.type === 'vet' ? 'cross' : 'scissors')}</span><div><h2 class="h2s">${esc(pl.name)}</h2><p>${typeName[pl.type]} · a ${fmtDist(pl.dist)}</p>${pl.sp ? `<span class="sp-badge">${icon('star')}Destacado</span>` : ''}</div></div>
-      <dl class="kv card">${pl.open ? `<dt>Horario</dt><dd>${openStatus(pl)}</dd>` : ''}${pl.rating ? `<dt>Calificación</dt><dd>★ ${pl.rating.toFixed(1).replace('.', ',')} (${pl.reviews} reseñas)</dd>` : ''}${pl.address ? `<dt>Dirección</dt><dd>${esc(pl.address)}</dd>` : ''}${pl.wa ? `<dt>WhatsApp</dt><dd>${esc(WA.pretty(pl.wa))}</dd>` : ''}${pl.phone ? `<dt>Teléfono</dt><dd>${esc(pl.phone)}</dd>` : ''}</dl>
-      ${pl.services ? `<div class="svc">${pl.services.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
+    const dir = directionsUrl(pl);
+    return `<div class="card place-hero"><span class="p-ico big" style="background:${placeColor(pl)}">${icon(pl.type === 'vet' ? 'cross' : 'scissors')}</span><div><h2 class="h2s">${esc(pl.name)}</h2><p>${typeName[pl.type]}${pl.dist != null ? ` · a ${fmtDist(pl.dist)}` : ''}</p></div></div>
+      ${pl.address || pl.wa || pl.phone ? `<dl class="kv card">${pl.address ? `<dt>Dirección</dt><dd>${esc(pl.address)}</dd>` : ''}${pl.wa ? `<dt>WhatsApp</dt><dd>${esc(WA.pretty(pl.wa))}</dd>` : ''}${pl.phone ? `<dt>Teléfono</dt><dd>${esc(pl.phone)}</dd>` : ''}</dl>` : ''}
       <div class="btn-col">
         <button class="btn btn-primary btn-block" data-go="appt-form?place=${pl.id}">${icon('cal')}Agendar cita</button>
-        <button class="btn btn-wa btn-block" id="plWa">${icon('whatsapp')}Escribir por WhatsApp</button>
+        ${pl.wa ? `<button class="btn btn-wa btn-block" id="plWa">${icon('whatsapp')}Escribir por WhatsApp</button>` : ''}
         ${pl.phone ? `<a class="btn btn-ghost btn-block" href="tel:${esc(pl.phone.replace(/\s/g, ''))}">${icon('phone')}Llamar</a>` : ''}
-        <a class="btn btn-ghost btn-block" href="https://www.google.com/maps/dir/?api=1&destination=${pl.lat.toFixed(6)},${pl.lng.toFixed(6)}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar con Google Maps</a>
-        ${pl.mine ? `<button class="btn btn-ghost btn-block" data-go="place-form?id=${pl.id}">${icon('edit')}Editar lugar</button><button class="btn btn-danger-ghost btn-block" id="plDel">${icon('trash')}Eliminar lugar</button>` : ''}
+        ${dir ? `<a class="btn btn-ghost btn-block" href="${dir}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar con Google Maps</a>` : ''}
+        <button class="btn btn-danger-ghost btn-block" id="plDel">${icon('trash')}Eliminar lugar</button>
       </div>
-      ${pl.demo ? '<p class="fine">Lugar de demostración: no tiene número real. Al escribir por WhatsApp eliges tú el contacto.</p>' : ''}`;
+      ${!pl.wa && !pl.phone ? '<p class="fine">Agrega su WhatsApp o teléfono con el lápiz de arriba para escribirle o llamarle desde aquí.</p>' : ''}`;
   },
   mount(el, p) {
     const pl = GVMap.place(p.id); if (!pl) return;
     const pet = activePet(), text = `Hola, ${pl.name}. Quisiera información${pet ? ` para ${pet.name} (${BREED_BY_ID[pet.breed].name})` : ''}.\n\nEnviado desde ${BRAND.name}.`;
-    $('#plWa').addEventListener('click', () => pl.wa ? WA.open(pl.wa, text) : shareWA(text, { title: `Escribir a ${pl.name}` }));
-    const d = $('#plDel'); if (d) d.addEventListener('click', async () => { if (await UI.confirm({ title: '¿Eliminar este lugar?', ok: 'Eliminar', danger: true })) { DB.remove('places', pl.id); GVMap.refresh(); Router.back(); } });
+    const w = $('#plWa'); if (w) w.addEventListener('click', () => WA.open(pl.wa, text));
+    $('#plDel').addEventListener('click', async () => { if (await UI.confirm({ title: '¿Eliminar este lugar?', ok: 'Eliminar', danger: true })) { DB.remove('places', pl.id); GVMap.refresh(); Router.back(); } });
   },
 };
 
@@ -3117,30 +3143,51 @@ Screens['place-detail'] = {
 Screens['place-form'] = {
   title: p => p.id ? 'Editar lugar' : 'Agregar un lugar', hideTabs: true,
   render(p) {
-    const pl = p.id ? DB.d.places.find(x => x.id === p.id) || {} : {};
+    const pl = p.id ? DB.d.places.find(x => x.id === p.id) || {} : {}, has = GVMap.hasPos(pl);
     return `<p class="lead">Guarda tu peluquería o veterinaria de confianza para agendar y escribirle rápido.</p>
     <form class="form" id="plForm" novalidate>
       <label class="field">Nombre<input id="plName" maxlength="60" required value="${esc(pl.name || '')}"></label>
       <div class="field">Tipo<div class="seg seg2"><label><input type="radio" name="plType" value="groom" ${pl.type !== 'vet' ? 'checked' : ''}><span>Estética canina</span></label><label><input type="radio" name="plType" value="vet" ${pl.type === 'vet' ? 'checked' : ''}><span>Veterinaria</span></label></div></div>
-      <label class="field">Dirección<input id="plAddr" maxlength="100" value="${esc(pl.address || '')}"></label>
+      <label class="field">Dirección<input id="plAddr" maxlength="100" value="${esc(pl.address || '')}" placeholder="Calle, número y referencia"></label>
       <div class="grid2"><label class="field">WhatsApp<input type="tel" id="plWa" inputmode="tel" value="${esc(pl.wa || '')}" placeholder="09 1234 5678"></label><label class="field">Teléfono<input type="tel" id="plPhone" inputmode="tel" value="${esc(pl.phone || '')}"></label></div>
-      <label class="check"><input type="checkbox" id="plHere" ${pl.lat ? 'checked' : ''}><span>Ubicarlo en mi posición actual (usa el GPS)</span></label>
-      <div class="btn-row"><button type="button" class="btn btn-ghost" id="plCancel">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+      <div class="field">Ubicación en el mapa<div class="seg seg3">
+        <label><input type="radio" name="plLoc" value="map" ${has ? 'checked' : ''}><span>${icon('pin')}Elegir en el mapa</span></label>
+        <label><input type="radio" name="plLoc" value="gps"><span>${icon('target')}Estoy aquí</span></label>
+        <label><input type="radio" name="plLoc" value="none" ${has ? '' : 'checked'}><span>Sin ubicar</span></label></div></div>
+      <div class="pick-slot" id="plMapSlot" hidden></div>
+      <p class="fhint" id="plLocHint"></p>
+      <div class="btn-row"><button type="button" class="btn btn-ghost" id="plCancel">Cancelar</button><button class="btn btn-primary" id="plSave">Guardar</button></div>
     </form>`;
   },
   mount(el, p) {
     const old = p.id ? DB.d.places.find(x => x.id === p.id) : null;
+    const loc = () => (document.querySelector('input[name=plLoc]:checked') || {}).value;
+    const hints = { map: 'Mueve el mapa hasta que la cruz quede sobre el lugar.', gps: 'Se guarda tu posición actual: úsalo si estás en el lugar.', none: 'Sin ubicación no aparece en el mapa, pero puedes buscar su dirección con «Cómo llegar».' };
+    const sync = () => {
+      const v = loc(), slot = $('#plMapSlot');
+      $('#plLocHint').textContent = hints[v];
+      if (v === 'map') { slot.hidden = false; slot.appendChild(GVMap.host()); GVMap.pickMode(true, old && GVMap.hasPos(old) ? old : null); GVMap.resize(); }
+      else { slot.hidden = true; GVMap.pickMode(false); }
+    };
+    $$('input[name=plLoc]', el).forEach(r => r.addEventListener('change', sync)); sync();
     $('#plCancel').addEventListener('click', () => Router.back());
     $('#plForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const name = $('#plName').value.trim(); if (!name) { UI.fieldError($('#plName'), 'Escribe el nombre.'); return; }
-      const wa = $('#plWa').value.trim(); if (wa && !WA.valid(wa)) { UI.fieldError($('#plWa'), 'Revisa el número.'); return; }
-      const pl = { ...(old || { id: uid('pl'), dx: Math.round((Math.random() - 0.5) * 900), dy: Math.round((Math.random() - 0.5) * 900) }), name, type: (document.querySelector('input[name=plType]:checked') || {}).value, address: $('#plAddr').value.trim(), wa, phone: $('#plPhone').value.trim() };
-      if ($('#plHere').checked && 'geolocation' in navigator) {
-        await new Promise(res => navigator.geolocation.getCurrentPosition(pos => { pl.lat = pos.coords.latitude; pl.lng = pos.coords.longitude; res(); }, () => { UI.toast('No se pudo leer el GPS; se ubicó cerca del centro del mapa.'); res(); }, { timeout: 8000 }));
-      }
-      DB.upsert('places', pl); GVMap.refresh(); UI.toast('Lugar guardado.'); go('place-detail', { id: pl.id }, { replace: true });
+      const name = $('#plName').value.trim(); if (!name) { UI.fieldError($('#plName'), 'Escribe el nombre.'); return; } UI.fieldError($('#plName'), '');
+      const wa = $('#plWa').value.trim(); if (wa && !WA.valid(wa)) { UI.fieldError($('#plWa'), 'Revisa el número.'); return; } UI.fieldError($('#plWa'), '');
+      const pl = { ...(old || { id: uid('pl') }), name, type: (document.querySelector('input[name=plType]:checked') || {}).value, address: $('#plAddr').value.trim(), wa, phone: $('#plPhone').value.trim() };
+      delete pl.dx; delete pl.dy;
+      const v = loc();
+      if (v === 'map') { const c = GVMap.center(); pl.lat = c.lat; pl.lng = c.lng; }
+      else if (v === 'gps') {
+        UI.busy($('#plSave'), true, 'Leyendo tu ubicación…');
+        const pos = await GVMap.locate(true); UI.busy($('#plSave'), false);
+        if (!pos) return;
+        pl.lat = +pos.lat.toFixed(6); pl.lng = +pos.lng.toFixed(6);
+      } else { delete pl.lat; delete pl.lng; }
+      DB.upsert('places', pl); GVMap.pickMode(false); GVMap.refresh(); UI.toast('Lugar guardado.'); go('place-detail', { id: pl.id }, { replace: true });
     });
+    return () => GVMap.pickMode(false);
   },
 };
 
@@ -3217,30 +3264,25 @@ Screens.whatsapp = {
   title: 'WhatsApp', parentTab: 'profile',
   render() {
     const w = DB.d.wa;
-    return `<div class="card wa-hero">${icon('whatsapp')}<div><b>${w.linked ? 'WhatsApp vinculado' : 'Vincula tu WhatsApp'}</b><span>${w.linked ? esc(WA.pretty(w.phone)) : 'Para recordatorios de citas y vacunas, y para compartir la ficha de tu perro.'}</span></div></div>
+    return `<div class="card wa-hero">${icon('whatsapp')}<div><b>${w.linked ? 'WhatsApp vinculado' : 'Vincula tu WhatsApp'}</b><span>${w.linked ? esc(WA.pretty(w.phone)) : 'Para enviarte recordatorios de vacunas, la ficha de tu perro y tu código de recuperación.'}</span></div></div>
       <form class="form" id="waForm" novalidate>
         <label class="field">Tu número de WhatsApp<div class="phone-in"><span>+593</span><input type="tel" id="waPhone" inputmode="tel" autocomplete="tel-national" placeholder="09 1234 5678" value="${esc(w.phone || '')}"></div></label>
-        <label class="check"><input type="checkbox" id="waConsent" ${w.consent ? 'checked' : ''}><span>Acepto que ${BRAND.name} prepare mensajes a mi número. Puedo desvincularlo cuando quiera.</span></label>
-        <div class="sec-title"><h3>Qué mensajes quiero</h3></div>
-        <div class="card toggles">
-          ${[['appts', 'Recordatorios de citas'], ['vaccines', 'Recordatorios de vacunas'], ['alerts', 'Alertas de salud del carnet']].map(([k, t]) => `<label class="tog"><span>${t}</span><input type="checkbox" class="sw" data-pref="${k}" ${w.prefs[k] ? 'checked' : ''}></label>`).join('')}
-        </div>
+        <label class="check"><input type="checkbox" id="waConsent" ${w.consent ? 'checked' : ''}><span>Acepto que ${BRAND.name} prepare mensajes para mi número. Puedo desvincularlo cuando quiera.</span></label>
         <button class="btn btn-wa btn-block">${icon('whatsapp')}${w.linked ? 'Guardar cambios' : 'Vincular WhatsApp'}</button>
       </form>
       ${w.linked ? `<button class="btn btn-ghost btn-block" id="waTest">${icon('send')}Enviarme un mensaje de prueba</button><button class="btn btn-danger-ghost btn-block" id="waUnlink">Desvincular WhatsApp</button>` : ''}
-      <div class="note">${icon('info')}<span>${BRAND.name} abre WhatsApp con el mensaje listo y tú lo envías. El envío automático necesita la API de WhatsApp Business y un servidor, y está previsto para una siguiente fase.</span></div>`;
+      <div class="note">${icon('info')}<span>${BRAND.name} abre WhatsApp con el mensaje listo y tú decides si lo envías. La app nunca envía mensajes sin que lo confirmes.</span></div>`;
   },
   mount(el) {
     $('#waForm').addEventListener('submit', e => {
       e.preventDefault();
       const ph = $('#waPhone').value.trim(); if (!WA.valid(ph)) { UI.fieldError($('#waPhone'), 'Escribe un número válido, por ejemplo 09 1234 5678.'); return; } UI.fieldError($('#waPhone'), '');
       if (!$('#waConsent').checked) { UI.toast('Debes aceptar para vincular tu número.', 'error'); return; }
-      const prefs = {}; $$('[data-pref]', el).forEach(c => { prefs[c.dataset.pref] = c.checked; });
-      DB.d.wa = { phone: ph, linked: true, consent: true, prefs }; DB.save();
+      DB.d.wa = { ...DB.d.wa, phone: ph, linked: true, consent: true }; DB.save();
       if (!Auth.current().phone) Auth.updateProfile({ phone: ph });
       UI.toast('WhatsApp vinculado.'); Router.refresh();
     });
-    const t = $('#waTest'); if (t) t.addEventListener('click', () => WA.open(DB.d.wa.phone, `✅ Prueba de ${BRAND.name}: tu WhatsApp está vinculado. Aquí recibirás los recordatorios que prepares desde la app.`));
+    const t = $('#waTest'); if (t) t.addEventListener('click', () => WA.open(DB.d.wa.phone, `✅ Prueba de ${BRAND.name}: tu WhatsApp quedó vinculado. Aquí te llegarán los recordatorios y fichas que te envíes desde la app.`));
     const u = $('#waUnlink'); if (u) u.addEventListener('click', async () => { if (await UI.confirm({ title: '¿Desvincular WhatsApp?', ok: 'Desvincular', danger: true })) { DB.d.wa = { ...DB.d.wa, linked: false, consent: false }; DB.save(); Router.refresh(); } });
   },
 };
@@ -3252,22 +3294,23 @@ Screens.plans = {
     const cur = DB.d.plan.id;
     return `<div class="offer"><small>Oferta de lanzamiento</small><h2>Desbloquea las 8 razas y el carnet completo</h2><div class="price tnum">$0.99 <span>el primer mes</span></div><p>Con el código BIENVENIDA. Después $2.99 al mes. Cancela cuando quieras.</p>
       <button class="btn btn-primary btn-block" data-go="checkout?plan=premium&code=BIENVENIDA" ${cur === 'premium' ? 'disabled' : ''}>${icon('crown')}${cur === 'premium' ? 'Premium activo' : 'Activar oferta'}</button></div>
-      <div class="plans">${PLANS.map(pl => `<div class="card plan ${pl.id === cur ? 'cur' : ''} ${pl.best ? 'best' : ''} ${pl.id === 'clinic' ? 'clinic' : ''}" ${pl.id === p.focus ? 'id="planFocus"' : ''}>
+      <div class="plans">${PLANS.map(pl => `<div class="card plan ${pl.id === cur ? 'cur' : ''} ${pl.best ? 'best' : ''} " ${pl.id === p.focus ? 'id="planFocus"' : ''}>
         <span class="tag">${esc(pl.who)}${pl.id === cur ? ' · Tu plan' : ''}</span>
         <div class="plan-top"><h4>${esc(pl.name)}</h4><div class="pp tnum">${pl.price ? fmtMoney(pl.price) : 'Gratis'} <span>${pl.per}</span></div></div>
         <ul>${pl.perks.map(x => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
         ${pl.id !== cur && pl.id !== 'demo' ? `<button class="btn btn-ghost" data-go="checkout?plan=${pl.id}">Elegir ${esc(pl.name)}</button>` : ''}
       </div>`).join('')}</div>
       ${cur !== 'demo' ? '<button class="btn btn-danger-ghost btn-block" id="plCancel">Cancelar suscripción</button>' : ''}
-      <p class="fine">Pagos simulados: en este prototipo no se realiza ningún cobro. En Google Play se usaría la facturación de Google Play.</p>`;
+      <p class="fine">Puedes cancelar cuando quieras. Más detalles en los <button class="link" id="plTerms">términos</button>.</p>`;
   },
   mount(el, p) {
     const f = $('#planFocus'); if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-    const c = $('#plCancel'); if (c) c.addEventListener('click', async () => { if (await UI.confirm({ title: '¿Cancelar tu suscripción?', text: 'Volverás al plan Demo: solo Poodle y un perro.', ok: 'Cancelar suscripción', cancel: 'Mantener plan', danger: true })) { DB.d.plan = { id: 'demo', since: null, paid: 0 }; DB.save(); UI.toast('Volviste al plan Demo.'); Router.refresh(); } });
+    $('#plTerms').addEventListener('click', () => openLegalSheet('terms'));
+    const c = $('#plCancel'); if (c) c.addEventListener('click', async () => { if (await UI.confirm({ title: '¿Cancelar tu suscripción?', text: 'Volverás al plan Gratis: solo el Poodle y un perro.', ok: 'Cancelar suscripción', cancel: 'Mantener plan', danger: true })) { DB.d.plan = { id: 'demo', since: null, paid: 0 }; DB.save(); UI.toast('Volviste al plan Gratis.'); Router.refresh(); } });
   },
 };
 
-/* 37 · Pago (simulado) */
+/* 37 · Confirmar suscripción (los cobros aún no están habilitados: se activa en modo de prueba) */
 Screens.checkout = {
   title: 'Confirmar suscripción', hideTabs: true,
   render(p) {
@@ -3277,8 +3320,8 @@ Screens.checkout = {
         <label class="field">Código de descuento<div class="code-in"><input id="coCode" autocapitalize="characters" maxlength="20" value="${esc(p.code || '')}" placeholder="Ej.: BIENVENIDA"><button type="button" class="btn btn-ghost btn-sm" id="coApply">Aplicar</button></div><span class="fhint" id="coMsg"></span></label>
         <div class="card co-total"><div class="row"><span>Primer mes</span><b class="tnum" id="coFirst">${fmtMoney(pl.price)}</b></div><div class="row"><span>Después</span><span class="tnum">${fmtMoney(pl.price)} al mes</span></div></div>
         <label class="check"><input type="checkbox" id="coOk"><span>Acepto que la suscripción se renueva cada mes hasta que la cancele, según los <button type="button" class="link" id="coTerms">términos</button>.</span></label>
-        <button class="btn btn-gplay btn-block" id="coBtn" disabled>${icon('play')}Suscribirme con Google Play</button>
-        <p class="fine">Simulación: no se pide tarjeta ni se realiza ningún cobro.</p>
+        <button class="btn btn-primary btn-block" id="coBtn" disabled>${icon('crown')}Confirmar suscripción</button>
+        <p class="fine">Modo de prueba: por ahora no se realiza ningún cobro ni se piden datos de tarjeta.</p>
       </form>`;
   },
   mount(el, p) {
@@ -3286,7 +3329,7 @@ Screens.checkout = {
     const apply = () => {
       const c = $('#coCode').value.trim().toUpperCase(), pc = PROMO_CODES[c];
       if (!c) { first = pl.price; $('#coMsg').textContent = ''; }
-      else if (pc && pl.id !== 'clinic') { first = pc.firstMonth; $('#coMsg').textContent = '✓ ' + pc.label; $('#coMsg').className = 'fhint ok-txt'; }
+      else if (pc) { first = pc.firstMonth; $('#coMsg').textContent = '✓ ' + pc.label; $('#coMsg').className = 'fhint ok-txt'; }
       else { first = pl.price; $('#coMsg').textContent = 'El código no es válido para este plan.'; $('#coMsg').className = 'fhint err-txt'; }
       $('#coFirst').textContent = fmtMoney(first);
     };
@@ -3297,7 +3340,7 @@ Screens.checkout = {
       e.preventDefault(); UI.busy($('#coBtn'), true, 'Procesando…');
       setTimeout(() => {
         DB.d.plan = { id: pl.id, since: todayISO(), paid: first }; DB.save();
-        UI.sheet(`<div class="pw-ic ok">${icon('check')}</div><h3>¡Bienvenido a ${esc(pl.name)}!</h3><p>Tu plan está activo (simulación, sin cobro). Primer mes: ${fmtMoney(first)}.</p><button class="btn btn-primary btn-block" id="coDone">Ir al visor 3D</button>`);
+        UI.sheet(`<div class="pw-ic ok">${icon('check')}</div><h3>¡Bienvenido a ${esc(pl.name)}!</h3><p>Tu plan ${esc(pl.name)} está activo desde hoy. Puedes cancelarlo cuando quieras en Perfil › Planes.</p><button class="btn btn-primary btn-block" id="coDone">Ir al visor 3D</button>`);
         $('#coDone').addEventListener('click', () => go('viewer', {}, { reset: true }));
       }, 900);
     });
@@ -3366,19 +3409,17 @@ Screens['change-password'] = {
 Screens.help = {
   title: 'Ayuda', parentTab: 'profile',
   render: () => `<div class="faq">${FAQ.map(([q, a]) => `<details class="card"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-    <div class="sec-title"><h3>¿Necesitas más ayuda?</h3></div>
-    <div class="btn-col"><button class="btn btn-wa btn-block" id="hpWa">${icon('whatsapp')}Escribir a soporte por WhatsApp</button><a class="btn btn-ghost btn-block" href="mailto:${BRAND.supportEmail}?subject=${encodeURIComponent('Ayuda con ' + BRAND.name)}">${icon('mail')}${BRAND.supportEmail}</a></div>`,
-  mount() { $('#hpWa').addEventListener('click', () => shareWA(`Hola, necesito ayuda con ${BRAND.name}: `, { title: 'Escribir a soporte' })); },
+`,
 };
 
 /* 41 · Acerca de */
 Screens.about = {
   title: 'Acerca de', parentTab: 'profile',
   render: () => `<div class="about">${LOGO_IMG(80)}<h2>${BRAND.name}</h2><p class="slogan">${BRAND.slogan}</p><p class="fine">Versión ${BRAND.version}</p></div>
-    <div class="card"><p>Aplicación para la peluquería canina: visor 3D de cortes por raza, carnet médico con alertas sobre el cuerpo del perro, citas, directorio de clínicas y WhatsApp.</p>
+    <div class="card"><p>Aplicación para la peluquería canina: visor 3D de cortes por raza, carnet médico con alertas sobre el cuerpo del perro, vacunas, citas por WhatsApp y un mapa con tus lugares de confianza.</p>
     <p>Proyecto de titulación de la carrera de Multimedia y Producción Audiovisual, Universidad Estatal de Milagro (UNEMI).</p></div>
     <div class="card"><h4 class="mini-h">Créditos</h4><p>Mapas © colaboradores de OpenStreetMap. Tipografía Inter.</p></div>
-    <p class="fine">Prototipo académico. Los lugares de demostración y los pagos son simulados.</p>`,
+    <p class="fine">Tus datos se guardan solo en este teléfono.</p>`,
 };
 
 /* 42 · Modelos 3D (Blender) */
@@ -3386,18 +3427,17 @@ Screens.models = {
   title: 'Modelos 3D', parentTab: 'viewer',
   render() {
     return `<p class="lead">Carga aquí los modelos 3D (.glb) que prepares en Blender o con otra herramienta para ver cómo quedan en la app. Se guardan en este teléfono.</p>
-      <div class="list" id="mdList">${BREEDS.map(b => `<div class="card md-row" data-b="${b.id}"><span class="ph-main"><b>${esc(b.name)}</b><span class="md-st" id="md-${b.id}">Modelo base hecho con código</span></span>
+      <div class="list" id="mdList">${BREEDS.map(b => `<div class="card md-row" data-b="${b.id}"><span class="ph-main"><b>${esc(b.name)}</b><span class="md-st" id="md-${b.id}">${BUILTIN_MODELS.includes(b.id) ? 'Modelo 3D incluido en la app' : 'Modelo base hecho con código'}</span></span>
         <label class="btn btn-ghost btn-sm" for="mdf-${b.id}">${icon('upload')}Cargar .glb</label><input type="file" id="mdf-${b.id}" accept=".glb,model/gltf-binary" hidden data-b="${b.id}">
         <button class="icon-btn md-del" data-del="${b.id}" aria-label="Quitar modelo" hidden>${icon('trash')}</button></div>`).join('')}</div>
       <div class="card"><h4 class="mini-h">${icon('info')}Cómo exportar desde Blender</h4><ol class="steps-ol">
         <li>Modela al perro mirando hacia el frente (vista frontal de Blender, tecla 1) y apoyado en el suelo.</li>
         <li>Para los puntos de corte, agrega objetos vacíos (Agregar › Vacío) en cada zona y nómbralos: <code>zona_cabeza</code>, <code>zona_orejas</code>, <code>zona_cara</code>, <code>zona_pecho</code>, <code>zona_lomo</code>, <code>zona_patas</code> y <code>zona_cola</code>.</li>
         <li>Archivo › Exportar › glTF 2.0 › formato <b>glTF Binary (.glb)</b>. No actives la compresión Draco.</li>
-        <li>Para publicarlo para todos, sube el archivo a la carpeta <code>models</code> de GitHub con el nombre de la raza, por ejemplo <code>models/poodle.glb</code>.</li></ol>
-        <p class="fine">Nombres de archivo: ${BREEDS.map(b => `<code>${b.id}.glb</code>`).join(' ')}</p></div>`;
+        <li>Toca «Cargar .glb» en la raza que corresponda. Tamaño máximo: 25 MB.</li></ol></div>`;
   },
   mount(el) {
-    const refresh = async () => { const ks = await ModelStore.keys(); for (const b of BREEDS) { const has = ks.includes(b.id); $('#md-' + b.id).textContent = has ? 'Modelo .glb guardado en el teléfono' : 'Modelo base hecho con código'; $(`[data-del="${b.id}"]`).hidden = !has; } };
+    const refresh = async () => { const ks = await ModelStore.keys(); for (const b of BREEDS) { const has = ks.includes(b.id); $('#md-' + b.id).textContent = has ? 'Modelo .glb guardado en el teléfono' : BUILTIN_MODELS.includes(b.id) ? 'Modelo 3D incluido en la app' : 'Modelo base hecho con código'; $(`[data-del="${b.id}"]`).hidden = !has; } };
     $$('input[type=file][data-b]', el).forEach(inp => inp.addEventListener('change', async () => {
       const f = inp.files[0]; if (!f) return; const id = inp.dataset.b;
       if (f.size > 25 * 1024 * 1024) { UI.toast('El archivo pesa más de 25 MB. Reduce la resolución de las texturas.', 'error'); return; }
@@ -3410,7 +3450,7 @@ Screens.models = {
       } catch (x) { UI.toast(x.message || 'No se pudo leer el modelo.', 'error'); }
       inp.value = '';
     }));
-    $$('[data-del]', el).forEach(b => b.addEventListener('click', async () => { await ModelStore.del(b.dataset.del); UI.toast('Se volvió al modelo base.'); refresh(); }));
+    $$('[data-del]', el).forEach(b => b.addEventListener('click', async () => { await ModelStore.del(b.dataset.del); UI.toast(BUILTIN_MODELS.includes(b.dataset.del) ? 'Se volvió al modelo incluido en la app.' : 'Se volvió al modelo base.'); refresh(); }));
     refresh();
   },
 };
@@ -3593,6 +3633,7 @@ Screens['scan-photo'] = {
 'use strict';
 const LOGO_IMG = size => `<img class="logo" src="${LOGO_URI}" width="${size}" height="${size}" alt="${BRAND.name}">`;
 (function boot() {
+  Auth.purgeDemo();
   const u = Auth.current();
   if (u) DB.load(u.id);
   Router.start('splash');

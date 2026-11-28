@@ -1,0 +1,10 @@
+GroomVision 2.1 · App (PWA)
+
+Cómo publicarla en tu GitHub (reemplaza la versión anterior):
+1. En tu repositorio "groomvision", sube TODOS los archivos de esta carpeta, incluida la carpeta "models".
+   Si GitHub te pregunta, reemplaza los archivos que ya existen (index.html, sw.js, manifest.webmanifest...).
+2. Espera 1 o 2 minutos y abre https://t-jesse.github.io/groomvision/ en el celular.
+3. Si ves la versión anterior, cierra la app y vuelve a abrirla (el service worker se actualiza solo).
+
+Para entrar, crea una cuenta: se guarda solo en el teléfono donde la creas.
+Para Google Play: https://www.pwabuilder.com con la URL de GitHub Pages.

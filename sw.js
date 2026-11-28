@@ -1,5 +1,5 @@
 // GroomVision · service worker: usa la red primero y guarda copia para abrir sin conexión.
-const CACHE = 'groomvision-v5';
+const CACHE = 'groomvision-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
