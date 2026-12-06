@@ -1,17 +1,15 @@
 Modelos 3D de GroomVision
 =========================
-Pon aquí los modelos exportados desde Blender en formato glTF Binary (.glb), uno por raza:
+Un modelo por raza en formato glTF Binary (.glb). Desde la versión 2.3.0 las 8 razas tienen su modelo:
 
   poodle.glb  schnauzer.glb  shihtzu.glb  yorkshire.glb
   bichon.glb  golden.glb     cocker.glb   pomerania.glb
 
-Si una raza no tiene archivo, la app usa el modelo base hecho con código.
+Los modelos se generaron con Tripo AI a partir de fotos de referencia y se aligeraron para la app
+(solo se deja la textura de color, de 2048 px). Cada uno pesa entre 1,2 y 2,6 MB.
+El perro mira hacia +Z y está apoyado en el suelo. Si un archivo falta, la app usa el modelo base hecho con código.
 
-En Blender:
-1. El perro mira hacia el frente (vista frontal, tecla 1) y está apoyado en el suelo.
-2. Agrega objetos vacíos (Agregar > Vacío) en cada zona de corte con estos nombres:
-   zona_cabeza, zona_orejas, zona_cara, zona_pecho, zona_lomo, zona_patas, zona_cola
-3. Archivo > Exportar > glTF 2.0 > Formato: glTF Binary (.glb). Sin compresión Draco.
-4. Intenta que pese menos de 10 MB (texturas de 1024 o 2048 px).
+Puntos de corte: si el modelo trae objetos vacíos llamados zona_cabeza, zona_orejas, zona_cara,
+zona_pecho, zona_lomo, zona_patas y zona_cola, la app los usa; si no, los calcula con la forma del perro.
 
-También puedes probarlos sin subirlos: en la app ve a Perfil > Modelos 3D > Cargar .glb.
+También puedes probar un modelo sin subirlo: en la app ve a Perfil > Modelos 3D > Cargar .glb.
