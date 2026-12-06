@@ -215,6 +215,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .p-ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; }
 .p-main { flex: 1; min-width: 0; }
 .p-main b { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.ally { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 99px; background: #FFF7ED; color: #C2410C; font-size: 11px; font-weight: 800; letter-spacing: .3px; vertical-align: 2px; }
 .p-main .sub { font-size: 12.5px; color: var(--muted); }
 .p-dist { font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; }
 .sp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #1A1206; background: var(--coral); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
@@ -747,6 +748,38 @@ a.attrib { text-decoration: none; color: #334155; }
 .onb .skip { color: #fff; }
 .onb-art { background: #fff; box-shadow: 0 14px 34px rgba(15,23,42,.22); border-color: transparent; }
 
+
+/* ── 2.2 · Modo invitado ── */
+.guest-btn { border-style: dashed; }
+.guest-card { display: flex; gap: 12px; align-items: flex-start; background: #FFF7ED; border-color: #FED7AA; }
+.guest-card > svg.i { color: #C2410C; margin-top: 2px; }
+.guest-card b { display: block; font-size: 14.5px; }
+.guest-card p { margin: 2px 0 10px; font-size: 13.5px; color: var(--text-2); }
+.guest-card .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.guest-card .btn { height: 38px; padding: 0 12px; font-size: 13.5px; }
+
+/* ── 2.2 · Recorrido de bienvenida ── */
+.tour { position: absolute; inset: 0; z-index: 40; }
+.tour-hole { position: absolute; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(15,23,42,.66); outline: 3px solid #F97316; outline-offset: 2px; transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; pointer-events: none; }
+.tour-hole.center { outline: 0; width: 0 !important; height: 0 !important; left: 50% !important; top: 50% !important; }
+.tour-card { position: absolute; left: 14px; right: 14px; background: #fff; color: var(--text); border-radius: 20px; padding: 16px 16px 14px; box-shadow: 0 18px 44px rgba(2,6,23,.35); transition: top .28s ease, bottom .28s ease; animation: tourIn .22s ease; }
+.tour-card::after { content: ""; position: absolute; left: var(--ax, 50%); width: 16px; height: 16px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
+.tour-card.up::after { bottom: -7px; }
+.tour-card.down::after { top: -7px; }
+.tour-card.mid::after { display: none; }
+.tour-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.tour-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #EAF1FC; color: #2563EB; flex: none; }
+.tour-ic svg.i { width: 21px; height: 21px; }
+.tour-top b { font-size: 17px; font-weight: 800; flex: 1; }
+.tour-n { font-size: 12px; font-weight: 700; color: var(--muted); }
+.tour-card p { margin: 0 0 12px; font-size: 14.5px; color: var(--text-2); line-height: 1.4; }
+.tour-foot { display: flex; align-items: center; gap: 10px; }
+.tour-foot .steps { flex: 1; justify-content: flex-start; }
+.tour-foot .steps i.on { background: #2563EB; }
+.tour-skip { font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 8px 4px; }
+.tour-next { height: 40px; padding: 0 18px; }
+@keyframes tourIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; animation: none; } }
 </style>
 </head>
 <body>
@@ -808,7 +841,7 @@ a.attrib { text-decoration: none; color: #334155; }
   <div class="pitch-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwNS4yMCAyMzcuNjAgMTU0LjgwIDE3MC4wMCI+PHBhdGggZD0iTTMyMC42MyAzMTUuNzggTDM0NC42MCAyNjIuMjAgTDM2OC44MCAyNDcuMDAgTDQwNi4wMCAyNTUuNjAgTDQxOS4wMCAyNzcuMDAgTDQ0OS42MCAyODguNjAgTDQ0OC40MCAzMDcuNjAgTDQzNC4wMCAzMjYuNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIxMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjQiLz48cGF0aCBkPSJNMzcwLjYwIDI1MS4wMCBMMzc3LjAwIDI5My4wMCBMMzY4LjQwIDMxNi42MCBMMzQ2LjgwIDMxMi40MCBMMzMzLjYwIDI5Ni4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjEwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMTUuOCAzMTMuNiBMMzE1LjAgMzE1LjYgTDMxNC4yIDMxNy41IEwzMTMuNiAzMTkuNSBMMzEyLjkgMzIxLjUgTDMxMi40IDMyMy42IEwzMTEuOSAzMjUuNiBMMzExLjUgMzI3LjcgTDMxMS4xIDMyOS43IEwzMTAuOCAzMzEuOCBMMzEwLjYgMzMzLjkgTDMxMC41IDMzNi4wIEwzMTAuNCAzMzguMSBMMzEwLjQgMzQwLjIgTDMxMC41IDM0Mi4zIEwzMTAuNyAzNDQuNCBMMzEwLjkgMzQ2LjUgTDMxMS4yIDM0OC42IEwzMTEuNSAzNTAuNiBMMzEyLjAgMzUyLjcgTDMxMi41IDM1NC43IEwzMTMuMSAzNTYuNyBMMzEzLjcgMzU4LjcgTDMxNC40IDM2MC43IEwzMTUuMiAzNjIuNyBMMzE2LjAgMzY0LjYgTDMxNi45IDM2Ni41IEwzMTcuOSAzNjguNCBMMzE5LjAgMzcwLjMgTDMyMC4xIDM3Mi4xIEwzMjEuMiAzNzMuOSBMMzIyLjQgMzc1LjYgTDMyMy43IDM3Ny4zIEwzMjUuMSAzNzkuMCBMMzI2LjQgMzgwLjYgTDMyNy45IDM4Mi4yIEwzMjkuNCAzODMuNyBMMzMwLjkgMzg1LjIgTDMzMi42IDM4Ni42IEwzMzQuMiAzODguMCBMMzM1LjkgMzg5LjMgTDMzNy42IDM5MC42IEwzMzkuNCAzOTEuOCBMMzQxLjIgMzkzLjAgTDM0My4xIDM5NC4xIEwzNDUuMCAzOTUuMiBMMzQ2LjkgMzk2LjIgTDM0OC45IDM5Ny4xIEwzNTAuOSAzOTguMCBMMzUyLjkgMzk4LjggTDM1NS4wIDM5OS41IEwzNTcuMSA0MDAuMiBMMzU5LjIgNDAwLjggTDM2MS4zIDQwMS40IEwzNjMuNCA0MDEuOSBMMzY1LjYgNDAyLjMgTDM2Ny44IDQwMi42IEwzNjkuOSA0MDIuOSBMMzcyLjEgNDAzLjIgTDM3NC4zIDQwMy4zIEwzNzYuNSA0MDMuNCBMMzc4LjcgNDAzLjQgTDM4MC45IDQwMy4zIEwzODMuMSA0MDMuMiBMMzg1LjMgNDAzLjAgTDM4Ny41IDQwMi44IEwzODkuNyA0MDIuNCBMMzkxLjggNDAyLjAgTDM5NC4wIDQwMS42IEwzOTYuMSA0MDEuMSBMMzk4LjIgNDAwLjUgTDQwMC4zIDM5OS44IEw0MDIuMyAzOTkuMSBMNDA0LjQgMzk4LjMgTDQwNi40IDM5Ny41IEw0MDguNCAzOTYuNSBMNDEwLjMgMzk1LjYgTDQxMi4yIDM5NC41IEw0MTQuMSAzOTMuNSBMNDE2LjAgMzkyLjMgTDQxNy44IDM5MS4xIEw0MTkuNSAzODkuOCBMNDIxLjIgMzg4LjUgTDQyMi45IDM4Ny4yIEw0MjQuNSAzODUuOCBMNDI2LjEgMzg0LjMgTDQyNy42IDM4Mi44IEw0MjkuMSAzODEuMiBMNDMwLjUgMzc5LjYgTDQzMS45IDM3OC4wIEw0MzMuMiAzNzYuMyBMNDM0LjQgMzc0LjUgTDQzNS42IDM3Mi44IEw0MzYuNyAzNzEuMCBMNDM3LjggMzY5LjEgTDQzOC44IDM2Ny4zIEw0MzkuNyAzNjUuNCBMNDQwLjYgMzYzLjQgTDQ0MS40IDM2MS41IEw0NDIuMSAzNTkuNSBMNDQyLjggMzU3LjUgTDQ0My40IDM1NS41IEw0NDMuOSAzNTMuNSBMNDQ0LjQgMzUxLjQgTDQ0NC44IDM0OS40IEw0NDUuMSAzNDcuMyBMNDQ1LjMgMzQ1LjIgTDQ0NS41IDM0My4xIEw0NDUuNiAzNDEuMCBMNDQ1LjcgMzM4LjkgTDQyMC43IDMzOC41IEw0MjAuNiAzNDAuMiBMNDIwLjYgMzQxLjQgTDQyMC41IDM0Mi42IEw0MjAuMyAzNDMuOSBMNDIwLjEgMzQ1LjEgTDQxOS45IDM0Ni4zIEw0MTkuNiAzNDcuNiBMNDE5LjMgMzQ4LjggTDQxOS4wIDM1MC4wIEw0MTguNiAzNTEuMiBMNDE4LjEgMzUyLjQgTDQxNy42IDM1My41IEw0MTcuMSAzNTQuNyBMNDE2LjUgMzU1LjkgTDQxNS45IDM1Ny4wIEw0MTUuMyAzNTguMSBMNDE0LjYgMzU5LjIgTDQxMy45IDM2MC4zIEw0MTMuMSAzNjEuMyBMNDEyLjMgMzYyLjQgTDQxMS41IDM2My40IEw0MTAuNiAzNjQuNCBMNDA5LjcgMzY1LjMgTDQwOC44IDM2Ni4zIEw0MDcuOCAzNjcuMiBMNDA2LjggMzY4LjEgTDQwNS43IDM2OC45IEw0MDQuNiAzNjkuOCBMNDAzLjUgMzcwLjUgTDQwMi40IDM3MS4zIEw0MDEuMiAzNzIuMCBMNDAwLjAgMzcyLjcgTDM5OC44IDM3My40IEwzOTcuNiAzNzQuMCBMMzk2LjMgMzc0LjYgTDM5NS4wIDM3NS4xIEwzOTMuNyAzNzUuNiBMMzkyLjQgMzc2LjEgTDM5MS4xIDM3Ni41IEwzODkuNyAzNzYuOSBMMzg4LjMgMzc3LjIgTDM4Ni45IDM3Ny41IEwzODUuNiAzNzcuOCBMMzg0LjIgMzc4LjAgTDM4Mi43IDM3OC4yIEwzODEuMyAzNzguMyBMMzc5LjkgMzc4LjQgTDM3OC41IDM3OC40IEwzNzcuMSAzNzguNCBMMzc1LjYgMzc4LjQgTDM3NC4yIDM3OC4zIEwzNzIuOCAzNzguMyBMMzcxLjMgMzc4LjIgTDM2OS45IDM3OC4xIEwzNjguNSAzNzguMCBMMzY3LjEgMzc3LjggTDM2NS42IDM3Ny42IEwzNjQuMiAzNzcuNCBMMzYyLjcgMzc3LjEgTDM2MS4zIDM3Ni45IEwzNTkuOSAzNzYuNiBMMzU4LjQgMzc2LjIgTDM1Ny4wIDM3NS44IEwzNTUuNiAzNzUuNCBMMzU0LjEgMzc0LjkgTDM1Mi43IDM3NC40IEwzNTEuMyAzNzMuOSBMMzQ5LjkgMzczLjMgTDM0OC41IDM3Mi43IEwzNDcuMiAzNzIuMSBMMzQ1LjggMzcxLjQgTDM0NC40IDM3MC42IEwzNDMuMSAzNjkuOCBMMzQxLjggMzY5LjAgTDM0MC41IDM2OC4xIEwzMzkuMyAzNjcuMiBMMzM4LjAgMzY2LjIgTDMzNi44IDM2NS4yIEwzMzUuNiAzNjQuMSBMMzM0LjUgMzYzLjAgTDMzMy40IDM2MS44IEwzMzIuMyAzNjAuNyBMMzMxLjMgMzU5LjQgTDMzMC4zIDM1OC4xIEwzMjkuMyAzNTYuOCBMMzI4LjQgMzU1LjQgTDMyNy42IDM1NC4wIEwzMjYuOCAzNTIuNiBMMzI2LjEgMzUxLjEgTDMyNS40IDM0OS42IEwzMjQuOCAzNDguMSBMMzI0LjIgMzQ2LjUgTDMyMy43IDM0NC45IEwzMjMuMiAzNDMuMyBMMzIyLjkgMzQxLjYgTDMyMi42IDMzOS45IEwzMjIuMyAzMzguMyBMMzIyLjIgMzM2LjYgTDMyMi4xIDMzNC45IEwzMjIuMSAzMzMuMSBMMzIyLjIgMzMxLjQgTDMyMi4zIDMyOS43IEwzMjIuNSAzMjguMCBMMzIyLjggMzI2LjMgTDMyMy4yIDMyNC42IEwzMjMuNiAzMjIuOSBMMzI0LjEgMzIxLjIgTDMyNC43IDMxOS41IEwzMjUuNSAzMTcuOCBaIiBmaWxsPSIjRjk3MzE2Ii8+PHBhdGggZD0iTTM5Mi41IDMyMC41IEg0NTQuNSBWNDAzLjUgSDQyOS41IFYzNDguNSBIMzkyLjUgWiIgZmlsbD0iI0Y5NzMxNiIvPjwvc3ZnPg==" alt=""><b>GroomVision</b></div>
   <h1>Ver antes de cortar · Aplicación web instalable</h1>
   <ul>
-    <li><span class="k"><svg class="i"><use href="#i-cube"/></svg></span><div><b>Visor 3D de 8 razas</b>Fichas técnicas por zona y modelos de Blender.</div></li>
+    <li><span class="k"><svg class="i"><use href="#i-cube"/></svg></span><div><b>Visor 3D de 8 razas</b>Las 8 razas con modelo 3D realista y ficha por zona.</div></li>
     <li><span class="k"><svg class="i"><use href="#i-card"/></svg></span><div><b>Carnet médico con alertas</b>Enfermedades, vacunas e historial de cortes.</div></li>
     <li><span class="k"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Lugares y citas</b>Tus lugares en el mapa y citas por WhatsApp.</div></li>
     <li><span class="k"><svg class="i"><use href="#i-whatsapp"/></svg></span><div><b>WhatsApp</b>Recordatorios y fichas listas para enviar.</div></li>
@@ -839,7 +872,7 @@ const LOGO_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5v
 const BRAND = {
   name: 'GroomVision',
   slogan: 'Ver antes de cortar',
-  version: '2.1.0',
+  version: '2.3.0',
   termsVersion: '2.0',
   termsDate: '28 de noviembre de 2026',
 };
@@ -1092,10 +1125,16 @@ const VACCINE_PRESETS = [
 ];
 
 /* Razas que traen un modelo 3D (.glb) en la carpeta models/ de la app. */
-const BUILTIN_MODELS = ['poodle', 'schnauzer', 'shihtzu', 'golden', 'pomerania'];
+const BUILTIN_MODELS = ['poodle', 'schnauzer', 'shihtzu', 'yorkshire', 'bichon', 'golden', 'cocker', 'pomerania'];
 
 /* Vista inicial del mapa cuando el usuario aún no activa su ubicación: Milagro, Ecuador. */
 const DEFAULT_CENTER = { lat: -2.1346, lng: -79.5868, label: 'Milagro' };
+/* Lugares aliados: negocios reales que aceptaron aparecer en GroomVision (diciembre de 2026).
+   Se muestran a todos los usuarios, no se guardan en su cuenta y no se pueden editar ni eliminar. */
+const PARTNER_PLACES = [
+  { id: 'aliado-happy-fluffy', partner: true, name: 'Veterinaria Happy Fluffy', type: 'vet', address: 'El Recreo, 5.ª etapa, Mz. 575, solar 1, local 1, Durán', phone: '097 899 7783', lat: -2.167438, lng: -79.800688, maps: 'https://maps.app.goo.gl/h2F8rmXmyCa9RDiEA' },
+  { id: 'aliado-multicentro-mascotas', partner: true, name: 'Multicentro de las Mascotas', type: 'groom', address: 'El Recreo, 2.ª etapa, Durán', lat: -2.175788, lng: -79.805956, maps: 'https://maps.app.goo.gl/juPwSYYKybT4jwD98' },
+];
 
 /* Planes. Los pagos todavía no están habilitados: al confirmar, Premium se activa en modo de prueba, sin cobro. */
 const PLANS = [
@@ -1131,6 +1170,7 @@ const PRIVACY = [
   ['10. Cambios', `Si esta política cambia, la versión vigente estará siempre en esta pantalla. Versión ${BRAND.termsVersion}, ${BRAND.termsDate}.`],
 ];
 const FAQ = [
+  ['¿Puedo probar la app sin crear una cuenta?', 'Sí. En «Iniciar sesión» toca «Entrar sin cuenta» (o el botón «Iniciar sesión» sin escribir nada). Entrarás como invitado con dos perros de ejemplo y Premium de prueba. Desde Perfil puedes crear tu cuenta cuando quieras.'],
   ['¿Qué es el visor 3D?', 'Es un modelo de la raza de tu perro donde se marcan las zonas del corte. Al tocar un punto ves la cuchilla, la tijera, la dirección y las notas para esa zona.'],
   ['¿Cómo agrego una enfermedad al carnet?', 'Ve a Carnet › Agregar afección. Puedes elegirla de la guía o escribir su nombre, y marcar la zona del cuerpo. Aparecerá como alerta roja en el visor 3D.'],
   ['¿Dónde se guardan mis datos?', 'Solo en tu teléfono, y la contraseña está cifrada. Nadie más puede verlos. Desde Ajustes puedes descargar una copia o eliminar tu cuenta.'],
@@ -1272,7 +1312,7 @@ const Auth = (() => {
   async function login(email, password, remember) {
     const lock = LS.get('lock', { n: 0, until: 0 });
     if (Date.now() < lock.until) throw new Error(`Demasiados intentos. Espera ${Math.ceil((lock.until - Date.now()) / 1000)} segundos.`);
-    const u = users().find(x => x.email === normEmail(email));
+    const u = users().find(x => !x.guest && x.email === normEmail(email));
     const ok = u && (await hash(password, u.salt)) === u.hash;
     if (!ok) {
       lock.n++; if (lock.n >= 5) { lock.until = Date.now() + 30000; lock.n = 0; }
@@ -1283,6 +1323,7 @@ const Auth = (() => {
     startSession(u, remember);
     return u;
   }
+  const exists = email => users().some(x => !x.guest && x.email === normEmail(email));
   function logout() { LS.del('session'); try { sessionStorage.removeItem('gv2_session'); } catch (e) { /* nada */ } DB.clear(); }
   async function recover(email, code, newPass) {
     const all = users(), u = all.find(x => x.email === normEmail(email));
@@ -1318,7 +1359,45 @@ const Auth = (() => {
     const cur = current(); saveUsers(all.filter(x => x.id !== d.id)); LS.del('data_' + d.id);
     if (cur && cur.id === d.id) logout();
   }
-  return { register, login, logout, recover, changePassword, newRecoveryCode, updateProfile, deleteAccount, current, users, emailOk, passOk, strength, normEmail, startSession, purgeDemo };
+  /* Modo invitado: entra sin correo ni contraseña, con un perro de ejemplo y Premium de prueba.
+     Es una cuenta aparte; las cuentas reales siguen pidiendo su contraseña. */
+  const GUEST_ID = 'u_invitado';
+  function guestData() {
+    const t = todayISO(), d = n => addDays(t, n);
+    const st = (BREED_BY_ID.schnauzer.styles[0] || {}).id || '', stP = (BREED_BY_ID.poodle.styles[0] || {}).id || '';
+    const data = blankData();
+    data.pets = [
+      { id: 'inv_rocky', createdAt: t, styleId: st, name: 'Rocky', breed: 'schnauzer', sex: 'macho', birth: '2022-03-10', weight: 8.4, coat: 'Duro, sal y pimienta', neutered: true, chip: '', temperament: 'Tranquilo; se pone nervioso con el secador', notes: 'Perro de ejemplo del modo invitado.', photo: '' },
+      { id: 'inv_luna', createdAt: t, styleId: stP, name: 'Luna', breed: 'poodle', sex: 'hembra', birth: '2023-06-02', weight: 5.1, coat: 'Rizado', neutered: false, chip: '', temperament: 'Juguetona', notes: 'Perra de ejemplo del modo invitado.', photo: '' },
+    ];
+    data.activePet = 'inv_rocky';
+    data.conds = [
+      { id: 'inv_c1', petId: 'inv_rocky', name: 'Dermatitis atópica', diseaseId: 'dermatitis-atopica', zone: 'lomo', sev: 'alta', status: 'activa', since: d(-12), notes: 'Piel sensible en el lomo. Usar shampoo de avena y no repasar la máquina.' },
+      { id: 'inv_c2', petId: 'inv_rocky', name: 'Otitis externa', diseaseId: 'otitis', zone: 'orejas', sev: 'media', status: 'activa', since: d(-5), notes: 'No introducir hisopos. Secar bien después del baño.' },
+    ];
+    data.vaccines = [
+      { id: 'inv_v1', petId: 'inv_rocky', kind: 'vacuna', name: 'Rabia', date: d(-360), next: d(5), vet: '', notes: '' },
+      { id: 'inv_v2', petId: 'inv_rocky', kind: 'desparasitacion', name: 'Desparasitante interno', date: d(-70), next: d(20), vet: '', notes: '' },
+    ];
+    data.visits = [
+      { id: 'inv_g1', petId: 'inv_rocky', date: d(-30), styleName: (BREED_BY_ID.schnauzer.styles[0] || {}).name || '', place: 'Peluquería de ejemplo', groomer: '', rating: 5, notes: 'Lomo con cuchilla #7F y cejas largas.' },
+    ];
+    data.appts = [
+      { id: 'inv_a1', status: 'pendiente', petId: 'inv_rocky', kind: 'grooming', placeId: '', placeName: 'Peluquería de ejemplo', date: d(2), time: '10:00', styleId: st, notes: 'Mantener las cejas largas. Cuidado con el lomo (dermatitis).', contactPhone: '' },
+    ];
+    data.plan = { id: 'premium', since: t, paid: 0 };
+    return data;
+  }
+  function guest() {
+    const all = users(); let u = all.find(x => x.id === GUEST_ID);
+    if (!u) { u = { id: GUEST_ID, guest: true, name: 'Invitado', email: '', phone: '', type: 'tutor', city: '', avatar: '', createdAt: new Date().toISOString() }; all.push(u); saveUsers(all); }
+    if (!LS.get('data_' + GUEST_ID, null)) LS.set('data_' + GUEST_ID, guestData());
+    startSession(u, true);
+    return u;
+  }
+  function resetGuest() { LS.set('data_' + GUEST_ID, guestData()); LS.del('tour_' + GUEST_ID); DB.load(GUEST_ID); }
+  const isGuest = () => DB.uid === GUEST_ID;
+  return { register, login, logout, recover, changePassword, newRecoveryCode, updateProfile, deleteAccount, current, users, emailOk, passOk, strength, normEmail, startSession, purgeDemo, guest, resetGuest, isGuest, exists };
 })();
 
 /* ════════════════ WhatsApp ════════════════ */
@@ -1927,7 +2006,7 @@ const GVMap = (() => {
     pinsEl.querySelectorAll('.pin').forEach(el => { el.addEventListener('pointerdown', e => e.stopPropagation()); el.addEventListener('click', () => { if (!picking) onPick(el.dataset.id, true); }); });
   }
   function computePlaces() {
-    places = (DB.d ? DB.d.places : []).map(p => ({ ...p, dist: me && hasPos(p) ? hav(me, p) : null }));
+    places = [...PARTNER_PLACES, ...(DB.d ? DB.d.places : [])].map(p => ({ ...p, dist: me && hasPos(p) ? hav(me, p) : null }));
   }
   /* Sin GPS: la vista se centra en los lugares guardados (o en Milagro si no hay ninguno). */
   function fitPlaces() {
@@ -2017,6 +2096,7 @@ const GVMap = (() => {
 
 /* Enlace de "Cómo llegar": con coordenadas abre la ruta; si solo hay dirección, la busca en Google Maps. */
 function directionsUrl(p) {
+  if (p.maps) return p.maps;
   if (GVMap.hasPos(p)) return `https://www.google.com/maps/dir/?api=1&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
   if (p.address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address)}`;
   return '';
@@ -2126,6 +2206,7 @@ const Router = (() => {
     if (!sc) { top.name = 'home'; sc = Screens.home; }
     if (sc.auth !== false && !DB.uid) { stack = [{ name: 'login', params: {} }]; return render(); }
     if (cleanup) { try { cleanup(); } catch (e) { console.warn(e); } cleanup = null; }
+    if (typeof Tour !== 'undefined') Tour.close();
     current = top;
     const app = $('#app');
     app.dataset.chrome = sc.chrome || 'app';
@@ -2193,6 +2274,13 @@ function openLegalSheet(kind) {
   const isT = kind === 'terms';
   UI.sheet(`<h3>${isT ? 'Términos y condiciones' : 'Política de privacidad'}</h3><div class="sheet-scroll">${legalHtml(isT ? TERMS : PRIVACY)}</div><button class="btn btn-primary btn-block" data-close>Entendido</button>`);
 }
+function enterAsGuest(msg) {
+  LS.set('onboarded', true);
+  Auth.guest();
+  const m = msg || 'Entraste como invitado, con dos perros de ejemplo.';
+  if (LS.get('tour_' + DB.uid, false)) UI.toast(m); else Tour.note = m;
+  afterLogin();
+}
 function afterLogin() {
   GVMap.refresh();
   if (!DB.d.pets.length) go('pet-form', { first: '1' }, { reset: true }); else go('home', {}, { reset: true });
@@ -2205,7 +2293,10 @@ Screens.splash = {
   mount() {
     const t = setTimeout(() => {
       const u = Auth.current();
+      const q = new URLSearchParams(location.search), direct = q.has('invitado') || q.has('demo');
+      if (direct) { try { history.replaceState(history.state, '', location.pathname); } catch (e) { /* nada */ } }
       if (u) { DB.load(u.id); afterLogin(); }
+      else if (direct) enterAsGuest();
       else go(LS.get('onboarded', false) ? 'login' : 'onboarding', {}, { reset: true });
     }, 1100);
     return () => clearTimeout(t);
@@ -2252,20 +2343,25 @@ Screens.login = {
       <p class="form-error" id="lErr" hidden></p>
       <button class="btn btn-primary btn-block" id="lBtn">Iniciar sesión</button>
     </form>
+    <div class="or">o</div>
+    <button class="btn btn-ghost btn-block guest-btn" id="lGuest">${icon('user')}Entrar sin cuenta</button>
     <p class="auth-foot">¿No tienes cuenta? <button class="link" data-go="register">Crear cuenta</button></p>
-    <p class="fine">Tu cuenta se guarda en este teléfono. Si es tu primera vez en este dispositivo, crea una cuenta.</p>
+    <p class="fine">¿Solo quieres conocer la app? Toca «Entrar sin cuenta» o «Iniciar sesión» sin escribir nada: entrarás como invitado con perros de ejemplo.</p>
     <p class="legal-links"><button class="link" data-go="terms">Términos</button> · <button class="link" data-go="privacy">Privacidad</button></p>`,
   mount(el) {
     const f = $('#loginForm'), err = $('#lErr');
     f.addEventListener('submit', async e => {
       e.preventDefault(); err.hidden = true;
       const email = $('#lEmail').value, pass = $('#lPass').value;
-      if (!Auth.emailOk(email)) { UI.fieldError($('#lEmail'), 'Escribe un correo válido.'); return; } UI.fieldError($('#lEmail'), '');
+      /* Sin datos, o con un correo que no es de ninguna cuenta de este teléfono: entra como invitado. */
+      if (!email.trim()) return enterAsGuest();
+      if (!Auth.exists(email)) return enterAsGuest('No hay una cuenta con ese correo en este teléfono, así que entraste como invitado.');
       if (!pass) { UI.fieldError($('#lPass'), 'Escribe tu contraseña.'); return; } UI.fieldError($('#lPass'), '');
       UI.busy($('#lBtn'), true, 'Entrando…');
       try { const u = await Auth.login(email, pass, $('#lRemember').checked); UI.toast(`¡Hola, ${u.name.split(' ')[0]}!`); afterLogin(); }
       catch (x) { err.textContent = x.message; err.hidden = false; UI.busy($('#lBtn'), false); }
     });
+    $('#lGuest').addEventListener('click', () => enterAsGuest());
   },
 };
 
@@ -2439,6 +2535,7 @@ Screens.home = {
   mount(el) {
     bindPetChips(el, () => Router.refresh());
     const s = $('#qaShare'); if (s) s.addEventListener('click', () => shareWA(WA.petCard(activePet()), { title: 'Enviar la ficha por WhatsApp' }));
+    Tour.auto();
   },
 };
 
@@ -2924,7 +3021,7 @@ Screens['visit-form'] = {
   render(p) {
     const pet = petFromParam(p); if (!pet) return noPetGuard();
     const v = p.id ? DB.d.visits.find(x => x.id === p.id) || {} : {}, b = BREED_BY_ID[pet.breed];
-    const places = DB.d.places.map(x => x.name);
+    const places = [...PARTNER_PLACES, ...DB.d.places].map(x => x.name);
     return `<p class="lead">Corte de <b>${esc(pet.name)}</b>.</p>
     <form class="form" id="gfForm" novalidate>
       <label class="field">Fecha<input type="date" id="gfDate" max="${todayISO()}" value="${esc(v.date || todayISO())}"></label>
@@ -3097,7 +3194,7 @@ Screens.map = {
       } else {
         $('#placeList').innerHTML = ps.map(p => { const dir = directionsUrl(p); return `<div class="place ${p.id === mapOpen ? 'sel' : ''}" data-id="${p.id}">
           <button class="p-top" data-pick="${p.id}"><span class="p-ico" style="background:${placeColor(p)}">${icon(p.type === 'vet' ? 'cross' : 'scissors')}</span>
-            <span class="p-main"><b>${esc(p.name)}</b><span class="sub">${typeName[p.type]}</span>${p.address ? `<br><span class="sub">${esc(p.address)}</span>` : ''}${GVMap.hasPos(p) ? '' : '<br><span class="sub">Sin ubicación en el mapa</span>'}</span>
+            <span class="p-main"><b>${esc(p.name)}${p.partner ? ' <span class="ally">Aliado</span>' : ''}</b><span class="sub">${typeName[p.type]}</span>${p.address ? `<br><span class="sub">${esc(p.address)}</span>` : ''}${GVMap.hasPos(p) ? '' : '<br><span class="sub">Sin ubicación en el mapa</span>'}</span>
             ${p.dist != null ? `<span class="p-dist tnum">${fmtDist(p.dist)}</span>` : ''}</button>
           <div class="p-more" ${p.id === mapOpen ? '' : 'hidden'}>
             <div class="p-actions">${dir ? `<a href="${dir}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar</a>` : ''}<button data-go="place-detail?id=${p.id}">${icon('info')}Ver detalle</button></div></div></div>`; }).join('');
@@ -3116,7 +3213,7 @@ Screens.map = {
 /* 30 · Detalle del lugar */
 Screens['place-detail'] = {
   title: 'Detalle del lugar', parentTab: 'map',
-  actions: p => `<button class="icon-btn" data-go="place-form?id=${p.id}" aria-label="Editar lugar">${icon('edit')}</button>`,
+  actions: p => { const pl = GVMap.place(p.id); return pl && pl.partner ? '' : `<button class="icon-btn" data-go="place-form?id=${p.id}" aria-label="Editar lugar">${icon('edit')}</button>`; },
   render(p) {
     const pl = GVMap.place(p.id); if (!pl) return View.empty('pin', 'No encontramos este lugar', '', '');
     const dir = directionsUrl(pl);
@@ -3127,15 +3224,15 @@ Screens['place-detail'] = {
         ${pl.wa ? `<button class="btn btn-wa btn-block" id="plWa">${icon('whatsapp')}Escribir por WhatsApp</button>` : ''}
         ${pl.phone ? `<a class="btn btn-ghost btn-block" href="tel:${esc(pl.phone.replace(/\s/g, ''))}">${icon('phone')}Llamar</a>` : ''}
         ${dir ? `<a class="btn btn-ghost btn-block" href="${dir}" target="_blank" rel="noopener">${icon('nav')}Cómo llegar con Google Maps</a>` : ''}
-        <button class="btn btn-danger-ghost btn-block" id="plDel">${icon('trash')}Eliminar lugar</button>
+        ${pl.partner ? '' : `<button class="btn btn-danger-ghost btn-block" id="plDel">${icon('trash')}Eliminar lugar</button>`}
       </div>
-      ${!pl.wa && !pl.phone ? '<p class="fine">Agrega su WhatsApp o teléfono con el lápiz de arriba para escribirle o llamarle desde aquí.</p>' : ''}`;
+      ${pl.partner ? '<p class="fine"><span class="ally">Aliado</span> Negocio real que aceptó aparecer en GroomVision. Puedes agendar tu cita aquí y abrir su ubicación exacta en Google Maps.</p>' : (!pl.wa && !pl.phone ? '<p class="fine">Agrega su WhatsApp o teléfono con el lápiz de arriba para escribirle o llamarle desde aquí.</p>' : '')}`;
   },
   mount(el, p) {
     const pl = GVMap.place(p.id); if (!pl) return;
     const pet = activePet(), text = `Hola, ${pl.name}. Quisiera información${pet ? ` para ${pet.name} (${BREED_BY_ID[pet.breed].name})` : ''}.\n\nEnviado desde ${BRAND.name}.`;
     const w = $('#plWa'); if (w) w.addEventListener('click', () => WA.open(pl.wa, text));
-    $('#plDel').addEventListener('click', async () => { if (await UI.confirm({ title: '¿Eliminar este lugar?', ok: 'Eliminar', danger: true })) { DB.remove('places', pl.id); GVMap.refresh(); Router.back(); } });
+    if ($('#plDel')) $('#plDel').addEventListener('click', async () => { if (await UI.confirm({ title: '¿Eliminar este lugar?', ok: 'Eliminar', danger: true })) { DB.remove('places', pl.id); GVMap.refresh(); Router.back(); } });
   },
 };
 
@@ -3209,7 +3306,9 @@ Screens.profile = {
   render() {
     const u = Auth.current(), plan = PLANS.find(x => x.id === DB.d.plan.id) || PLANS[0];
     const tname = { tutor: 'Tutor de mascotas', groomer: 'Groomer o peluquería', clinic: 'Clínica veterinaria' }[u.type] || 'Tutor';
-    return `<div class="card me-card">${View.userAvatar(u, 64)}<div><h2 class="h2s">${esc(u.name)}</h2><p>${esc(u.email)}</p><span class="pill">${esc(tname)}</span></div></div>
+    const guest = Auth.isGuest();
+    return `<div class="card me-card">${View.userAvatar(u, 64)}<div><h2 class="h2s">${esc(u.name)}</h2><p>${guest ? 'Sin cuenta · modo invitado' : esc(u.email)}</p><span class="pill">${esc(tname)}</span></div></div>
+      ${guest ? `<div class="card guest-card">${icon('info')}<div><b>Estás en modo invitado</b><p>Rocky y Luna son perros de ejemplo y Premium está activado para que veas todo. Para guardar a tu propio perro, crea tu cuenta.</p><div class="btn-row"><button class="btn btn-primary" id="gReg">Crear mi cuenta</button><button class="btn btn-ghost" id="gTour">${icon('play')}Ver recorrido</button></div></div></div>` : ''}
       <button class="card plan-strip ${DB.premium() ? 'on' : ''}" data-go="plans">${icon('crown')}<span class="ph-main"><b>Plan ${esc(plan.name)}</b><span>${DB.premium() ? 'Activo desde ' + fmtDate(DB.d.plan.since) : 'Desbloquea las 8 razas por $0.99 el primer mes'}</span></span>${icon('right', 'i chev')}</button>
       <div class="list card">
         ${View.item({ ic: 'user', color: 'var(--cobalt)', title: 'Editar perfil', sub: 'Nombre, foto y ciudad', go: 'profile-edit' })}
@@ -3220,6 +3319,7 @@ Screens.profile = {
       </div>
       <div class="list card">
         ${View.item({ ic: 'gear', title: 'Ajustes', sub: 'Notificaciones, contraseña y datos', go: 'settings' })}
+        <button class="li" id="pTour"><span class="li-ic">${icon('play')}</span><span class="li-main"><b>Recorrido por la app</b><span>Para qué sirve cada sección</span></span>${icon('right', 'i chev')}</button>
         ${View.item({ ic: 'help', title: 'Ayuda y preguntas frecuentes', go: 'help' })}
         ${View.item({ ic: 'file', title: 'Términos y condiciones', go: 'terms' })}
         ${View.item({ ic: 'shield', title: 'Política de privacidad', go: 'privacy' })}
@@ -3228,7 +3328,11 @@ Screens.profile = {
       <button class="btn btn-ghost btn-block" id="logout">${icon('logout')}Cerrar sesión</button>`;
   },
   mount() {
-    $('#logout').addEventListener('click', async () => { if (await UI.confirm({ title: '¿Cerrar sesión?', text: 'Tus datos se quedan guardados en este teléfono.', ok: 'Cerrar sesión' })) { Auth.logout(); go('login', {}, { reset: true }); } });
+    $('#logout').addEventListener('click', async () => { if (await UI.confirm({ title: Auth.isGuest() ? '¿Salir del modo invitado?' : '¿Cerrar sesión?', text: 'Tus datos se quedan guardados en este teléfono.', ok: Auth.isGuest() ? 'Salir' : 'Cerrar sesión' })) { Auth.logout(); go('login', {}, { reset: true }); } });
+    const tourHome = () => { go('home', {}, { reset: true }); setTimeout(() => Tour.start(), 350); };
+    $('#pTour').addEventListener('click', tourHome);
+    const gt = $('#gTour'); if (gt) gt.addEventListener('click', tourHome);
+    const gr = $('#gReg'); if (gr) gr.addEventListener('click', () => { Auth.logout(); go('login', {}, { reset: true }); go('register'); });
   },
 };
 
@@ -3240,7 +3344,7 @@ Screens['profile-edit'] = {
     return `<form class="form" id="peForm" novalidate>
       <div class="photo-pick"><span id="peAv">${View.userAvatar(u, 80)}</span><div><label class="btn btn-ghost btn-sm" for="pePhoto">${icon('camera')}Cambiar foto</label><input type="file" id="pePhoto" accept="image/*" hidden> <button type="button" class="link" id="peDelPh" ${u.avatar ? '' : 'hidden'}>Quitar</button></div></div>
       <label class="field">Nombre completo<input id="peName" maxlength="60" required value="${esc(u.name)}"></label>
-      <label class="field">Correo<input value="${esc(u.email)}" disabled><span class="fhint">El correo identifica tu cuenta y no se puede cambiar en esta versión.</span></label>
+      ${u.guest ? '' : `<label class="field">Correo<input value="${esc(u.email)}" disabled><span class="fhint">El correo identifica tu cuenta y no se puede cambiar en esta versión.</span></label>`}
       <div class="field">Tipo de cuenta<div class="seg seg3">${[['tutor', 'Tutor'], ['groomer', 'Groomer'], ['clinic', 'Clínica']].map(([v, t]) => `<label><input type="radio" name="peType" value="${v}" ${u.type === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></div>
       <label class="field">Ciudad<input id="peCity" maxlength="40" value="${esc(u.city || '')}"></label>
       <div class="btn-row"><button type="button" class="btn btn-ghost" id="peCancel">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
@@ -3354,18 +3458,19 @@ Screens.settings = {
     const n = DB.d.settings.notif;
     return `<div class="sec-title"><h3>Notificaciones en la app</h3></div>
       <div class="card toggles">${[['appts', 'Citas próximas'], ['vaccines', 'Vacunas y desparasitación'], ['alerts', 'Alertas de salud graves'], ['promos', 'Ofertas y novedades']].map(([k, t]) => `<label class="tog"><span>${t}</span><input type="checkbox" class="sw" data-n="${k}" ${n[k] ? 'checked' : ''}></label>`).join('')}</div>
-      <div class="sec-title"><h3>Seguridad</h3></div>
+      ${Auth.isGuest() ? '' : `<div class="sec-title"><h3>Seguridad</h3></div>
       <div class="list card">
         ${View.item({ ic: 'lock', title: 'Cambiar contraseña', go: 'change-password' })}
         <button class="li" id="stCode"><span class="li-ic">${icon('key')}</span><span class="li-main"><b>Generar nuevo código de recuperación</b><span>El anterior dejará de servir</span></span>${icon('right', 'i chev')}</button>
-      </div>
+      </div>`}
       <div class="sec-title"><h3>Tus datos</h3></div>
       <div class="list card">
         <button class="li" id="stExport"><span class="li-ic">${icon('download')}</span><span class="li-main"><b>Descargar mis datos</b><span>Archivo JSON con tu cuenta y tus perros</span></span></button>
         ${View.item({ ic: 'shield', title: 'Política de privacidad', go: 'privacy' })}
       </div>
-      <button class="btn btn-danger-ghost btn-block" id="stDelete">${icon('trash')}Eliminar mi cuenta</button>
-      <p class="fine">Eliminar la cuenta borra de este teléfono tu perfil, tus perros y todo su historial. No se puede deshacer.</p>`;
+      ${Auth.isGuest() ? `<button class="btn btn-ghost btn-block" id="stReset">${icon('trash')}Restablecer el ejemplo</button>
+      <p class="fine">Vuelve a dejar a Rocky y Luna como al principio y borra lo que hayas agregado en el modo invitado.</p>` : `<button class="btn btn-danger-ghost btn-block" id="stDelete">${icon('trash')}Eliminar mi cuenta</button>
+      <p class="fine">Eliminar la cuenta borra de este teléfono tu perfil, tus perros y todo su historial. No se puede deshacer.</p>`}`;
   },
   mount(el) {
     $$('[data-n]', el).forEach(c => c.addEventListener('change', () => { DB.d.settings.notif[c.dataset.n] = c.checked; DB.save(); }));
@@ -3373,11 +3478,15 @@ Screens.settings = {
       const u = Auth.current(), safe = { cuenta: { nombre: u.name, correo: u.email, tipo: u.type, ciudad: u.city, creada: u.createdAt, terminosAceptados: u.termsAt }, datos: DB.d, exportado: new Date().toISOString() };
       UI.download(`groomvision-mis-datos-${todayISO()}.json`, JSON.stringify(safe, null, 2)); UI.toast('Descarga lista.');
     });
-    $('#stCode').addEventListener('click', async () => {
+    const rs = $('#stReset'); if (rs) rs.addEventListener('click', async () => {
+      if (!await UI.confirm({ title: '¿Restablecer el ejemplo?', text: 'Se borrará lo que agregaste como invitado.', ok: 'Restablecer', danger: true })) return;
+      Auth.resetGuest(); GVMap.refresh(); UI.toast('Ejemplo restablecido.'); go('home', {}, { reset: true });
+    });
+    if ($('#stCode')) $('#stCode').addEventListener('click', async () => {
       const pw = await UI.askPassword('Nuevo código de recuperación', 'Confirma tu contraseña para generar un código nuevo.'); if (!pw) return;
       try { const code = await Auth.newRecoveryCode(pw); go('recovery-code', { code }); } catch (x) { UI.toast(x.message, 'error'); }
     });
-    $('#stDelete').addEventListener('click', async () => {
+    if ($('#stDelete')) $('#stDelete').addEventListener('click', async () => {
       if (!await UI.confirm({ title: '¿Eliminar tu cuenta?', text: 'Se borrarán tu perfil, tus perros, el carnet, las citas y el historial. No se puede deshacer.', ok: 'Continuar', danger: true })) return;
       const pw = await UI.askPassword('Confirma con tu contraseña', 'Escribe tu contraseña para eliminar la cuenta de forma permanente.', 'Eliminar cuenta', true); if (!pw) return;
       try { await Auth.deleteAccount(pw); UI.toast('Tu cuenta fue eliminada.'); go('login', {}, { reset: true }); } catch (x) { UI.toast(x.message, 'error'); }
@@ -3628,6 +3737,74 @@ Screens['scan-photo'] = {
     if (nx) nx.addEventListener('click', () => to(i + 1));
   },
 };
+
+/* ═══════════════ Recorrido de bienvenida (2.2) ═══════════════ */
+const TOUR = [
+  { ic: 'paw', title: '¡Bienvenido a GroomVision!', text: 'Te mostramos lo principal en unos segundos.' },
+  { sel: '#tabbar [data-tab="home"]', ic: 'home', title: 'Inicio', text: 'El resumen de tu perro: alertas, vacunas y su próxima cita.' },
+  { sel: '#tabbar [data-tab="viewer"]', ic: 'cube', title: 'Visor 3D', text: 'Mira cada raza en 3D y toca una zona para ver cómo se corta.' },
+  { sel: '#tabbar [data-tab="scan"]', ic: 'camera', title: 'Escanear', text: 'Toma 6 fotos guiadas de tu perro y guárdalas en una sola hoja.' },
+  { sel: '#tabbar [data-tab="carnet"]', ic: 'card', title: 'Carnet', text: 'Sus enfermedades marcadas en el cuerpo, vacunas y cortes anteriores.' },
+  { sel: '#tabbar [data-tab="map"]', ic: 'pin', title: 'Lugares', text: 'Veterinarias y peluquerías en el mapa, con negocios aliados reales.' },
+  { sel: '#tabbar [data-tab="profile"]', ic: 'user', title: 'Perfil', text: 'Tus perros, tu plan, WhatsApp y tus propios modelos 3D.' },
+  { sel: '#bellBtn', ic: 'bell', title: 'Avisos', text: 'Aquí te recordamos citas, vacunas y alertas de salud.' },
+];
+const Tour = (() => {
+  let el = null, i = 0, onKey = null, onResize = null;
+  const key = () => 'tour_' + (DB.uid || '');
+  function place() {
+    if (!el) return;
+    const app = $('#app'), ar = app.getBoundingClientRect(), s = TOUR[i];
+    const hole = el.querySelector('.tour-hole'), card = el.querySelector('.tour-card');
+    const t = s.sel ? document.querySelector(s.sel) : null;
+    const r = t && t.offsetParent ? t.getBoundingClientRect() : null;
+    card.classList.remove('up', 'down', 'mid'); card.style.top = card.style.bottom = '';
+    if (!r) { hole.classList.add('center'); card.classList.add('mid'); card.style.top = Math.max(16, (ar.height - card.offsetHeight) / 2) + 'px'; return; }
+    hole.classList.remove('center');
+    const pad = 4, x = r.left - ar.left - pad, y = r.top - ar.top - pad;
+    Object.assign(hole.style, { left: x + 'px', top: y + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    const cx = r.left - ar.left + r.width / 2;
+    card.style.setProperty('--ax', Math.min(ar.width - 34, Math.max(34, cx - 14)) + 'px');
+    if (y > ar.height / 2) { card.classList.add('up'); card.style.bottom = (ar.height - y + 14) + 'px'; }
+    else { card.classList.add('down'); card.style.top = (y + r.height + pad * 2 + 14) + 'px'; }
+  }
+  function draw() {
+    const s = TOUR[i], last = i === TOUR.length - 1;
+    const text = i === 0 && (api.note || Auth.isGuest()) ? (api.note || 'Entraste como invitado, con dos perros de ejemplo.') + ' Te mostramos lo principal en unos segundos.' : s.text;
+    el.querySelector('.tour-card').innerHTML = `
+      <div class="tour-top"><span class="tour-ic">${icon(s.ic)}</span><b id="tourTitle">${esc(s.title)}</b><span class="tour-n tnum">${i + 1} de ${TOUR.length}</span></div>
+      <p id="tourText">${esc(text)}</p>
+      <div class="tour-foot"><div class="steps">${TOUR.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+        ${last ? '' : '<button class="tour-skip" id="tourSkip">Omitir</button>'}
+        <button class="btn btn-primary tour-next" id="tourNext">${last ? 'Empezar' : i === 0 ? 'Comenzar' : 'Siguiente'}</button></div>`;
+    el.querySelector('#tourNext').addEventListener('click', next);
+    const sk = el.querySelector('#tourSkip'); if (sk) sk.addEventListener('click', () => close(true));
+    place();
+    el.querySelector('#tourNext').focus({ preventScroll: true });
+  }
+  function next() { if (i < TOUR.length - 1) { i++; draw(); } else close(true); }
+  function start() {
+    close(); i = 0;
+    el = document.createElement('div');
+    el.className = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tourTitle'); el.setAttribute('aria-describedby', 'tourText');
+    el.innerHTML = '<div class="tour-hole center"></div><div class="tour-card" aria-live="polite"></div>';
+    $('#app').appendChild(el);
+    onKey = e => { if (e.key === 'Escape') close(true); else if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft' && i > 0) { i--; draw(); } };
+    onResize = () => place();
+    document.addEventListener('keydown', onKey); window.addEventListener('resize', onResize);
+    draw();
+  }
+  function close(done) {
+    if (done && DB.uid) LS.set(key(), true);
+    if (done) api.note = null;
+    if (!el) return;
+    el.remove(); el = null;
+    document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize);
+  }
+  function auto() { if (DB.uid && !LS.get(key(), false)) setTimeout(() => { const c = Router.current(); if (c && c.name === 'home' && !el && $('#modal').hidden) start(); }, 450); }
+  const api = { start, close, auto, open: () => !!el, note: null };
+  return api;
+})();
 
 /* ═══════════════ Arranque ═══════════════ */
 'use strict';
