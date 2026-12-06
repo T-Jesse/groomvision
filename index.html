@@ -89,6 +89,8 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .chip.on { background: color-mix(in srgb, var(--mint) 22%, var(--surface)); border-color: var(--mint); color: var(--text); }
 .chip small { font-size: 11px; font-weight: 700; color: var(--mint-2); }
 .chip.locked { color: var(--muted); }
+.chip-add { width: 34px; padding: 0; justify-content: center; border-style: dashed; border-color: #93B4F5; color: #2563EB; background: #EAF1FC; }
+.chip-add svg.i { width: 18px; height: 18px; stroke-width: 2.4; }
 
 .viewer { position: relative; flex: 1; min-height: 0; margin-top: 4px; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden;
   background: radial-gradient(60% 46% at 50% 52%, #FFFFFF 0%, #DBEAFE 100%); }
@@ -872,7 +874,7 @@ const LOGO_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5v
 const BRAND = {
   name: 'GroomVision',
   slogan: 'Ver antes de cortar',
-  version: '2.3.0',
+  version: '2.3.2',
   termsVersion: '2.0',
   termsDate: '28 de noviembre de 2026',
 };
@@ -2187,8 +2189,8 @@ const View = {
   },
   sev: s => `<span class="sev sev-${s}">${{ alta: 'Alta', media: 'Media', baja: 'Baja' }[s] || s}</span>`,
   petSwitcher(cur) {
-    const pets = DB.d.pets; if (pets.length < 2) return '';
-    return `<div class="chips pet-chips" role="list">${pets.map(p => `<button class="chip ${p.id === cur ? 'on' : ''}" data-pet="${p.id}" role="listitem">${esc(p.name)}</button>`).join('')}</div>`;
+    const pets = DB.d.pets; if (!pets.length) return '';
+    return `<div class="chips pet-chips" role="list">${pets.map(p => `<button class="chip ${p.id === cur ? 'on' : ''}" data-pet="${p.id}" role="listitem">${esc(p.name)}</button>`).join('')}<button class="chip chip-add" data-addpet role="listitem" aria-label="Agregar perro" title="Agregar perro">${icon('plus')}</button></div>`;
   },
 };
 
@@ -2227,6 +2229,7 @@ const Router = (() => {
     el.innerHTML = sc.render(top.params || {});
     UI.bindPw(el);
     el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const [n, q] = b.dataset.go.split('?'); go(n, q ? Object.fromEntries(new URLSearchParams(q)) : {}); }));
+    el.querySelectorAll('[data-addpet]').forEach(b => b.addEventListener('click', addPet));
     if (sc.mount) cleanup = sc.mount(el, top.params || {}) || null;
     document.title = (title ? title + ' · ' : '') + BRAND.name;
   }
@@ -2282,7 +2285,7 @@ function enterAsGuest(msg) {
   afterLogin();
 }
 function afterLogin() {
-  GVMap.refresh();
+  GVMap.refresh(); viewerBreed = null;
   if (!DB.d.pets.length) go('pet-form', { first: '1' }, { reset: true }); else go('home', {}, { reset: true });
 }
 
@@ -2324,9 +2327,19 @@ Screens.onboarding = {
     const done = () => { LS.set('onboarded', true); go('login', {}, { reset: true }); };
     $('#onbNext').addEventListener('click', () => i < 2 ? go('onboarding', { i: i + 1 }, { replace: true }) : done());
     $('#onbSkip').addEventListener('click', done);
+    /* Deslizar entre láminas. Los oyentes se quitan al salir de la presentación: antes quedaban
+       activos y cualquier deslizamiento en otra pantalla (por ejemplo, girar el modelo 3D) volvía aquí. */
     let x0 = null;
-    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (dx < -50 && i < 2) go('onboarding', { i: i + 1 }, { replace: true }); if (dx > 50 && i > 0) go('onboarding', { i: i - 1 }, { replace: true }); x0 = null; });
+    const ts = e => { x0 = e.touches[0].clientX; };
+    const te = e => {
+      if (x0 == null || (Router.current() || {}).name !== 'onboarding') return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (dx < -50 && i < 2) go('onboarding', { i: i + 1 }, { replace: true });
+      if (dx > 50 && i > 0) go('onboarding', { i: i - 1 }, { replace: true });
+    };
+    el.addEventListener('touchstart', ts, { passive: true });
+    el.addEventListener('touchend', te);
+    return () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); };
   },
 };
 
@@ -2501,7 +2514,8 @@ function paywall(what) {
   s.el.querySelector('#pwGo').addEventListener('click', () => { s.close(); go('plans'); });
 }
 const activePet = () => DB.pet();
-function setActivePet(id) { DB.d.activePet = id; DB.save(); }
+function addPet() { if (!DB.premium() && DB.d.pets.length >= 1) paywall('Tener más de un perro'); else go('pet-form'); }
+function setActivePet(id) { DB.d.activePet = id; DB.save(); viewerBreed = null; /* el visor muestra la raza del perro activo */ }
 function bindPetChips(el, rerender) { el.querySelectorAll('[data-pet]').forEach(b => b.addEventListener('click', () => { setActivePet(b.dataset.pet); rerender(); })); }
 
 /* 9 · Inicio */
@@ -2553,8 +2567,7 @@ Screens.pets = {
     <button class="btn btn-ghost btn-block" id="addPet2">${icon('plus')}Agregar otro perro</button>`;
   },
   mount() {
-    const add = () => (!DB.premium() && DB.d.pets.length >= 1) ? paywall('Tener más de un perro') : go('pet-form');
-    $('#addPet').addEventListener('click', add); const a2 = $('#addPet2'); if (a2) a2.addEventListener('click', add);
+    $('#addPet').addEventListener('click', addPet); const a2 = $('#addPet2'); if (a2) a2.addEventListener('click', addPet);
   },
 };
 
